@@ -27,6 +27,14 @@ test('1855 expansion changes sales but cannot make a false story true',()=>{
   run.decision='expand';assert.equal(editionResult(run).sales-reserve.sales,18);
   run.slots=['t-free','t-stamp',null];assert.equal(editionResult(run).passed,false);
 });
+
+test('empty lead slots never promote a brief or earn large-type bonuses',()=>{
+  const run=verified(0,['u-lapse','u-printer'],'verify');
+  const withLead=editionResult(run),noLead={...run,slots:[null,'u-lapse','u-printer']};
+  const standard=editionResult(noLead),large=editionResult({...noLead,size:'large'});
+  assert.ok(withLead.sales>standard.sales);
+  assert.equal(large.sales,standard.sales);assert.equal(large.trust,standard.trust);assert.equal(large.pressure,standard.pressure);
+});
 test('passing requires two checked stories, not just lucky true selections',()=>{
   const run=freshRun(0);run.slots=['u-lapse','u-printer',null];run.decision='verify';
   assert.equal(editionResult(run).passed,false);

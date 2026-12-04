@@ -32,9 +32,10 @@ export function completedProgress(progress,run,result){
 }
 export function editionResult(run,assumptions={}){
   const chapter=CHAPTERS[run.chapter];
-  const stories=run.slots.filter(Boolean).map(id=>chapter.cards.find(c=>c.id===id)).filter(Boolean).map(c=>({...c,truth:assumptions[c.id]??c.truth}));
+  const stories=run.slots.map((id,slot)=>{const c=chapter.cards.find(c=>c.id===id);return c?{...c,slot,truth:assumptions[c.id]??c.truth}:null;}).filter(Boolean);
   let sales=0,trust=45+(run.inheritedTrust||0),pressure=14+(run.inheritedPressure||0);const notes=[`起始：公信力${trust}，政治压力${pressure}。`];
-  for(const [i,c] of stories.entries()){
+  for(const c of stories){
+    const i=c.slot;
     const checked=evidenceCount(run,c.id);
     const saleChange=Math.round(c.value*(i===0?1.25:.75)),riskChange=c.risk*(i===0?.8:.5)*(checked===2?.55:checked===1?.85:1.15)+(c.truth?0:10),trustChange=c.truth?(checked===2?15:checked===1?8:0):-32;
     notes.push(`《${c.title}》：销量+${saleChange}，公信力${trustChange>=0?'+':''}${trustChange}，压力+${riskChange.toFixed(1)}。`);
@@ -45,7 +46,7 @@ export function editionResult(run,assumptions={}){
   }
   if(run.tone==='sensational'){sales+=21;trust-=14;pressure+=20;notes.push('煽情：销量+21、公信力−14、压力+20。');}
   if(run.tone==='watchdog'){pressure+=16;const solid=stories.some(c=>c.risk>=15&&c.truth&&evidenceCount(run,c.id)===2);trust+=solid?5:-4;notes.push(solid?'双重证据让追问有了底气，但压力仍上升。':'揭黑需要强证据，换个前缀不等于完成调查。');}
-  if(run.size==='large'){sales+=8;trust-=5;pressure+=12;notes.push('醒目大字：销量+8、公信力−5、压力+12。');}
+  if(run.size==='large'&&stories.some(c=>c.slot===0)){sales+=8;trust-=5;pressure+=12;notes.push('醒目大字：销量+8、公信力−5、压力+12。');}
   if(chapter.mechanism==='liberty'){
     if(run.decision==='verify'){trust+=6;pressure-=6;notes.push('事前许可终结，出版后的责任依然存在。你以证据换取稳健。');}
     if(run.decision==='unlimited'){sales+=12;pressure+=14;trust-=6;notes.push('抢先刊印扩大声量，但更正栏不能预先免除失实责任。');}
@@ -67,7 +68,7 @@ export function editionResult(run,assumptions={}){
   const salesTarget=chapter.mechanism==='tax'?80:chapter.mechanism==='advertising'?65:55;
   if(sales<salesTarget)mastery.push(`销量达到${salesTarget}`);
   if(pressure>55)mastery.push('压力控制在55以内');
-  const lead=stories[0];
+  const lead=stories.find(c=>c.slot===0);
   if(chapter.mechanism==='liberty'&&(!lead||evidenceCount(run,lead.id)<2))mastery.push('头条完成两条不同核实路径');
   if(chapter.mechanism==='advertising'){
     if(run.decision!=='separate')mastery.push('明确区分广告与新闻');
