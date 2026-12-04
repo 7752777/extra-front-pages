@@ -1,42 +1,14 @@
 @font-face {
   font-family: 'Noto Serif SC';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 500;
   font-display: swap;
-  src: url(/editorial-serif-4.woff2) format('truetype');
+  src: url('/editorial-regular.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Noto Serif SC';
   font-style: normal;
-  font-weight: 500;
+  font-weight: 600 900;
   font-display: swap;
-  src: url(/editorial-serif-5.woff2) format('truetype');
-}
-@font-face {
-  font-family: 'Noto Serif SC';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/editorial-serif-2.woff2) format('truetype');
-}
-@font-face {
-  font-family: 'Noto Serif SC';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/editorial-serif-3.woff2) format('truetype');
-}
-@font-face {
-  font-family: 'Noto Serif SC';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url(/editorial-serif-0.woff2) format('truetype');
-}
-@font-face {
-  font-family: 'Noto Serif SC';
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-  src: url(/editorial-serif-1.woff2) format('truetype');
+  src: url('/editorial-bold.woff2') format('woff2');
 }
