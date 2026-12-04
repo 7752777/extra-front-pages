@@ -1,48 +1,255 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
-// Original procedural woodcut illustration. No external game assets.
-export default function Newsroom({ year = '1690', printing = false, compact = false }) {
-  const modern = Number(year) >= 1900;
-  return <svg className={`newsroom ${printing ? 'is-printing' : ''} ${compact ? 'compact' : ''}`} viewBox="0 0 1200 330" role="img" aria-label={`${year}年编辑部木刻风插画，记者伏案，排字工工作，印刷机等待开动`}>
-    <defs>
-      <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1-1M0 7L7 0M6 8L8 6" stroke="currentColor" strokeWidth=".65" opacity=".25" /></pattern>
-      <pattern id="brick" width="56" height="24" patternUnits="userSpaceOnUse"><path d="M0 0H56M0 24H56M28 0V12M0 12H56M10 12V24M46 12V24" fill="none" stroke="currentColor" strokeWidth=".6" opacity=".35" /></pattern>
-      <pattern id="wood" width="120" height="17" patternUnits="userSpaceOnUse"><path d="M0 2H120M4 12Q50 6 116 12M25 16L91 15" fill="none" stroke="currentColor" strokeWidth=".6" opacity=".4" /></pattern>
-      <pattern id="type" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M1 2H8M1 4H7M1 6H9" stroke="currentColor" strokeWidth=".5" opacity=".55" /></pattern>
-      <g id="window"><path d="M0 100V20Q30-20 60 20V100Z" fill="#e9dcb8" stroke="currentColor" strokeWidth="2"/><path d="M30 1V100M0 44H60M0 75H60" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M5 19L25 4V38H5ZM35 4L55 19V38H35Z" fill="url(#hatch)"/><path d="M-6 103H66" stroke="currentColor" strokeWidth="5"/></g>
-      <g id="book"><rect width="9" height="32" fill="#d0b990" stroke="currentColor"/><path d="M2 5H7M2 26H7" stroke="currentColor"/></g>
-      <g id="sheet"><path d="M0 0L67 2L65 48L-2 46Z" fill="#f2e9d4" stroke="currentColor"/><path d="M6 8H58M6 12H58" stroke="currentColor" strokeWidth="2"/><path d="M6 18H29V38H6ZM35 18H58V38H35" fill="url(#type)"/></g>
-    </defs>
-    <g fill="none" stroke="currentColor" strokeWidth="1">
-      <path d="M0 140H1200M20 140V70L70 37L120 70V140M142 140V95L190 61L235 95V140M1000 140V60L1054 30L1108 60V140M1124 140V89L1160 61L1196 89V140" opacity=".26"/>
-      <path d="M20 76H120M40 90V120M70 90V120M100 90V120M1020 70V113M1045 70V113M1070 70V113M1095 70V113M155 108H222" opacity=".26"/>
-      <path d="M40 37V15H52V46M1068 37V4H1080V44M160 76V46H173V67" opacity=".26"/>
-      <path d="M25 24q15-20 30-10M1090 17q20-18 44-5" opacity=".2"/>
-    </g>
-    <g stroke="currentColor" strokeLinejoin="round">
-      <path d="M142 53L194 16H1005L1053 53Z" fill="#796a53" strokeWidth="2"/>
-      <path d="M162 55H1034V281H162Z" fill="#d6c3a0" strokeWidth="3"/>
-      <path d="M162 55H1034V281H162Z" fill="url(#brick)"/>
-      <path d="M156 54H1042V65H156Z" fill="#a48c66" strokeWidth="2"/>
-      <path d="M180 69H1019V278H180Z" fill="#dfcba6" strokeWidth="2"/>
-      <path d="M179 251H1020V284H179Z" fill="url(#wood)"/>
-      <path d="M179 284L128 317H1070L1020 284Z" fill="#b59a71" strokeWidth="2"/>
-      <path d="M128 317H1070M170 292H1030M153 301H1047M220 284L193 317M380 284L365 317M550 284V317M725 284L735 317M900 284L925 317" fill="none" opacity=".6"/>
-      <use href="#window" x="209" y="89"/><use href="#window" x="388" y="89"/><use href="#window" x="724" y="89"/><use href="#window" x="915" y="89"/>
-      <path d="M505 70V279M512 70V279M679 70V279M686 70V279" strokeWidth="4"/>
-      <path d="M180 70H1018M180 77H1018" strokeWidth="2"/>
-      <g transform="translate(537 87)"><rect width="112" height="48" fill="#f1e2bf" strokeWidth="2"/><text x="56" y="20" textAnchor="middle" fontFamily="Georgia,serif" fontSize="16" fontWeight="bold" fill="currentColor" stroke="none">EXTRA! EXTRA!</text><path d="M9 26H103M9 30H103"/><text x="56" y="42" textAnchor="middle" fontFamily="Georgia,serif" fontSize="9" fill="currentColor" stroke="none">TRUTH · IN TYPE · SINCE 1690</text></g>
-      <g transform="translate(289 89)"><rect width="64" height="98" fill="#a38d68" strokeWidth="2"/><path d="M0 35H64M0 70H64" strokeWidth="3"/>{Array.from({length:6}, (_,i) => <use key={i} href="#book" x={3+i*10} y="3"/>)}{Array.from({length:5}, (_,i) => <use key={i} href="#book" x={5+i*11} y="38"/>)}</g>
-      <g transform="translate(212 192)"><path d="M0 17H140V28H0ZM10 28V86H19V28M121 28V86H130V28" fill="#8d7351" strokeWidth="2"/><path d="M22 0H104V17H22Z" fill="#b99c72"/><path d="M25 3H100V14H25Z" fill="url(#type)"/><path d="M28 2L97-7L106 5L32 12Z" fill="#e7d8b8"/><path d="M35 2L94-3"/><path d="M111-8L127-8L125 17H113Z" fill="#98815e"/><path d="M119-10L134-38M121-13L141-31" strokeWidth="2"/></g>
-      <g className="worker writer" transform="translate(371 174)"><path d="M-20 46L-27 97H-16L-7 55M-7 48L2 97H14L7 45" fill="#6f6450" strokeWidth="2"/><path d="M-28 3Q-45 20-43 46L-4 49L4 14Z" fill="#a79978" strokeWidth="2"/><path d="M-29 14L-54 37L-81 26L-85 32L-52 46L-16 27" fill="#d2b693" strokeWidth="2"/><ellipse cx="-17" cy="-9" rx="14" ry="18" fill="#e5c59d" strokeWidth="2"/><path d="M-33-12Q-36-34-12-31Q5-27-3-11L-9-18L-19-16Z" fill="#605543"/><path d="M-7-7L-2-3L-9 0M-23-5H-20"/><path d="M-37 50H5M-39 53V97M5 53V97" strokeWidth="4"/></g>
-      <g transform="translate(406 216)"><path d="M0 0H75V10H0ZM7 10V62M69 10V62" fill="#a38d68" strokeWidth="3"/><use href="#sheet" x="5" y="-15" transform="rotate(-7 35 0)"/></g>
-      <g className="worker typesetter" transform="translate(580 181)"><path d="M-13 42L-18 99H-6L1 50L11 99H23L15 41Z" fill="#6f6450" strokeWidth="2"/><path d="M-18 1Q-30 17-21 50H22L20 3Z" fill="#c4b28d" strokeWidth="2"/><path d="M-8 4L-6 44H17L12 2" fill="#82775f"/><path d="M-18 7L-41 24L-55 16L-59 23L-39 34L-10 18M20 8L37 31L48 16L55 20L38 43L14 23" fill="#daba91" strokeWidth="2"/><ellipse cx="1" cy="-14" rx="14" ry="17" fill="#e0be94" strokeWidth="2"/><path d="M-16-20L-9-33H10L18-21Z" fill="#75664e" strokeWidth="2"/><path d="M-20-19H23" strokeWidth="3"/><path d="M5-12H8M9-7L14-4L7-2"/></g>
-      <g transform="translate(527 228)"><path d="M0 0H129V11H0ZM9 11V52M119 11V52" fill="#8d7351" strokeWidth="3"/><path d="M3-17H125V0H3Z" fill="#b79d75"/><path d="M8-14H120V-3H8Z" fill="url(#type)"/><path d="M7-14L120-3M36-14V-3M65-14V-3M94-14V-3" strokeWidth="1"/></g>
-      <g transform="translate(719 184)"><path d="M0 45H136V57H0ZM8 57V94M126 57V94" fill="#8d7351" strokeWidth="3"/>{modern ? <><path d="M28 15H98L108 44H18Z" fill="#635b4c" strokeWidth="2"/><path d="M35 3H91V23H35Z" fill="#ede0c3"/><path d="M38 8H85M38 13H85M38 18H85"/><path d="M34 28H93V39H34Z" fill="url(#type)"/></> : <><use href="#sheet" x="31" y="-3"/><path d="M8 10H18V43H8Z" fill="#8b7454"/><path d="M11 9L22-15L24 10Z" fill="#ede0c3"/><path d="M92 14H115V43H92Z" fill="#c4aa7b"/><path d="M104 14V-16L119-27" strokeWidth="2"/></>}</g>
-      <g className="worker editor" transform="translate(822 168)"><path d="M-1 48L-17 106H-4L11 60L18 106H31L27 44" fill="#655e4e" strokeWidth="2"/><path d="M2 2L-6 47L28 49L35 7" fill="#81785f" strokeWidth="2"/><path d="M7 5L-5 30L-41 26L-43 33L0 41L21 17" fill="#cdb08b" strokeWidth="2"/><ellipse cx="17" cy="-12" rx="14" ry="18" fill="#dfbe95" strokeWidth="2"/><path d="M3-18Q0-37 22-32L33-22L30-10L24-18Z" fill="#655644"/><path d="M4-13H29M13-13V-5M23-13V-5"/><path d="M11 2L15 29L21 0" fill="#e7d8b8"/></g>
-      <g className="printing-press" transform="translate(917 186)"><path d="M-17-32H66V-19H-17ZM-5-19V75H5V-19M45-19V75H55V-19M-16 72H67V83H-16Z" fill="#78694f" strokeWidth="3"/><path d="M25-23V21M14 20H43V29H14Z" strokeWidth="5"/><path d="M-13 34H68V45H-13Z" fill="#a18a65" strokeWidth="2"/><path d="M-6 28H59V34H-6Z" fill="#efe0be"/><path d="M26-2H83L93-13" strokeWidth="5" fill="none"/><circle className="press-wheel" cx="28" cy="-35" r="19" fill="none" strokeWidth="3"/><path className="press-spokes" d="M9-35H47M28-54V-16M15-48L41-22M15-22L41-48" strokeWidth="2"/><use className="flying-paper" href="#sheet" x="-4" y="17" transform="scale(.7)"/></g>
-      <path d="M141 317H1080M156 326H1057" strokeWidth="2"/>
-    </g>
-    <g fill="currentColor" fontFamily="Georgia,serif" fontSize="9" letterSpacing="2"><text x="232" y="305">THE NEWS DESK</text><text x="548" y="305">COMPOSING</text><text x="887" y="305">THE PRESS</text></g>
-  </svg>;
+// Original lit, animated 3D set. Workers are articulated continuous figures,
+// not layered SVG body parts. The scene is decorative; every action is also a button.
+export default function Newsroom({ year = '1695', printing = false, compact = false, assignments = [], onStation }) {
+  const mount = useRef(null);
+  const action = useRef(onStation);
+  const live = useRef({ printing, assignments });
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [still, setStill] = useState(false);
+  useEffect(() => { live.current = { printing, assignments }; action.current = onStation; }, [printing, assignments, onStation]);
+  useEffect(() => {
+    let dispose = () => {}, cancelled = false;
+    Promise.all([import('three'),import('three/addons/utils/BufferGeometryUtils.js')]).then(([T,{mergeGeometries}]) => {
+      if (cancelled || !mount.current) return;
+      const host = mount.current;
+      const early=Number(year)<1750,industrial=Number(year)>=1855;
+      let renderer;
+      const mobile=window.matchMedia('(pointer: coarse)').matches || window.innerWidth<900;
+      try { renderer = new T.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'low-power' }); }
+      catch { setFailed(true); return; }
+      const gl=renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');
+      const software=info && /swiftshader|llvmpipe|software/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+      const lightweight=mobile || software;
+      renderer.setPixelRatio(lightweight?1:Math.min(window.devicePixelRatio || 1,1.25));
+      renderer.shadowMap.enabled = !lightweight;
+      renderer.shadowMap.type = T.PCFSoftShadowMap;
+      renderer.outputColorSpace = T.SRGBColorSpace;
+      renderer.toneMapping = T.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.35;
+      host.appendChild(renderer.domElement);
+      const scene = new T.Scene();
+      const camera = new T.OrthographicCamera(-10, 10, 6, -6, .1, 80);
+      camera.position.set(12, 10, 15); camera.lookAt(0, 1.5, 0);
+      const materials = new Map();
+      const mat = color => { if (!materials.has(color)) materials.set(color, new T.MeshLambertMaterial({ color })); return materials.get(color); };
+      const box = (parent, w, h, d, x, y, z, color, rotation = 0) => {
+        const mesh = new T.Mesh(new T.BoxGeometry(w, h, d), mat(color)); mesh.position.set(x,y,z); mesh.rotation.y=rotation;
+        mesh.castShadow = true; mesh.receiveShadow = true; parent.add(mesh); return mesh;
+      };
+      const cylinder = (parent, radius, height, x, y, z, color, sides=16) => {
+        const mesh = new T.Mesh(new T.CylinderGeometry(radius,radius,height,sides),mat(color)); mesh.position.set(x,y,z); mesh.castShadow=true; parent.add(mesh); return mesh;
+      };
+      const sphere = (parent, rx, ry, rz, x,y,z,color) => {
+        const mesh=new T.Mesh(new T.SphereGeometry(1,16,12),mat(color)); mesh.scale.set(rx,ry,rz); mesh.position.set(x,y,z);mesh.castShadow=true;parent.add(mesh);return mesh;
+      };
+      const beam = (parent, a,b,r,color) => {
+        const v1=new T.Vector3(...a),v2=new T.Vector3(...b),delta=v2.clone().sub(v1);
+        const mesh = new T.Mesh(new T.CylinderGeometry(r,r,delta.length(),10),mat(color));
+        mesh.position.copy(v1.add(v2).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),delta.normalize());mesh.castShadow=true;parent.add(mesh);return mesh;
+      };
+      scene.add(new T.HemisphereLight(early?0x779cc1:0xd6d9cc,0x3a241b,early?1.7:2.5));
+      const sunlight = new T.DirectionalLight(industrial?0xdfd1a6:0xffd99d,early?2.5:3.5);sunlight.position.set(2,9,5);sunlight.castShadow=true;
+      sunlight.shadow.mapSize.set(1024,1024);Object.assign(sunlight.shadow.camera,{left:-9,right:9,top:9,bottom:-9});sunlight.shadow.bias=-.002;scene.add(sunlight);
+      const moonlight=new T.DirectionalLight(0x6d9cc7,2);moonlight.position.set(-6,5,-5);scene.add(moonlight);
+      const room = new T.Group();scene.add(room);
+      box(room,14,.5,8.8,0,-.4,0,'#271c18');
+      // Individual floor boards, masonry and exposed timber make a tangible set.
+      for(let row=0;row<15;row++) for(let col=0;col<7;col++) {
+        const wood=['#92653d','#805337','#9a7047','#785036'][(row+col*3)%4];
+        box(room,1.95,.09,.54,-6+col*2,-.09,-3.8+row*.55,wood);
+      }
+      box(room,14,4.7,.25,0,2.25,-4.2,industrial?'#66594b':early?'#624333':'#98784f');
+      box(room,.25,4.7,8.6,-7,2.25,0,'#5e4436');
+      for(let y=0;y<12;y++) for(let x=0;x<25;x++) {
+        box(room,.5,.015,.02,-6.7+x*.55+(y%2)*.2,.25+y*.36,-4.05,'#ab8060');
+      }
+      [-6.7,-2.4,2.2,6.7].forEach(x=>box(room,.22,4.8,.3,x,2.3,-3.98,'#382a22'));
+      box(room,14,.25,.4,0,4.65,-4.05,'#37271e');
+      // Night windows have a cool blue emission, warm interior lights stay local.
+      const glass=new T.MeshLambertMaterial({color:early?0x243a56:industrial?0x748b8d:0xd8b88a,emissive:early?0x182d4c:0x3d4a51,emissiveIntensity:.35});
+      [-4.4,0,4.5].forEach(x=>{
+        box(room,2,2.75,.18,x,2.85,-3.96,'#292c2c');
+        const pane=new T.Mesh(new T.BoxGeometry(1.75,2.45,.07),glass);pane.position.set(x,2.85,-3.8);room.add(pane);
+        [-.62,0,.62].forEach(dx=>box(room,.045,2.55,.12,x+dx,2.85,-3.7,'#272b2b'));
+        [-.65,.2].forEach(dy=>box(room,1.8,.06,.12,x,2.85+dy,-3.69,'#272b2b'));
+        box(room,2.2,.14,.5,x,1.45,-3.7,'#402d21');
+        // Distant roofline silhouettes, seen through the panes.
+        for(let n=0;n<6;n++) box(room,.2,.25+(n%3)*.14,.025,x-.72+n*.28,1.9+(n%3)*.07,-3.73,'#405569');
+      });
+      // Shelves of metal type and stitched books along the left wall.
+      box(room,1.15,3.1,4.5,-6.25,1.5,-.6,'#3e2b20');
+      for(let shelf=0;shelf<5;shelf++) {
+        box(room,1.25,.09,4.6,-6.2,.3+shelf*.57,-.6,'#bd8c55');
+        for(let book=0;book<13;book++)box(room,.7,.35+(book%3)*.05,.19,-6.05,.55+shelf*.57,-2.6+book*.32,['#526461','#963e2d','#b69b6b','#485062'][(book+shelf)%4]);
+      }
+      const paper = (parent,x,y,z,w=.65,d=.42,angle=.1) => {
+        const sheet=box(parent,w,.012,d,x,y,z,'#f3e1b9',angle);
+        for(let line=0;line<4;line++)box(sheet,w*.75,.004,.012,0,.008,-d*.3+line*d*.18,'#84765b');return sheet;
+      };
+      const desk = (x,z,modern=false) => {
+        const g=new T.Group();g.position.set(x,0,z);room.add(g);
+        box(g,2.45,.16,1.25,0,1.15,0,'#5d3722');box(g,2.4,.05,1.2,0,1.26,0,'#bc8a50');
+        [-1,1].forEach(a=>[-.43,.43].forEach(b=>box(g,.15,1.1,.15,a,.53,b,'#4a3024')));
+        box(g,.8,.5,1,-.7,.8,0,'#784b2d');
+        for(let n=0;n<3;n++){box(g,.65,.12,.04,-.7,.63+n*.14,.52,'#a77b4c');sphere(g,.03,.025,.025,-.7,.63+n*.14,.56,'#c7a66b');}
+        paper(g,.1,1.3,.12,.7,.5,-.15);paper(g,.7,1.31,-.2,.55,.4,.25);
+        cylinder(g,.1,.15,-.4,1.36,-.26,'#222b2b');beam(g,[-.4,1.4,-.26],[-.24,1.96,-.2],.012,'#e4cfa0');
+        if(modern){box(g,.62,.14,.4,.2,1.4,-.16,'#273130');box(g,.5,.32,.13,.2,1.55,-.32,'#202726');cylinder(g,.035,.75,.2,1.7,-.3,'#d5c297').rotation.z=Math.PI/2;}
+        return g;
+      };
+      desk(-3.75,1.8,Number(year)>=1900);desk(-.5,-1.65,Number(year)>=1900);
+      // Layout table with full miniature newspaper formes, loose type and ink.
+      const layout=desk(.2,2.4,Number(year)>=1900);
+      paper(layout,0,1.34,0,1.5,.9,0);box(layout,.025,.03,.8,0,1.38,0,'#5b5143');
+      // Complete articulated workers: pelvis connects torso and both legs.
+      const worker=(x,z,shirt,angle=0) => {
+        const g=new T.Group();g.position.set(x,0,z);g.rotation.y=angle;room.add(g);
+        box(g,.42,.34,.3,0,.85,0,'#303b3c');
+        [-.13,.13].forEach(dx=>{beam(g,[dx,.86,0],[dx,.3,.07],.115,'#344140');box(g,.22,.16,.42,dx,.12,.12,'#201e1a');});
+        sphere(g,.3,.43,.2,0,1.25,0,shirt);
+        box(g,.28,.51,.035,0,1.2,.2,'#b9a57f');box(g,.4,.08,.28,0,.94,0,'#433125');
+        cylinder(g,.09,.15,0,1.7,0,'#bd8c65');sphere(g,.205,.26,.19,0,1.94,0,'#c6996f');
+        sphere(g,.21,.12,.2,0,2.1,-.01,'#5a3b28');
+        if(Number(year)<1800){cylinder(g,.3,.045,0,2.14,0,'#39382e');cylinder(g,.17,.2,0,2.23,0,'#39382e');}
+        else{cylinder(g,.24,.08,0,2.12,0,'#575e50');box(g,.39,.04,.2,0,2.11,.18,'#575e50');}
+        sphere(g,.045,.065,.06,-.2,1.94,.01,'#bb865e');sphere(g,.045,.065,.06,.2,1.94,.01,'#bb865e');
+        sphere(g,.07,.065,.09,0,1.93,.19,'#c89c72');
+        const arm=new T.Group();arm.position.set(-.24,1.5,0);g.add(arm);
+        beam(arm,[0,0,0],[-.09,-.35,.13],.09,shirt);beam(arm,[-.09,-.35,.13],[.03,-.46,.45],.072,'#d0a77d');sphere(arm,.08,.06,.09,.03,-.46,.45,'#d0a77d');
+        beam(g,[.24,1.5,0],[.34,1.16,.1],.09,shirt);beam(g,[.34,1.16,.1],[.18,1.08,.49],.07,'#d0a77d');
+        sphere(g,.08,.06,.08,.18,1.08,.49,'#d0a77d');
+        return {g,arm,origin:new T.Vector3(x,0,z)};
+      };
+      const editor=worker(.2,1.25,'#704236',Math.PI);
+      const reporter1=worker(-3.9,.55,'#537273',Math.PI);
+      const reporter2=worker(-.5,-2.8,'#a07b4a',0);
+      const printer=worker(4.9,.8,'#6d795d',-Math.PI/2);
+      // Wooden common press, connected screw, platen and rails.
+      const press=new T.Group();press.position.set(3.7,0,-.65);room.add(press);
+      [-.82,.82].forEach(x=>box(press,.24,3.3,.3,x,1.65,0,'#382c24'));
+      box(press,2.05,.3,.5,0,3.18,0,'#4b3828');box(press,2.1,.22,1.9,0,1.03,.55,'#6c4a2c');
+      [-.85,.85].forEach(x=>box(press,.2,.95,.22,x,.48,.6,'#3d3024'));
+      cylinder(press,.12,1.4,0,2.49,0,'#b79b62');
+      for(let i=0;i<12;i++){const ring=new T.Mesh(new T.TorusGeometry(.14,.022,6,14),mat('#66513a'));ring.rotation.x=Math.PI/2;ring.position.set(0,1.9+i*.1,0);press.add(ring);}
+      const platen=box(press,1.35,.2,.95,0,1.8,0,'#353b35');
+      beam(press,[-.7,2.2,0],[.8,2.2,0],.045,'#a08350');paper(press,0,1.16,.8,1.1,.85,0);
+      const flywheel=new T.Group();flywheel.position.set(.1,1.6,-.45);press.add(flywheel);
+      const wheel=new T.Mesh(new T.TorusGeometry(.55,.06,8,28),mat('#333c36'));flywheel.add(wheel);
+      for(let i=0;i<4;i++){const a=i*Math.PI/2;beam(flywheel,[0,0,0],[Math.cos(a)*.55,Math.sin(a)*.55,0],.03,'#333c36');}
+      // Crates, drying sheets and paper piles round out the diorama.
+      for(let n=0;n<7;n++)paper(room,5.5,.12+n*.055,2.5,.9,.65,n*.03);
+      box(room,1.1,.75,.9,5.6,.35,2.4,'#725438');
+      for(let n=0;n<5;n++)paper(room,2+n*.66,3.4,-3.35,.48,.62,(n%2)*.1);
+      beam(room,[1.65,3.48,-3.4],[5.1,3.48,-3.4],.012,'#ceb780');
+      const lamp = (x,z) => {
+        if(early){
+          cylinder(room,.15,.04,x,1.4,z,'#a88b51');cylinder(room,.045,.38,x,1.6,z,'#e6cc92');sphere(room,.04,.1,.04,x,1.85,z,'#ffcd6b');
+          const glow=new T.PointLight(0xffb957,10,6,2);glow.position.set(x,2,z);scene.add(glow);return glow;
+        }
+        cylinder(room,.3,.05,x,3.85,z,'#262d2a');cylinder(room,.02,.65,x,4.2,z,'#2c3028');
+        const shade=new T.Mesh(new T.ConeGeometry(.45,.3,20,1,true),mat('#39655d'));shade.position.set(x,3.7,z);room.add(shade);
+        const glow=new T.PointLight(0xffb957,15,6,2);glow.position.set(x,3.45,z);scene.add(glow);
+        sphere(room,.1,.1,.1,x,3.53,z,'#ffe1a2');return glow;
+      };
+      const warm=lamp(-3.5,1.7);lamp(1.3,-1.2);
+      if(industrial){
+        // Victorian power train and roller stand, distinct from the wooden press.
+        cylinder(room,.48,2.1,5.7,1.15,-2.65,'#374c4a',24);
+        cylinder(room,.13,3.1,5.7,2.55,-2.65,'#4a4540');
+        box(room,1.3,.9,1.1,5.7,.4,-2.65,'#403b32');box(room,.6,.3,.025,5.7,.38,-2.08,'#a85f32');
+        for(let n=0;n<3;n++){const roll=cylinder(room,.2,1.8,3.6,1.25+n*.35,1,'#465a56',20);roll.rotation.z=Math.PI/2;}
+        beam(room,[4.2,.8,-2],[5.7,.8,-2.65],.085,'#aa9364');
+      }else if(!early){
+        box(room,2.1,1.25,.12,2.5,2.4,-3.72,'#c3ab75');
+        for(let n=0;n<5;n++)paper(room,1.7+n*.35,2.7,-3.6,.25,.3,n*.02);
+        for(let n=0;n<6;n++)box(room,.7,.1,.5,2.1+n*.25,.1+n*.11,-2.9,'#cdbb91');
+      }
+      // Batch hundreds of fixed boards/books/bricks by material. Keep every moving
+      // worker and press part separate so gameplay animations remain articulated.
+      const moving=new Set([editor.g,reporter1.g,reporter2.g,printer.g,flywheel,platen]);
+      const batches=new Map(),originals=[];
+      scene.updateMatrixWorld(true);
+      room.traverse(object=>{
+        if(!object.isMesh)return;
+        for(let p=object;p;p=p.parent)if(moving.has(p))return;
+        const key=object.material.uuid;
+        if(!batches.has(key))batches.set(key,{material:object.material,geometries:[]});
+        batches.get(key).geometries.push(object.geometry.clone().applyMatrix4(object.matrixWorld));
+        originals.push(object);
+      });
+      for(const {material,geometries} of batches.values()){
+        const geometry=mergeGeometries(geometries,false);
+        if(geometry){const mesh=new T.Mesh(geometry,material);mesh.castShadow=true;mesh.receiveShadow=true;room.add(mesh);}
+        geometries.forEach(g=>g.dispose());
+      }
+      originals.forEach(object=>{object.removeFromParent();object.geometry.dispose();});
+      const dustGeometry=new T.BufferGeometry();const points=[];for(let i=0;i<65;i++)points.push(Math.sin(i*13)*6,.5+(i%11)*.33,Math.cos(i*7)*3);
+      dustGeometry.setAttribute('position',new T.Float32BufferAttribute(points,3));
+      const dust=new T.Points(dustGeometry,new T.PointsMaterial({color:0xf8dcb1,size:.022,transparent:true,opacity:.38}));scene.add(dust);
+      const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+      let frame, visible=true,inView=true,start=performance.now(),last=0,slowFrames=0,frozen=false,lastState='';
+      const intersect=new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;});intersect.observe(host);
+      const resize=()=>{
+        const width=host.clientWidth,height=host.clientHeight,aspect=width/Math.max(height,1);
+        const span=aspect<1.3?9:6.2;
+        camera.left=-span*aspect;camera.right=span*aspect;camera.top=span;camera.bottom=-span;
+        camera.updateProjectionMatrix();renderer.setSize(width,height,false);
+        renderer.render(scene,camera);
+      };
+      const observer=new ResizeObserver(resize);observer.observe(host);resize();
+      const ray=new T.Raycaster(),pointer=new T.Vector2();
+      const click=event=>{
+        if(!action.current)return;
+        const rect=renderer.domElement.getBoundingClientRect();pointer.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);
+        ray.setFromCamera(pointer,camera);const hits=ray.intersectObjects(room.children,true);
+        if(hits.length){const x=hits[0].point.x;action.current(x<-1.8?'inbox':x>2?'print':'desk');}
+      };
+      renderer.domElement.addEventListener('click',click);
+      const visibility=()=>{visible=!document.hidden;};document.addEventListener('visibilitychange',visibility);
+      const render=()=>{
+        frame=requestAnimationFrame(render);if(!visible || !inView)return;
+        const now=performance.now();if(now-last<(lightweight?50:33))return;
+        last=now;
+        const state=JSON.stringify([live.current.printing,live.current.assignments]);
+        if((frozen || reduce.matches) && state===lastState && !live.current.printing)return;
+        lastState=state;
+        const t=(performance.now()-start)/1000;
+        if(!reduce.matches){
+          editor.arm.rotation.x=Math.sin(t*3)*.065;printer.arm.rotation.z=Math.sin(t*1.5)*.08;
+          [reporter1,reporter2].forEach((p,index)=>{
+            const busy=live.current.assignments.some(a=>a.reporter===index);
+            p.g.position.x=T.MathUtils.lerp(p.g.position.x,p.origin.x+(busy?-1.4:0),.02);
+            p.g.position.y=busy?Math.abs(Math.sin(t*5))*.045:0;p.arm.rotation.x=Math.sin(t*2+index)*.07;
+          });
+          flywheel.rotation.z=t*(live.current.printing?7:.2);
+          platen.position.y=1.8+(live.current.printing?Math.sin(t*14)*.22:0);
+          warm.intensity=15+Math.sin(t*2.1)*.4;dust.rotation.y=Math.sin(t*.07)*.04;
+        }
+        const drawStart=performance.now();renderer.render(scene,camera);
+        if(performance.now()-drawStart>45)slowFrames++;else slowFrames=0;
+        if(slowFrames>=5 && !frozen){frozen=true;setStill(true);}
+      };
+      render();setReady(true);
+      dispose=()=>{
+        cancelAnimationFrame(frame);observer.disconnect();intersect.disconnect();document.removeEventListener('visibilitychange',visibility);renderer.domElement.removeEventListener('click',click);
+        scene.traverse(object=>{object.geometry?.dispose();});materials.forEach(m=>m.dispose());glass.dispose();dust.material.dispose();renderer.dispose();renderer.domElement.remove();
+      };
+    }).catch(()=>setFailed(true));
+    return ()=>{cancelled=true;dispose();};
+  },[year]);
+  return <div className={`newsroom-world ${compact?'compact':''} ${ready?'world-ready':''}`}>
+    <div ref={mount} className="world-canvas" role="img" aria-label={`${year}年立体报馆：蓝色夜窗、暖灯下的记者、排版桌与运转的木制印刷机`}/>
+    {!ready && <div className="world-loading"><span className="ink-loader"/>{failed?'报馆已就绪，请使用下方工作台。':'正在点亮编辑部…'}</div>}
+    <span className="world-location">{Number(year)<1800?'FLEET STREET · LONDON':Number(year)<1900?'THE INDUSTRIAL PRESS · LONDON':'THE BRITISH NEWSROOM'}<i>{year} · 截稿之夜</i></span>
+    <div className="world-vignette"/>
+    {still && <span className="world-mode">流畅模式 · 场景随操作更新</span>}
+    {onStation && <nav className="world-stations" aria-label="报馆工作站">
+      <button onClick={()=>onStation('inbox')}><i>01</i>来稿匣<span>收下新线索</span></button>
+      <button onClick={()=>onStation('desk')}><i>02</i>记者桌<span>{assignments.length?`${assignments.length}位记者核实中`:'派人走一趟'}</span></button>
+      <button onClick={()=>onStation('print')}><i>03</i>印刷间<span>{printing?'印刷机运转中':'让头版见报'}</span></button>
+    </nav>}
+  </div>;
 }
