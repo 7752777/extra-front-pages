@@ -1,5 +1,52 @@
 # 号外！三百年头版
 
-Extra! Three Centuries of Front Pages — an original newspaper-history strategy game.
+**Extra! Three Centuries of Front Pages** — 一款关于销量、真相与权力的英美新闻史策略网页游戏。
 
-Development is in progress. Historical sources, AI disclosures, and instructions will accompany the playable build.
+玩家在截稿前阅读来稿、派记者核实、排出三栏头版、选择措辞并签字付印。每期同步结算销量热度、公信力和政治压力，解锁史料卡及没有标准答案的伦理问题。1690年的查封不会因高分而消失：游戏评价与历史结局分开。
+
+## 本地运行
+
+需要 Node.js 22 或更高版本（本项目在 Node 24 验证）。
+
+```sh
+npm ci
+npm run dev
+```
+
+```sh
+npm run check   # 规则与存档测试 + 生产构建
+npm run preview # 在4173端口预览生产版本
+```
+
+无后端、无账户、无玩家数据上传、无客户端密钥。进度仅保存在浏览器localStorage；浏览器禁止存储时会明确提醒。失焦自动暂停，声音默认关闭，可调音量；尊重系统减少动态效果设置。
+
+## 部署
+
+```sh
+npm run build
+npx wrangler pages deploy dist --project-name extra-front-pages --branch main
+```
+
+Cloudflare授权只在部署环境中通过 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID` 注入，绝不写入源码。`dist` 可部署到任意静态网站服务。
+
+## 设计与史实
+
+- 当前开放前三章：1690《公共事件》、1704《波士顿新闻信》、1735曾格案。
+- 原创木刻风SVG编辑部、纸纹、出版动效；可拖拽排版，也可用44px以上按钮操作。
+- 每个真实事件有固定史实锚点，机构馆藏、法院史与判例均在游戏内给出处。
+- 来信、对话、假稿、经营数值为教学模拟；史料卡复刻是原创版式，不冒充原件扫描。
+- 具体来源、争议与版本边界见 [研究记录](docs/RESEARCH.md)。
+
+## AI与人工参与（比赛披露）
+
+Devin（Cognition；具体底层模型版本未披露）参与策划、程序、美术、剧情、关卡与交互。AI辅助创作的情境标题、信件与假稿在本地随机组合，**不是实时联网生成的历史事实**。所有固定历史锚点已做AI辅助出处比对，**不能冒充真人学者终审**；提交前需由人类编辑核查日期、译名和争议表述并记录修改。
+
+详细工具、版本可知范围、参与环节、授权与人工核查状态见 [AI制作说明](docs/AI-DISCLOSURE.md)，同样在游戏内“制作说明”中可读。作品不展示参赛者姓名与学校。
+
+## 素材与许可证
+
+代码、原创SVG/CSS、程序合成配乐与音效：MIT。界面图标 Lucide：ISC；React/Vite：MIT；Noto Serif SC：SIL OFL 1.1（网络不可用时使用系统字体）。无外部游戏素材、无未授权音乐录音。配乐为时代启发的原创合成旋律，不声称是历史录音。
+
+## 参赛资料
+
+[作品简介、倒排计划与演示脚本](docs/SUBMISSION.md)。后续试玩记录必须区分AI角色化测试与真人反馈，不能声称已有真人教授终审。
