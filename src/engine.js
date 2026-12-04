@@ -28,7 +28,7 @@ export function choosePolicy(run,decision){
 export function completedProgress(progress,run,result){
   if(!result.passed)return{...progress,run:null};
   const id=CHAPTERS[run.chapter].id,better=result.stars>=(progress.completed[id]||0);
-  return{...progress,run:null,completed:{...progress.completed,[id]:Math.max(result.stars,progress.completed[id]||0)},records:{...progress.records,...(better?{[id]:{sales:result.sales,trust:result.trust,pressure:result.pressure,stars:result.stars}}:{})},unlocked:Math.max(progress.unlocked,Math.min(run.chapter+1,RELEASE_CHAPTERS-1))};
+  return{...progress,run:null,completed:{...progress.completed,[id]:Math.max(result.stars,progress.completed[id]||0)},records:{...progress.records,...(better?{[id]:{sales:result.sales,trust:result.trust,pressure:result.pressure,stars:result.stars,recordedAt:Date.now()}}:{})},unlocked:Math.max(progress.unlocked,Math.min(run.chapter+1,RELEASE_CHAPTERS-1))};
 }
 export function editionResult(run,assumptions={}){
   const chapter=CHAPTERS[run.chapter];
@@ -101,7 +101,8 @@ export function saveProgress(progress,storage,{reset=false}={}){
   try{
     storage??=globalThis.localStorage;const latest=reset?emptySave():readSave(storage),completed={...latest.completed},records={...latest.records};
     for(const[id,stars]of Object.entries(progress.completed||{})){
-      if(stars>=(completed[id]||0)&&progress.records?.[id])records[id]=progress.records[id];
+      const incoming=progress.records?.[id],existing=records[id];
+      if(incoming&&(!existing||stars>(completed[id]||0)||(stars===completed[id]&&(incoming.recordedAt||0)>(existing.recordedAt||0))))records[id]=incoming;
       completed[id]=Math.max(stars,completed[id]||0);
     }
     storage.setItem(SAVE_KEY,JSON.stringify({...progress,records,completed,unlocked:Math.max(latest.unlocked,progress.unlocked||0)}));return true;

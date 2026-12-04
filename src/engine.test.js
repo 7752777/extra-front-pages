@@ -84,6 +84,15 @@ test('completion persists immediately without an ethics answer and clears the dr
   assert.equal(next.unlocked,1);assert.equal(next.run,null);assert.equal(next.completed.london1695,result.stars);
   assert.equal(next.records.london1695.trust,result.trust);
 });
+
+test('stale same-star autosaves cannot replace newer replay records',()=>{
+  let value=null;const storage={getItem:()=>value,setItem:(key,text)=>value=text};
+  const old={...readSave(storage),completed:{london1695:2},records:{london1695:{sales:55,trust:70,pressure:30,stars:2,recordedAt:1}}};
+  saveProgress(old,storage);
+  const newer={...old,records:{london1695:{sales:70,trust:82,pressure:20,stars:2,recordedAt:2}}};
+  saveProgress(newer,storage);saveProgress(old,storage);
+  assert.equal(readSave(storage).records.london1695.sales,70);
+});
 test('two paths improve trust and narrow forecasts; pressure has real consequences',()=>{
   const run=verified(0,['u-lapse','u-printer'],'verify');const once=editionResult(run);
   const forecast=editionForecast(run);assert.ok(forecast.trust[0]<forecast.trust[1]);
