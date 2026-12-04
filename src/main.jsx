@@ -73,7 +73,7 @@ function App() {
     }),1000);
     return ()=>clearInterval(timer);
   },[paused,screen,run?.chapter]);
-  useEffect(() => { if(run?.seconds===0 && screen==='editor' && !printing && modal!=='trial') publish(true); },[run?.seconds]);
+  useEffect(() => { if(run?.seconds===0 && screen==='editor' && !printing && modal!=='trial') publish(true); },[run?.seconds,screen,printing,modal]);
   useEffect(() => {
     const onVisibility = () => { if(document.hidden && screen==='editor') setRun(r=>r?{...r,paused:true}:r); };
     document.addEventListener('visibilitychange',onVisibility); return ()=>document.removeEventListener('visibilitychange',onVisibility);
@@ -89,7 +89,7 @@ function App() {
     setRun(freshRun(index)); setSelected(null); setResult(null); setEthics(null); setMobileTab('inbox'); setScreen('editor'); setModal('briefing'); fx('paper');
   }
   function requestBegin(index) {
-    if (run && run.seconds > 0) { setPendingChapter(index); setModal('replace'); }
+    if (run) { setPendingChapter(index); setModal('replace'); }
     else begin(index);
   }
   function assign(card, reporter) {
@@ -145,7 +145,7 @@ function App() {
     <header className="topbar"><button className="wordmark" aria-label="返回编辑部首页" onClick={()=>{if(printing)return;setModal(null);setScreen('home');}}><span>Extra!</span><i>号外</i></button><span className="topbar-center">一部可以亲手排版的英美新闻史</span><nav aria-label="主导航"><button onClick={()=>setModal('archive')}><BookOpen size={17}/><span>新闻史长卷</span></button><button onClick={()=>setModal('credits')}><span>制作说明</span></button><button className="icon-btn" onClick={()=>setModal('settings')} aria-label="声音与设置">{soundOn?<Volume2 size={18}/>:<VolumeX size={18}/>}</button></nav></header>
     {screen==='home' && <main className="home">
       <div className="edition-line"><span>THE EDITOR’S CHRONICLE</span><span>1690—1972 · 英美新闻史</span><span>策略 × 事实核查 × 历史</span></div>
-      <section className="hero"><div className="hero-copy"><p className="eyebrow"><span className="tiny-line"/> 每一个时代，都需要一张站得住的头版</p><h1>号外！<br/><span>三百年头版</span><sup>®</sup></h1><p className="english-title">THREE CENTURIES OF FRONT PAGES</p><p className="hero-description">销量，还是分量？<br/>穿越三百年的编辑部，把你的判断，印给时代看。</p><div className="hero-actions"><button className="primary" onClick={()=>run&&run.seconds>0?(setScreen('editor'),setRun(r=>({...r,paused:false}))):begin(Math.min(progress.unlocked,RELEASE_CHAPTERS-1))}>{run&&run.seconds>0?'继续这一期':'走进编辑部'}<ArrowRight size={19}/></button><button className="text-button" onClick={()=>setModal('help')}>怎么玩 <ChevronRight size={16}/></button></div><p className="small quiet">单关约3—5分钟 · 自动存档 · 无需登录</p></div>
+      <section className="hero"><div className="hero-copy"><p className="eyebrow"><span className="tiny-line"/> 每一个时代，都需要一张站得住的头版</p><h1>号外！<br/><span>三百年头版</span></h1><p className="english-title">THREE CENTURIES OF FRONT PAGES</p><p className="hero-description">销量，还是分量？<br/>穿越三百年的编辑部，把你的判断，印给时代看。</p><div className="hero-actions"><button className="primary" onClick={()=>run?(setScreen('editor'),setRun(r=>({...r,paused:false}))):begin(Math.min(progress.unlocked,RELEASE_CHAPTERS-1))}>{run?'继续这一期':'走进编辑部'}<ArrowRight size={19}/></button><button className="text-button" onClick={()=>setModal('help')}>怎么玩 <ChevronRight size={16}/></button></div><p className="small quiet">单关约3—5分钟 · 自动存档 · 无需登录</p></div>
       <div className="hero-feature"><div className="issue-stamp"><span>VOL. I — XIV</span><b>让真相<br/>赶上截稿。</b><span>THE PRESS NEVER SLEEPS</span></div><p className="vertical-note">“截稿前，做一张既卖得好<br/>又站得住的头版。”</p><span className="hero-year">1690<span>→ 1972</span></span></div></section>
       <div className="scene-wrap"><span className="scene-caption">FIG. 01 / 一间编辑部，无数次选择</span><Newsroom year="1690"/><span className="scene-edition">EST. 1690<br/>OPEN FOR STORIES</span></div>
       <section className="chapter-section"><div className="section-heading"><div><p className="eyebrow">YOUR NEXT EDITION</p><h2>时代在变，问题还在。</h2></div><button className="text-button" onClick={()=>setModal('archive')}>翻阅历史长卷 <ArrowRight size={17}/></button></div>

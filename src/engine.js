@@ -62,7 +62,8 @@ export function readSave(storage) {
 export function validRun(run) {
   if (!run || !Number.isInteger(run.chapter) || run.chapter < 0 || run.chapter >= RELEASE_CHAPTERS) return false;
   const ids = CHAPTERS[run.chapter].cards.map(c => c.id);
-  return Number.isFinite(run.seconds) && run.seconds > 0 && run.seconds <= DURATION && Array.isArray(run.slots) && run.slots.length === 3 && run.slots.every(id => id === null || ids.includes(id)) && new Set(run.slots.filter(Boolean)).size === run.slots.filter(Boolean).length && Array.isArray(run.cards) && run.cards.length === ids.length && run.cards.every(id => ids.includes(id)) && run.evidence && typeof run.evidence === 'object' && Array.isArray(run.assignments) && Number.isFinite(run.credits) && Number.isFinite(run.elapsed);
+  const pendingTrial = CHAPTERS[run.chapter].mechanism === 'trial' && run.seconds === 0 && !run.decision;
+  return Number.isFinite(run.seconds) && (run.seconds > 0 || pendingTrial) && run.seconds <= DURATION && Array.isArray(run.slots) && run.slots.length === 3 && run.slots.every(id => id === null || ids.includes(id)) && new Set(run.slots.filter(Boolean)).size === run.slots.filter(Boolean).length && Array.isArray(run.cards) && run.cards.length === ids.length && run.cards.every(id => ids.includes(id)) && run.evidence && typeof run.evidence === 'object' && Array.isArray(run.assignments) && Number.isFinite(run.credits) && Number.isFinite(run.elapsed);
 }
 export function saveProgress(progress, storage, { reset = false } = {}) {
   try {

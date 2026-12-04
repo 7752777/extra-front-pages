@@ -41,6 +41,13 @@ test('validates restored edition slots and chapter bounds',()=>{
   assert.equal(validRun({...run,slots:['b-fire','b-fire',null]}),false);
   assert.equal(validRun({...run,slots:['unknown',null,null]}),false);
 });
+test('expired Zenger draft survives reload until the defense is chosen',()=>{
+  const run={...freshRun(2),seconds:0,slots:['z-dismiss','z-jail',null],evidence:{'z-dismiss':1,'z-jail':1}};
+  const storage={getItem:()=>JSON.stringify({version:1,unlocked:2,completed:{},run})};
+  assert.deepEqual(readSave(storage).run,run);
+  assert.equal(validRun({...run,decision:'jury'}),false);
+  assert.equal(validRun({...freshRun(0),seconds:0}),false);
+});
 test('stale tabs cannot erase completed chapters or lower stars',()=>{
   let value=null; const storage={getItem:()=>value,setItem:(_,next)=>{value=next;}};
   const stale=readSave(storage);
