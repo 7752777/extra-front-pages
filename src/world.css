@@ -330,7 +330,7 @@ button,.icon-btn{min-width:44px;min-height:44px}
   75%{opacity:1;transform:translate(-440%,-2px)}
   86%{opacity:1;transform:translate(-220%,1px)}
   96%{opacity:1;transform:translate(0,0)}
-  100%{opacity:0;transform:translate(0,0)}
+  100%{opacity:1;transform:translate(0,0)}
 }
 @media(max-width:900px){
  .screen-editor .painted-world .world-location{top:66px}

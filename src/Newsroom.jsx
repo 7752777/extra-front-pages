@@ -9,7 +9,9 @@ const SCENES={
 };
 
 function ReporterJourney({assignment,year,elapsed}){
-  const [duration]=useState(()=>Math.max(1,assignment.until-elapsed));
+  // The engine ticks whole seconds: travel must finish before its earliest
+  // completion tick, then hold the desk pose until the evidence arrives.
+  const [duration]=useState(()=>Math.max(0,assignment.until-elapsed-1));
   return <img className={`scene-runner runner-${assignment.reporter}`} src={`/newsroom-staff-${year}-${assignment.reporter}.webp`} alt="" aria-hidden="true" style={{'--trip':`${duration}s`}}/>;
 }
 
