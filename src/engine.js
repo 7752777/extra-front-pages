@@ -64,4 +64,13 @@ export function validRun(run) {
   const ids = CHAPTERS[run.chapter].cards.map(c => c.id);
   return Number.isFinite(run.seconds) && run.seconds > 0 && run.seconds <= DURATION && Array.isArray(run.slots) && run.slots.length === 3 && run.slots.every(id => id === null || ids.includes(id)) && new Set(run.slots.filter(Boolean)).size === run.slots.filter(Boolean).length && Array.isArray(run.cards) && run.cards.length === ids.length && run.cards.every(id => ids.includes(id)) && run.evidence && typeof run.evidence === 'object' && Array.isArray(run.assignments) && Number.isFinite(run.credits) && Number.isFinite(run.elapsed);
 }
-export function saveProgress(progress, storage) { try { storage ??= globalThis.localStorage; storage.setItem(SAVE_KEY, JSON.stringify(progress)); return true; } catch { return false; } }
+export function saveProgress(progress, storage, { reset = false } = {}) {
+  try {
+    storage ??= globalThis.localStorage;
+    const latest = reset ? { completed: {}, unlocked: 0 } : readSave(storage);
+    const completed = { ...latest.completed };
+    Object.entries(progress.completed || {}).forEach(([id, stars]) => { completed[id] = Math.max(stars, completed[id] || 0); });
+    storage.setItem(SAVE_KEY, JSON.stringify({ ...progress, completed, unlocked: Math.max(latest.unlocked, progress.unlocked || 0) }));
+    return true;
+  } catch { return false; }
+}

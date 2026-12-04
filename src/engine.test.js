@@ -41,6 +41,16 @@ test('validates restored edition slots and chapter bounds',()=>{
   assert.equal(validRun({...run,slots:['b-fire','b-fire',null]}),false);
   assert.equal(validRun({...run,slots:['unknown',null,null]}),false);
 });
+test('stale tabs cannot erase completed chapters or lower stars',()=>{
+  let value=null; const storage={getItem:()=>value,setItem:(_,next)=>{value=next;}};
+  const stale=readSave(storage);
+  saveProgress({...stale,completed:{boston1690:3,boston1704:2},unlocked:2},storage);
+  saveProgress({...stale,completed:{boston1690:2},run:freshRun(0)},storage);
+  assert.deepEqual(readSave(storage).completed,{boston1690:3,boston1704:2});
+  assert.equal(readSave(storage).unlocked,2);
+  saveProgress(stale,storage,{reset:true});
+  assert.deepEqual(readSave(storage).completed,{});
+});
 test('all playable chapters have two-source evidence and traceable anchors',()=>{
   CHAPTERS.forEach(c=>{assert.ok(c.sources.length);assert.ok(c.fact.length>30);assert.equal(new Set(c.cards.map(x=>x.id)).size,c.cards.length);c.cards.forEach(x=>assert.equal(x.evidence.length,2));});
 });
