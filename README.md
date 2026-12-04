@@ -30,7 +30,7 @@ npm run build
 npm run preview # 4173端口
 ```
 
-React 19、Vite 6、Three.js；无后端、账户、实时模型请求、客户端密钥或玩家数据上传。localStorage存档，声音默认关闭、设置持久化，失焦自动暂停。报馆按渲染能力关闭阴影、合并静态几何，低性能时按操作更新。
+React 19、Vite 6、可选Three.js；无后端、账户、实时模型请求、客户端密钥或玩家数据上传。localStorage存档，声音默认关闭、设置持久化，失焦自动暂停。默认使用自托管的三时代情境原画和完整人物精灵，无需WebGL；玩家切换“立体工作台”后才加载Three.js。轻量原画提供960px响应式版本，低性能3D模式按操作更新。
 
 构建会检查所有界面汉字是否包含在两个字体字重里，防止新增文案产生方框。改文案后如缺字，安装Python的`fonttools`和`brotli`后运行`npm run fonts:subset`，一并提交两个字体及其manifest；正常运行与构建不需要Python。
 
@@ -49,9 +49,10 @@ npx wrangler pages deploy dist --project-name extra-front-pages --branch main
 - 核实后以“史料有载／合理推演／虚构练习”分层，核实前不泄露真假。
 - 玩家报纸为教学设计；另列同年《伦敦公报》影像，不冒充本关报馆原件。
 - Devin（Cognition；底层模型具体版本未披露）参与策划、编程、程序化美术和文案；预先创作后本地抽选，不是实时生成历史事实。
+- 三关原画与六个人物通过Infinite Canvas 1.0.0和指定模型`gpt-image-2.5-sunburst`生成；提示词、实际尺寸、后处理与哈希见[素材记录](docs/ART-MANIFEST.json)。AI情境图不冒充史料。
 - 已做AI辅助网页比对，**未完成人类历史终审**；不把AI角色试玩称作真人教授评审。
 - 当前未采用Higgsfield生成素材。作品内无参赛者姓名、学校。
 
 ## 授权
 
-代码、程序化场景、CSS纸纹、Web Audio合成音频：MIT；Lucide：ISC；React、Vite、Three.js：MIT；本地Noto Serif CJK SC字体子集：SIL OFL 1.1，见`public/FONT-LICENSE.txt`。The Gazette影像含按[OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)使用的公共部门信息，来源与裁切记录见[制作说明](docs/AI-DISCLOSURE.md)。未使用参考游戏素材或外部录音。
+代码、程序化场景、CSS纸纹、Web Audio合成音频：MIT；Lucide：ISC；React、Vite、Three.js：MIT；本地Noto Serif CJK SC字体子集：SIL OFL 1.1，见`public/FONT-LICENSE.txt`。生成图的使用资格须按所用服务条款核对，代码MIT不替代平台授权。The Gazette影像含按[OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)使用的公共部门信息，来源与裁切记录见[制作说明](docs/AI-DISCLOSURE.md)。未使用参考游戏素材或外部录音。

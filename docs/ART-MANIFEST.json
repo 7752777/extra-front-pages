@@ -1,0 +1,111 @@
+{
+  "tool": "Infinite Canvas",
+  "repository": "https://github.com/basketikun/infinite-canvas",
+  "version": "1.0.0",
+  "model": "gpt-image-2.5-sunburst",
+  "boundary": "AI fictional settings, not archival images or verified archaeological reconstructions. The 1695 draft dome was removed before adoption. Provider credentials and URL are not included.",
+  "records": [
+    {
+      "asset": "1695",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-92u06QRaAgs-gkhSJ15ct",
+      "prompt": "Edit this panoramic painted London printing workshop with a strictly local historical correction. Keep the exact room, three complete people, their correct coherent bodies, the wooden common press, warm amber candlelight, deep blue dusk, richly tactile painterly style, and the entire composition. ONLY CHANGE THE VIEW THROUGH THE WINDOWS: remove the large finished cathedral dome completely. This scene is 1695, before Wren's St Paul's dome was complete. Replace that dome and all recognizable landmarks with modest, anonymous seventeenth-century pitched London rooftops and chimney silhouettes against a blue evening sky. There must be NO cathedral dome and NO spire or building pretending to be a specific monument. Preserve all window frames and leaded panes. Do not crop people or change clothing. One unified 1920x768 panoramic scene, no text, no watermark, no UI.",
+      "requestedSize": "1920x768",
+      "actualSize": [
+        1920,
+        768
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; 960px responsive derivative"
+    },
+    {
+      "asset": "1785",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-H-oKivino04z7uZHn_T9T",
+      "prompt": "Create a NEW panoramic background in the same sophisticated hand-painted gouache/oil and subtle copperplate game-art style as the reference, but a visibly DIFFERENT British printing shop in LONDON, JANUARY 1785. This is a fictional newsroom during the founding of the Daily Universal Register, not yet called The Times. Use the reference ONLY for brushwork and believable complete human figures, NOT its timber attic architecture or dusk lighting. Build an airy Georgian brick-and-plaster street-front shop with a large square-paned bow window on the LEFT, cold pale winter morning sunlight cutting diagonally across a cream stone floor, sage green joinery, burgundy ledger bindings, brass details and warm paper. LEFT third: incoming mail and a news-letter pigeonhole by a street door. CENTER: a broad drafting and composing table, bills for advertising, ledgers, loose metal type, quills and an open book; an editor in a long russet Georgian coat and waistcoat seated naturally, a woman in a simple late-Georgian work dress with apron sorting advertising bills. RIGHT third: a large accurate WOODEN COMMON PRINTING PRESS with screw, platen, bar and bed physically connected and an adult printer in shirt sleeves, knee breeches and stockings. No cast-iron Stanhope press (not yet invented). Keep all three figures anatomically coherent with correct connected limbs, whole bodies or believable seated legs and visible feet, not cropped by the bottom. Architecture and workstation arrangement must feel like a new place, not the reference recolored. Put important people within the central 75 percent. No typewriter, telephone, linotype, electric light, steam engine or Victorian cylinder press; no modern graphics. An emotionally alive historical game scene, beautiful painterly materials, nuanced depth and shadows, masterful premium illustration. No readable lettering, no title, no logo, no watermark, no UI. One single unified 2.5:1 panorama.",
+      "requestedSize": "1920x768",
+      "actualSize": [
+        1920,
+        768
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; 960px responsive derivative"
+    },
+    {
+      "asset": "1855",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-h3BBR7dnU69d_r4Orh2tA",
+      "prompt": "Create a NEW panoramic historical newsroom strategy-game background, matching only the reference's premium painterly oil/gouache brushwork and coherent complete human figures. LONDON, 1855, a fictional expanding newspaper printing house after compulsory newspaper stamp duty was abolished. This MUST look like a different place and era: a high-ceilinged Victorian brick industrial hall, tall iron-framed arched windows, steel-blue overcast daylight, ochre dust shafts, oxblood structural beams, dark bottle-green painted iron, a few warm GAS lamps. LEFT third: a crowded correspondence and news-gathering desk with a period brass electric telegraph needle instrument, paper slips and a mail satchel by a door. CENTER: a broad compositors' workbench with loose metal type in cases, ink and sheets, a seated editor in a waistcoat and rolled shirt sleeves, one woman compositor in a modest practical mid-Victorian long dress and apron, both whole anatomically connected bodies with visible seated legs or feet. RIGHT third: a believable large early Victorian steam-driven double-cylinder letterpress with connected iron frame, cylinders, paper feed, flywheel and overhead belt drive; one complete worker in trousers and a cloth cap attending it. Show a stack of newly printed folded sheets. All mechanical parts must feel physically connected. No computer, no telephone, NO TYPEWRITER, NO LINOTYPE machine (invented later), no electric lamps, no modern offset press or modern newspaper vending kiosk. Keep central figures inside central 75 percent, with head and foot breathing room. This is not a photoreal reconstruction, it is a beautiful tactile illustrated game environment with rich depth and intentional silhouettes. Do not repeat the timber room or candle-blue palette of the reference. No readable text, no lettering, no title, no logo, no watermark, no UI. Single unified 2.5:1 panorama.",
+      "requestedSize": "1920x768",
+      "actualSize": [
+        1920,
+        768
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; 960px responsive derivative"
+    },
+    {
+      "asset": "staff",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-xkTvgDUw00RSUP8SgW1WT",
+      "prompt": "Create a clean character-sprite production sheet for the historical newspaper strategy game, matching the reference's beautiful tactile hand-painted oil/gouache look, not photoreal and not low-poly. The entire background is PERFECTLY FLAT PURE CHROMA GREEN, RGB 0,255,0, with NO floor, NO cast shadow, NO green-colored clothing, NO texture or gradient in the background. Exactly SIX standalone complete full-body people, equally spaced in ONE HORIZONTAL ROW, all the same scale, each standing naturally in a three-quarter side view facing LEFT as if about to walk, holding a small leather dispatch satchel or papers. Each entire person, including hair, hands, legs and shoes, is fully visible; coherent anatomically continuous bodies; no floating limbs; no overlap. Allocate one equal 384px-wide vertical cell per person in the 2304x768 image, with each figure centered in their own cell and a generous empty green gap between all figures and between their feet and the bottom. Figure 1 from left: a male London messenger in 1695, brown wool long coat, plain linen shirt, knee breeches, stockings, buckled shoes, natural shoulder-length hair, NO tricorn. Figure 2: a woman letter clerk in 1695, plain linen cap, charcoal bodice, cream apron and grey-brown long work skirt. Figure 3: a male London correspondent in 1785, burgundy Georgian long coat, cream waistcoat, knee breeches, buckled shoes, short tied-back hair. Figure 4: a woman print-shop clerk in 1785, muted blue Georgian work dress, cream apron, simple white cap. Figure 5: a male London reporter in 1855, charcoal waistcoat and brown trousers, white rolled sleeves, dark cloth cap. Figure 6: a woman news-gatherer in 1855, plain rust-brown mid-Victorian long dress and dark shawl, holding papers. No objects separate from their hands, no tables or other scenery. No labels, no letters, no text, no UI, no panels, no collage boxes, no watermarks. Background must be solid pure chroma green everywhere around the six individually isolated whole figures, so it can be removed automatically without cutting up their bodies.",
+      "requestedSize": "2304x768",
+      "actualSize": [
+        2304,
+        819
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; staff sheet chroma-keyed and cropped as six whole-body sprites"
+    }
+  ],
+  "files": {
+    "newsroom-1695-960.webp": {
+      "sha256": "f5282668d61c85e92881098290f3cef6cbae76433eb76d664c917c51d78d76e1",
+      "bytes": 81882
+    },
+    "newsroom-1695.webp": {
+      "sha256": "8811ce64287a1ac0697db8c8a0efcad2b45efcfc69e9f02ed59465f3f770cf4e",
+      "bytes": 251418
+    },
+    "newsroom-1785-960.webp": {
+      "sha256": "ce15f165b7710d11761ff4cadac306bad58f1c225d4ce5b8d77cbf63814c8006",
+      "bytes": 85932
+    },
+    "newsroom-1785.webp": {
+      "sha256": "cd60e0a2b54135b83677655c5430012b64ca387a4cd350580ac9d67a092e66bd",
+      "bytes": 283674
+    },
+    "newsroom-1855-960.webp": {
+      "sha256": "8608ab032594f20c887f3e9a2b9e63290efa6289e5e2e6d2c0ca19245905d787",
+      "bytes": 94326
+    },
+    "newsroom-1855.webp": {
+      "sha256": "7933ad0b34319122ae10fa7080db78ede2f2bf5c92c4c3b7ad1522ad1f021d13",
+      "bytes": 315466
+    },
+    "newsroom-staff-1695-0.webp": {
+      "sha256": "6db5955f7ce94f01421e3c459867980640c8c1305481bb40b96d35154d473c64",
+      "bytes": 79524
+    },
+    "newsroom-staff-1695-1.webp": {
+      "sha256": "386aa8b4d0cf1506cf1704bf1d8f0a8c3c9eeb711ee27e5c648134be5371b0b9",
+      "bytes": 83890
+    },
+    "newsroom-staff-1785-0.webp": {
+      "sha256": "c65cf3a2a35ca29188ff1078c8801ad3cca4f675cae37c0c744fd346a0207494",
+      "bytes": 81930
+    },
+    "newsroom-staff-1785-1.webp": {
+      "sha256": "f7097e3870949df6a399304fba4cddece88e3aeb04d6185470f3caf297f97f7c",
+      "bytes": 89146
+    },
+    "newsroom-staff-1855-0.webp": {
+      "sha256": "06c8135107a7c744dc433baa4a47bf20ee283eaa8df6009d6dc7638d0c4476c0",
+      "bytes": 75034
+    },
+    "newsroom-staff-1855-1.webp": {
+      "sha256": "70ea6d40822ebfe6a19a5f1d0e2803ed315dcc6dada5d5c97d5b70e51a95e4cc",
+      "bytes": 88720
+    }
+  }
+}

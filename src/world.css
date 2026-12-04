@@ -290,3 +290,56 @@ button,.icon-btn{min-width:44px;min-height:44px}
  .modal>.full{bottom:-18px;min-height:44px}
  .toast{bottom:60px;font-size:12px;max-width:75%}
 }
+
+/* Painted stages are the default. WebGL loads only on a deliberate mode switch. */
+.newsroom-portal{position:relative;width:100%;height:100%;min-height:260px}
+.painted-world{isolation:isolate;background:#241f1a}
+.scene-painting{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:0}
+.scene-light,.scene-atmosphere{position:absolute;inset:0;pointer-events:none;z-index:1}
+.scene-light{background:radial-gradient(ellipse at 48% 54%,#ffc56c25,transparent 55%);animation:candle-breath 5s ease-in-out infinite alternate}
+.light-morning .scene-light{background:linear-gradient(120deg,#e9edcf14,transparent 65%);animation:none}
+.light-steam .scene-light{background:radial-gradient(ellipse at 75% 45%,#d9b67c18,transparent 60%)}
+.scene-atmosphere{background:linear-gradient(0deg,#172321bc,transparent 27%,transparent 75%,#1723218c)}
+.scene-hotspots{position:absolute;inset:0;display:grid;grid-template-columns:30% 35% 35%;z-index:2}
+.scene-hotspots button{position:relative;border:0;background:transparent;box-shadow:none;min-width:44px;min-height:44px;cursor:pointer}
+.scene-hotspots span{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);padding:10px 17px;background:#1c2c29ed;color:#f3dfb6;border:1px solid #bf9f69;font-size:14px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s}
+.scene-hotspots button:hover span,.scene-hotspots button:focus-visible span{opacity:1}
+.painted-world .world-location{z-index:3;text-shadow:0 1px 5px #000}
+.painted-world .world-stations{z-index:5}
+.scene-provenance{position:absolute;bottom:7px;left:5%;z-index:4;font-size:12px;letter-spacing:1px;color:#ead6b1;text-shadow:0 1px 4px #000;pointer-events:none}
+.compact .scene-provenance{bottom:83px}
+.scene-style-toggle{position:absolute;right:5%;top:80px;z-index:6;min-width:104px;min-height:44px;padding:9px 13px;border:1px solid #b59a65;background:#1c2c29de;color:#eddbb6;font-size:12px;letter-spacing:1px}
+.scene-style-toggle:hover{background:#725134;color:#fff1ce}
+.hero-feature .scene-style-toggle{top:15%;right:14%}
+.hero-feature .scene-provenance{bottom:30px;left:12%}
+.hero-feature .painted-world .world-location{display:none}
+.screen-editor .editor-scene{height:clamp(340px,36vw,540px)}
+.scene-runner{position:absolute;height:45%;max-height:220px;width:auto;bottom:22%;left:45%;z-index:2;pointer-events:none;filter:drop-shadow(3px 5px 4px #0005);animation:reporter-journey var(--trip) linear both}
+.runner-1{left:53%;bottom:21%}
+.is-printing .scene-painting{animation:press-rumble .18s linear infinite}
+.is-printing .scene-light{opacity:.7}
+.is-paused .scene-runner,.is-paused .scene-light{animation-play-state:paused}
+@keyframes candle-breath{from{opacity:.35}to{opacity:.8}}
+@keyframes press-rumble{0%,100%{transform:translateY(0)}50%{transform:translateY(1px)}}
+@keyframes reporter-journey{
+  0%{opacity:0;transform:translate(0,0)}
+  5%{opacity:1;transform:translate(-20%,-2px)}
+  14%{opacity:1;transform:translate(-190%,1px)}
+  27%{opacity:0;transform:translate(-500%,-2px)}
+  70%{opacity:0;transform:translate(-500%,0)}
+  75%{opacity:1;transform:translate(-440%,-2px)}
+  86%{opacity:1;transform:translate(-220%,1px)}
+  96%{opacity:1;transform:translate(0,0)}
+  100%{opacity:0;transform:translate(0,0)}
+}
+@media(max-width:900px){
+ .screen-editor .painted-world .world-location{top:66px}
+ .scene-style-toggle{top:66px;right:5%}
+ .screen-editor .editor-scene{height:320px}
+ .scene-runner{height:37%;bottom:28%}
+ .hero-feature .scene-painting{object-position:center 48%}
+}
+@media(prefers-reduced-motion:reduce){
+ .scene-light,.scene-painting{animation:none!important}
+ .scene-runner{display:none}
+}
