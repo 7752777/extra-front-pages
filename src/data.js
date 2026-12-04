@@ -14,7 +14,6 @@ export const SOURCES = {
 const card=(id,title,body,beat,value,risk,truth,evidence,anchor,sender='本报通讯员')=>({
   id,title,body,beat,value,risk,truth,evidence,anchor,sender,
   kind:!truth?'fiction':['u-lapse','r-launch','r-type','t-stamp','t-paper','t-ad'].includes(id)?'source':'scenario',
-  versions:[title,`伦敦来讯｜${title}`,`编辑关注：${title}`],
 });
 export const CHAPTERS = [
   {

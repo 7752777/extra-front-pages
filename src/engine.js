@@ -13,7 +13,7 @@ export function freshRun(chapter,seed=Date.now(),previous={}){
 }
 export const arrivalAt=index=>[0,0,18,40,65][index]??0;
 export const evidenceCount=(run,id)=>run.evidence[id]||0;
-export function getHeadline(card,tone,seed=0){const title=card.versions[Math.abs(seed)%card.versions.length];return tone==='sensational'?`${card.risk>=20?'全城热议':'读者聚焦'}｜${card.title}`:tone==='watchdog'?`${card.risk>=15?'追查':'观察'}｜${card.title}`:title;}
+export function getHeadline(card,tone){return tone==='sensational'?`${card.risk>=20?'全城热议':'读者聚焦'}｜${card.title}`:tone==='watchdog'?`${card.risk>=15?'追查':'观察'}｜${card.title}`:card.title;}
 export const policyCost=(chapter,decision)=>CHAPTERS[chapter].mechanism==='tax'&&decision==='expand'?2:0;
 export function dispatchReporter(run,id,reporter){
   if(!run||run.seconds<=0||run.credits<1||![0,1].includes(reporter)||!run.cards.includes(id)||evidenceCount(run,id)>=2||(run.paths?.[id]||[]).includes(reporter)||run.assignments.some(a=>a.reporter===reporter||a.card===id))return run;
