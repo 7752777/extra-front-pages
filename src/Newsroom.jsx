@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useState } from 'react';
 
-const Workshop3D=lazy(()=>import('./Workshop3D.jsx'));
+function UnavailableWorkshop(){return <div className="newsroom-world"><div className="world-fallback"><b>立体场景未能启动</b><span>你仍可使用下方编辑工作台。</span></div></div>;}
+const Workshop3D=lazy(()=>import('./Workshop3D.jsx').catch(()=>({default:UnavailableWorkshop})));
 const SCENES={
   '1695':{name:'烛火中的伦敦印坊',light:'candle'},
   '1785':{name:'创刊日的印字间',light:'morning'},

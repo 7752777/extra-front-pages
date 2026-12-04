@@ -30,7 +30,7 @@ npm run build
 npm run preview # 4173端口
 ```
 
-React 19、Vite 6、可选Three.js；无后端、账户、实时模型请求、客户端密钥或玩家数据上传。localStorage存档，声音默认关闭、设置持久化，失焦自动暂停。默认使用自托管的三时代情境原画和完整人物精灵，无需WebGL；玩家切换“立体工作台”后才加载Three.js。轻量原画提供960px响应式版本，低性能3D模式按操作更新。
+React 19、Vite 6、可选Three.js；无后端、账户、实时模型请求、客户端密钥或玩家数据上传。localStorage存档，声音默认关闭、设置持久化，失焦自动暂停。默认使用自托管的三时代情境原画和完整人物精灵，无需WebGL；切换“立体工作台”或原画加载失败时，才按需加载Three.js。轻量原画提供960px响应式版本，低性能3D模式按操作更新。
 
 构建会检查所有界面汉字是否包含在两个字体字重里，防止新增文案产生方框。改文案后如缺字，安装Python的`fonttools`和`brotli`后运行`npm run fonts:subset`，一并提交两个字体及其manifest；正常运行与构建不需要Python。
 
