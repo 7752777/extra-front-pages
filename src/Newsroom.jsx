@@ -5,7 +5,7 @@ const Workshop3D=lazy(()=>import('./Workshop3D.jsx').catch(()=>({default:Unavail
 const SCENES={
   '1695':{name:'烛火中的伦敦印坊',light:'candle'},
   '1785':{name:'创刊日的印字间',light:'morning'},
-  '1855':{name:'蒸汽与廉价报纸',light:'steam'},
+  '1855':{name:'蒸汽与廉价报纸',light:'steam'}, '1896':{name:'通勤者的半分钟',light:'morning'}, '1914':{name:'蓝铅笔下的战时消息',light:'candle'}, '1922':{name:'无线电与背景案头',light:'steam'},
 };
 
 function ReporterJourney({assignment,year,elapsed}){

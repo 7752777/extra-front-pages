@@ -281,8 +281,10 @@ button,.icon-btn{min-width:44px;min-height:44px}
  .screen-editor .workspace{display:block;margin-top:12px;padding:12px}
  .screen-editor .workspace>.mobile-hide{display:none}
  .screen-editor .workspace>.mobile-show{display:block}
- .screen-editor .mobile-tabs{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;min-height:44px}
- .screen-editor .mobile-tabs button{flex:1}
+ .screen-editor .mobile-tabs{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:50;min-height:44px;padding-bottom:env(safe-area-inset-bottom);background:#1b2c29;border-top:2px solid #ae8951;box-shadow:0 -6px 20px #0002}
+ .screen-editor .mobile-tabs button{flex:1;min-height:44px;color:#a4b29e;display:flex;align-items:center;justify-content:center;gap:8px}
+ .screen-editor .mobile-tabs button.active{color:#efd5a1;background:#354436}
+ .screen-editor .mobile-tabs small{color:#b0ba9f}
  .screen-editor .editor{padding-bottom:70px}
  .modal-backdrop{padding:8px}.modal{padding:18px;max-height:calc(100dvh - 16px)}
  .modal-head{top:-18px;padding-top:6px;margin-bottom:12px}

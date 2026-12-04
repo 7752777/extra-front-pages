@@ -1,6 +1,8 @@
 // British history edition. Anchored facts never change; correspondents are fiction.
-export const RELEASE_CHAPTERS = 3;
+import {EXPANSION_CHAPTERS,EXPANSION_SOURCES} from './expansion.js';
+export const RELEASE_CHAPTERS = 6;
 export const SOURCES = {
+  ...EXPANSION_SOURCES,
   license: {name:'学术数字史料 · The Licensing Act and its lapse in 1695',url:'https://www.copyrighthistory.org/cam/commentary/uk_1662/uk_1662_com_9720071246.html'},
   times: {name:'《泰晤士报》机构史 · 1785创刊、1788改名',url:'https://www.thetimes.com/static/about-us/'},
   tax: {name:'英国议会 · Newspaper Stamp Duties Bill, 24 May 1855',url:'https://api.parliament.uk/historic-hansard/lords/1855/may/24/newspaper-stamp-duties-bill'},
@@ -81,6 +83,7 @@ export const CHAPTERS = [
       card('t-date','今年才开始取消广告税','一份宣传单把广告税、印花税都标在1855年，建议报纸按这个年份做大标题。','公共',39,14,false,['广告税于1853年废除，并非1855年。','纸张税到1861年才废除，三种税不能混作一次改革。'],'故意混合改革年份的练习。','宣传单抄件'),
     ],
   },
+  ...EXPANSION_CHAPTERS,
 ];
 export const TONES = [
   {id:'measured',label:'严肃',hint:'克制准确 · 公信力优先'},

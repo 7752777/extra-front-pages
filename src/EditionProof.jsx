@@ -1,6 +1,6 @@
 import React from 'react';
 import {CHAPTERS} from './data.js';
-import {getHeadline} from './engine.js';
+import {getHeadline} from './engine.js'; import {articlePresentation} from './eraMechanics.js';
 
 export function EditionProof({edition}) {
   if(!edition)return null;
@@ -13,7 +13,7 @@ export function EditionProof({edition}) {
       const story=chapter.cards.find(c=>c.id===id);if(!story)return null;
       return <section key={id} className={`proof-story proof-story-${index} ${index===0&&edition.size==='large'?'large-type':''}`}>
         <small>{['首条','次条','短讯'][index]} · {story.beat}</small>
-        <h3>{getHeadline(story,edition.tone)}</h3><p>{story.body}</p>
+        <h3>{getHeadline(story,edition.tone)}</h3><p>{articlePresentation(edition,chapter,story).body}</p>{articlePresentation(edition,chapter,story).label&&<small className="article-treatment">{articlePresentation(edition,chapter,story).label}</small>}
       </section>;
     })}</div><footer>伦敦来讯 · 编者排印 · 角色与来稿均为教学创作</footer>
   </article>;
@@ -22,7 +22,7 @@ export function EditionProof({edition}) {
 const ARCHIVE={
   '1695':{issue:'3131',date:'1695年11月11—14日（英国旧历）'},
   '1785':{issue:'12610',date:'1785年1月8日'},
-  '1855':{issue:'21735',date:'1855年6月26日'},
+  '1855':{issue:'21735',date:'1855年6月26日'}, '1896':{issue:'26736',date:'1896年5月5日'}, '1914':{issue:'28881',date:'1914年8月28日'}, '1922':{issue:'32779',date:'1922年12月22日'},
 };
 export function ArchivePrint({year}) {
   const item=ARCHIVE[year];if(!item)return null;

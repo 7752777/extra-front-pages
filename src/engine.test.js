@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {freshRun,editionResult,readSave,saveProgress,validRun,dispatchReporter,choosePolicy,completedProgress,editionForecast} from './engine.js';
 import {CHAPTERS} from './data.js';
+import {editArticle,eraEffect,articlePresentation,validEdits,RADIO_FIRST} from './eraMechanics.js';
 
 const verified=(chapter,ids,decision)=>({...freshRun(chapter,42),slots:[...ids,null].slice(0,3),evidence:Object.fromEntries(ids.map(id=>[id,1])),decision});
 
@@ -117,4 +118,58 @@ test('replays draw varied five-card editions; a strong prior issue carries resou
   }
   assert.ok(editions.size>10);
   const next=freshRun(1,42,{sales:85,trust:90,pressure:40});assert.equal(next.credits,7);assert.equal(next.inheritedPressure,6);assert.equal(next.inheritedTrust,3);
+});
+
+const proofFixture=mechanism=>{
+  const cards=[0,1].map((slot)=>({id:`proof-${slot}`,title:`校样${slot}`,body:'主要事实。补充细节。',anchor:'原始材料有明确边界。',value:30,risk:8,truth:true,slot}));
+  return{chapter:{mechanism,cards},run:{cards:cards.map(c=>c.id),slots:cards.map(c=>c.id),seconds:120,elapsed:40,evidence:Object.fromEntries(cards.map(c=>[c.id,2])),edits:{},credits:6},cards};
+};
+test('1896 proof compression changes reading space, visible copy and evidence-dependent trust',()=>{
+  const {chapter,cards}=proofFixture('concise');let {run}=proofFixture('concise');
+  for(const card of cards)run=editArticle(run,chapter,card.id,'full');
+  assert.equal(eraEffect(chapter,run,cards).ready,false);
+  for(const card of cards)run=editArticle(run,chapter,card.id,'brief');
+  const edited=eraEffect(chapter,run,cards);
+  assert.equal(edited.ready,true);assert.equal(edited.sales,10);assert.equal(edited.trust,10);
+  assert.equal(articlePresentation(run,chapter,cards[0]).body,'主要事实。');
+  assert.ok(eraEffect(chapter,{...run,evidence:{...run.evidence,[cards[0].id]:1}},cards).trust<edited.trust);
+});
+test('1914 redaction removes only the fictional sensitive detail and does not change truth',()=>{
+  const {chapter,cards}=proofFixture('censorship');let {run}=proofFixture('censorship');
+  cards[0]={...cards[0],sensitiveText:'虚构码头凌晨三时',body:'情境附件：虚构码头凌晨三时。公共事实另行核查。',truth:false};
+  for(const card of cards)run=editArticle(run,chapter,card.id,'clear');
+  const exposed=eraEffect(chapter,run,cards);
+  run=editArticle(run,chapter,cards[0].id,'redact');
+  const safer=eraEffect(chapter,run,cards);
+  assert.equal(exposed.pressure-safer.pressure,42);assert.ok(safer.sales<exposed.sales);
+  assert.ok(!articlePresentation(run,chapter,cards[0]).body.includes('虚构码头凌晨三时'));
+  assert.equal(cards[0].truth,false);assert.equal(safer.ready,true);
+});
+test('1922 radio competes on a teaching clock and depth needs independent corroboration',()=>{
+  const {chapter,cards}=proofFixture('radio');let {run}=proofFixture('radio');
+  for(const card of cards)run=editArticle(run,chapter,card.id,'wire');
+  assert.equal(eraEffect(chapter,run,cards).sales,0);
+  run={...run,elapsed:RADIO_FIRST};const late=eraEffect(chapter,run,cards);
+  assert.ok(late.sales<0);assert.equal(late.ready,false);
+  run=editArticle(run,chapter,cards[0].id,'background');
+  assert.equal(eraEffect(chapter,run,cards).ready,true);
+  assert.ok(eraEffect(chapter,run,cards).sales>late.sales);
+  run={...run,evidence:{...run.evidence,[cards[0].id]:1}};
+  assert.equal(eraEffect(chapter,run,cards).ready,false);
+  assert.ok(!articlePresentation(run,chapter,cards[0]).body.includes(cards[0].anchor));
+});
+test('proof marks cannot reference foreign cards or modes and paused desks cannot edit',()=>{
+  const {chapter,run,cards}=proofFixture('concise');
+  assert.equal(editArticle(run,chapter,'foreign','brief'),run);
+  assert.equal(editArticle(run,chapter,cards[0].id,'redact'),run);
+  const paused={...run,paused:true};assert.equal(editArticle(paused,chapter,cards[0].id,'brief'),paused);
+  assert.equal(validEdits({...run,edits:{foreign:'brief'}},chapter),false);
+  assert.equal(validEdits({...run,edits:{[cards[0].id]:'redact'}},chapter),false);
+  assert.equal(validEdits({...run,edits:[]},chapter),false);
+});
+test('old completed editions unlock the first newly released chapter without replaying the former finale',()=>{
+  const completed=Object.fromEntries(CHAPTERS.slice(0,3).map(c=>[c.id,2]));
+  const save=readSave({getItem:()=>JSON.stringify({version:1,completed,unlocked:2,records:{},run:null})});
+  assert.equal(save.unlocked,Math.min(3,CHAPTERS.length-1));
+  assert.deepEqual(save.completed,completed);
 });

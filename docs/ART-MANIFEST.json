@@ -56,6 +56,58 @@
       ],
       "quality": "high",
       "postProcessing": "WebP conversion; staff sheet chroma-keyed and cropped as six whole-body sprites"
+    },
+    {
+      "asset": "1896",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-LGcm_Lh4PzpjKzDLqZMZ3",
+      "prompt": "A premium historical strategy-game environment, same masterful hand-painted gouache/oil brushwork and tactile materials as the reference ONLY. Create an entirely new London newspaper office, not the reference room recolored. A single unified 2.5:1 panoramic composition with convincing spatial depth, coherent machinery and three anatomically complete working people whose heads and feet have breathing room. LEFT third incoming dispatches by a door, CENTER a reporter/editor desk, RIGHT third the printing area. Keep important people within central 75 percent. No readable text, no logos, no watermark, no UI; not a photoreal or archaeological reconstruction. LONDON MAY 1896. A bright, ambitious late-Victorian mass-circulation press room in an elegant high-ceilinged street-level brick building. A huge curved fanlight on the LEFT washes pale spring morning light over warm ivory paper, deep forest-green ironwork and cherry-red delivery baskets. LEFT: leather dispatch bags, a wall clock and bundles of letters beside a street door. CENTER: a compact typewriter, a mock-up front page, short wire-service slips and metal type trays; a seated editor in a dark waistcoat and a whole female correspondent in a practical late-Victorian burgundy skirt suit, blouse and modest hat. RIGHT: an imposing late-Victorian rotary letterpress with connected cylinders, gears and rolls, a full-body printer in a cloth cap and apron. This scene is about accessible compact news for busy readers, not a digital dashboard. No cars, no electric neon, no modern offset printer, no computer, no 20th-century appliances. The painterly room must feel airy, confident and commercially energetic, different from the 1855 brick hall.",
+      "requestedSize": "1920x768",
+      "actualSize": [
+        1920,
+        768
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; 960px responsive derivative"
+    },
+    {
+      "asset": "1914",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-UOoXQXsUW9XvK-L8yWHcN",
+      "prompt": "A premium historical strategy-game environment, same masterful hand-painted gouache/oil brushwork and tactile materials as the reference ONLY. Create an entirely new London newspaper office, not the reference room recolored. A single unified 2.5:1 panoramic composition with convincing spatial depth, coherent machinery and three anatomically complete working people whose heads and feet have breathing room. LEFT third incoming dispatches by a door, CENTER a reporter/editor desk, RIGHT third the printing area. Keep important people within central 75 percent. No readable text, no logos, no watermark, no UI; not a photoreal or archaeological reconstruction. LONDON AUTUMN 1914. A tense fictional wartime civilian newspaper sub-editors' room, deep olive-green walls, warm amber shaded electric desk lamps, a rain-dark window and heavy curtains, slate-black machinery. LEFT: a civilian courier's coat and dispatch satchel beside a correspondence counter. CENTER: a wide desk with a blue editorial pencil, ruler, paper strips and a closed censorship file with NO readable marks; a whole male civilian editor in shirtsleeves, waistcoat and braces, and a whole woman correspondent in a sober 1914 long dark skirt, fitted jacket and high-collar blouse examining proofs. Include a plausible early candlestick telephone and a manual typewriter. RIGHT: a tall dark iron rotary letterpress behind a waist-high railing, tended by a complete adult worker. Quiet moral tension, pools of warm light amid olive shadows; NOT a battlefield and NOT World War Two. No Keep Calm posters, no Blitz bombing, no WWII helmets, no radar, no gas masks, no modern microphones or electronics. The room must have its own plan and not be the 1896 office repainted.",
+      "requestedSize": "1920x768",
+      "actualSize": [
+        1920,
+        768
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; 960px responsive derivative"
+    },
+    {
+      "asset": "1922",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-psKPDdLV9ALA2yMYm2szh",
+      "prompt": "A premium historical strategy-game environment, same masterful hand-painted gouache/oil brushwork and tactile materials as the reference ONLY. Create an entirely new London newspaper office, not the reference room recolored. A single unified 2.5:1 panoramic composition with convincing spatial depth, coherent machinery and three anatomically complete working people whose heads and feet have breathing room. LEFT third incoming dispatches by a door, CENTER a reporter/editor desk, RIGHT third the printing area. Keep important people within central 75 percent. No readable text, no logos, no watermark, no UI; not a photoreal or archaeological reconstruction. LONDON NOVEMBER 1922. A fictional newspaper newsroom responding to the newly founded British Broadcasting Company, NOT a BBC studio. Make a stylish but historically restrained early-1920s timber-and-plaster upper-floor office with a sloped glass skylight, soft rainy afternoon silver light, petrol-teal joinery, dusty coral folders and brass details. LEFT: an early domestic valve radio receiver with exposed tuning coils, wooden cabinet, large knobs and headphones at a dispatch listening table, incoming letters and newspapers. CENTER: a typewriter desk, filing folders, source books and explanatory diagrams with no readable text; a seated editor in a brown three-piece suit and a full-body woman reporter in a modest 1922 calf-length dress and cardigan with a leather satchel. RIGHT: the connected cylinders of the newspaper's letterpress visible through a wide opening, with a whole printer. The visual contrast is rapid wireless news versus carefully researched print background. No Broadcasting House (opened 1932), no television, no tape recorder, no modern radio dials, no computer, no fluorescent light, no modern broadcast console. Distinct architecture, lighting, props and color from the earlier rooms.",
+      "requestedSize": "1920x768",
+      "actualSize": [
+        1920,
+        768
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; 960px responsive derivative"
+    },
+    {
+      "asset": "staff-1896-1922",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-afdC6AW3VBJuaLNgCBjBl",
+      "prompt": "Create a clean hand-painted gouache/oil character-sprite production sheet matching the reference's rich, coherent full-body game-art style. EXACTLY SIX complete people in ONE HORIZONTAL ROW at equal scale, on perfectly FLAT PURE CHROMA GREEN RGB 0,255,0. No ground, no cast shadow, no background texture, no green clothes, no scenery. Allocate six equal 384px-wide cells across a 2304x768 canvas, each whole figure centered in its own cell with generous empty gaps and visible shoes below an anatomically connected body. All are civilian London newspaper staff in a three-quarter view facing LEFT and holding a small leather dispatch satchel or papers. Figure 1: male correspondent, 1896, brown tweed jacket and waistcoat, trousers, bowler hat. Figure 2: female correspondent, 1896, burgundy practical skirt suit, cream blouse, modest small hat. Figure 3: male journalist, 1914, charcoal three-piece suit, dark overcoat open, plain cap, no military uniform. Figure 4: female civilian correspondent, 1914, dark navy long skirt, fitted jacket, high-collar blouse, small brimmed hat. Figure 5: male reporter, 1922, muted brown lounge suit, waistcoat and fedora. Figure 6: female reporter, 1922, rust-red calf-length dress and charcoal cardigan, neat short hair. All six people must have intact heads, hands, torsos, legs and shoes, no disjointed limbs, no overlap and no cropped bodies. No labels, no letters, no UI, no panels, no frame, no watermark.",
+      "requestedSize": "2304x768",
+      "actualSize": [
+        2304,
+        1536
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; six whole-body sprites chroma-keyed and cropped without aspect distortion"
     }
   ],
   "files": {
@@ -83,6 +135,30 @@
       "sha256": "7933ad0b34319122ae10fa7080db78ede2f2bf5c92c4c3b7ad1522ad1f021d13",
       "bytes": 315466
     },
+    "newsroom-1896-960.webp": {
+      "sha256": "6c6a2bc47dbd9a09848bc5bb2d8f7d4f6271d577ef8beec06de4af1601f7d3a6",
+      "bytes": 110566
+    },
+    "newsroom-1896.webp": {
+      "sha256": "3f019d0a78214f1eeb0ccb06a8993c09f23c0639d6f9983b7a844669141a6828",
+      "bytes": 388874
+    },
+    "newsroom-1914-960.webp": {
+      "sha256": "93ae204c32a21be0eb3156a3bf9f204eb2f905170e71d93ef89c5c1845c8d478",
+      "bytes": 61890
+    },
+    "newsroom-1914.webp": {
+      "sha256": "8d3997e3c2d1ee9e55b98d8711b3f78eaf167f7cd8dae6409848af21640b329d",
+      "bytes": 212662
+    },
+    "newsroom-1922-960.webp": {
+      "sha256": "264cac87df3ea7fd36af2ae694ed5dc89f685fe7c9be60dd59a1cb3df1a39cca",
+      "bytes": 70822
+    },
+    "newsroom-1922.webp": {
+      "sha256": "6a0c97b1b2254d33a0dcf831fb4bce2f0b26f8700b46a272b305245c93e4b9d5",
+      "bytes": 243332
+    },
     "newsroom-staff-1695-0.webp": {
       "sha256": "6db5955f7ce94f01421e3c459867980640c8c1305481bb40b96d35154d473c64",
       "bytes": 79524
@@ -106,6 +182,30 @@
     "newsroom-staff-1855-1.webp": {
       "sha256": "70ea6d40822ebfe6a19a5f1d0e2803ed315dcc6dada5d5c97d5b70e51a95e4cc",
       "bytes": 88720
+    },
+    "newsroom-staff-1896-0.webp": {
+      "sha256": "2a6d8f2ddc5d3eb5a85dfac667af627573cc79522838d0c45c7cdff2f1176477",
+      "bytes": 68612
+    },
+    "newsroom-staff-1896-1.webp": {
+      "sha256": "c7b30ac876948de2b7cdfa8f4fb948a278d96d9b1f09be6734f3f7bff3e7ed80",
+      "bytes": 70612
+    },
+    "newsroom-staff-1914-0.webp": {
+      "sha256": "83dc9a86ad38931598602a66dfaf25ecc7d39d09f244d2f415c1b7fb8dd98994",
+      "bytes": 68464
+    },
+    "newsroom-staff-1914-1.webp": {
+      "sha256": "2e946369cc0812dca479fbe79d09a24e1354c8da66ffe3f30618411d533914bb",
+      "bytes": 61278
+    },
+    "newsroom-staff-1922-0.webp": {
+      "sha256": "70583c5f4ab3a9e564be79d2a755b2233630ad58bf96c93bc31d4d7783ef3bea",
+      "bytes": 67218
+    },
+    "newsroom-staff-1922-1.webp": {
+      "sha256": "8ade50e9020d71b7db284f5f2f1b5d96b2d50e51458228568c333b81f07e0d58",
+      "bytes": 59928
     }
   }
 }

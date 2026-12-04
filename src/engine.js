@@ -1,4 +1,5 @@
 import { CHAPTERS, RELEASE_CHAPTERS } from './data.js';
+import {eraEffect,validEdits} from './eraMechanics.js';
 
 export const SAVE_KEY='extra-front-pages-britain-v2';
 export const DURATION=210;
@@ -9,7 +10,7 @@ export function freshRun(chapter,seed=Date.now(),previous={}){
   const rng=random(seed),pool=CHAPTERS[chapter].cards;
   const cards=shuffle([...shuffle(pool.filter(c=>c.truth),rng).slice(0,3),...shuffle(pool.filter(c=>!c.truth),rng).slice(0,2)],rng).map(c=>c.id);
   const bonus=previous.sales>=80?1:0;
-  return{chapter,seed,seconds:DURATION,cards,evidence:{},paths:{},assignments:[],slots:[null,null,null],tone:'measured',size:'standard',credits:6+bonus,budget:6+bonus,inheritedPressure:Math.round((previous.pressure||0)*.15),inheritedTrust:previous.trust>=85?3:0,decision:null,paused:false,elapsed:0};
+  return{chapter,seed,seconds:DURATION,cards,evidence:{},paths:{},edits:{},assignments:[],slots:[null,null,null],tone:'measured',size:'standard',credits:6+bonus,budget:6+bonus,inheritedPressure:Math.round((previous.pressure||0)*.15),inheritedTrust:previous.trust>=85?3:0,decision:null,paused:false,elapsed:0};
 }
 export const arrivalAt=index=>[0,0,18,40,65][index]??0;
 export const evidenceCount=(run,id)=>run.evidence[id]||0;
@@ -59,11 +60,13 @@ export function editionResult(run,assumptions={}){
     if(run.decision==='expand'){sales+=18;pressure+=10;notes.push('扩大发行花费2份采访经费；印花税取消，不代表纸张免费。');}
     if(run.decision==='reserve'){trust+=5;pressure-=4;notes.push('你把减税空间留给采访与更稳妥的证据链。');}
   }
+  const era=eraEffect(chapter,run,stories);
+  sales+=era.sales;trust+=era.trust;pressure+=era.pressure;notes.push(...era.notes);
   sales=clamp(Math.round(sales));trust=clamp(Math.round(trust));pressure=clamp(Math.round(pressure));
   const checks=stories.filter(c=>evidenceCount(run,c.id)>0).length;
-  const passed=stories.length>=2&&checks>=2&&trust>=60&&pressure<75&&!!run.decision;
+  const passed=stories.length>=2&&checks>=2&&trust>=60&&pressure<75&&!!run.decision&&era.ready;
   if(pressure>=75)notes.push('经营后果（教学模拟）：应诉与发行受阻，本期需重编。75以上压力不能过关。');
-  const mastery=[];
+  const mastery=[...new Set(era.mastery)];
   if(trust<85)mastery.push('公信力达到85');
   const salesTarget=chapter.mechanism==='tax'?80:chapter.mechanism==='advertising'?65:55;
   if(sales<salesTarget)mastery.push(`销量达到${salesTarget}`);
@@ -89,14 +92,15 @@ export function readSave(storage){
     storage??=globalThis.localStorage;const save=JSON.parse(storage.getItem(SAVE_KEY));if(!save||save.version!==1)return emptySave();
     const completed=Object.fromEntries(Object.entries(save.completed||{}).filter(([id,stars])=>CHAPTERS.some(c=>c.id===id)&&Number.isInteger(stars)&&stars>=1&&stars<=3));
     const records=Object.fromEntries(Object.entries(save.records||{}).filter(([id,r])=>completed[id]&&r&&['sales','trust','pressure','stars'].every(k=>Number.isFinite(r[k])&&r[k]>=0&&r[k]<=100)));
-    return{version:1,completed,records,unlocked:clamp(Number(save.unlocked)||0,0,RELEASE_CHAPTERS-1),run:validRun(save.run)?save.run:null};
+    let next=0;while(next<RELEASE_CHAPTERS&&completed[CHAPTERS[next].id])next++;
+    return{version:1,completed,records,unlocked:clamp(Math.max(Number(save.unlocked)||0,next),0,RELEASE_CHAPTERS-1),run:validRun(save.run)?save.run:null};
   }catch{return emptySave();}
 }
 export function validRun(run){
   if(!run||!Number.isInteger(run.chapter)||run.chapter<0||run.chapter>=RELEASE_CHAPTERS)return false;
   if(!run.paths||typeof run.paths!=='object'||Array.isArray(run.paths)||!Object.values(run.paths).every(path=>Array.isArray(path)&&path.length<=2&&new Set(path).size===path.length&&path.every(n=>[0,1].includes(n))))return false;
   const ids=CHAPTERS[run.chapter].cards.map(c=>c.id),has=id=>run.cards.includes(id);
-  return Number.isFinite(run.seed)&&Number.isFinite(run.seconds)&&run.seconds>0&&run.seconds<=DURATION&&Array.isArray(run.cards)&&run.cards.length===5&&new Set(run.cards).size===5&&run.cards.every(id=>ids.includes(id))&&Array.isArray(run.slots)&&run.slots.length===3&&run.slots.every(id=>id===null||has(id))&&new Set(run.slots.filter(Boolean)).size===run.slots.filter(Boolean).length&&run.evidence&&Object.entries(run.evidence).every(([id,n])=>has(id)&&Number.isInteger(n)&&n>=0&&n<=2)&&Array.isArray(run.assignments)&&run.assignments.every(a=>a&&has(a.card)&&[0,1].includes(a.reporter)&&Number.isFinite(a.until))&&['measured','sensational','watchdog'].includes(run.tone)&&['standard','large'].includes(run.size)&&Number.isFinite(run.credits)&&run.credits>=0&&run.credits<=7&&Number.isFinite(run.elapsed)&&run.elapsed>=0;
+  return Number.isFinite(run.seed)&&Number.isFinite(run.seconds)&&run.seconds>0&&run.seconds<=DURATION&&Array.isArray(run.cards)&&run.cards.length===5&&new Set(run.cards).size===5&&run.cards.every(id=>ids.includes(id))&&Array.isArray(run.slots)&&run.slots.length===3&&run.slots.every(id=>id===null||has(id))&&new Set(run.slots.filter(Boolean)).size===run.slots.filter(Boolean).length&&run.evidence&&Object.entries(run.evidence).every(([id,n])=>has(id)&&Number.isInteger(n)&&n>=0&&n<=2)&&Array.isArray(run.assignments)&&run.assignments.every(a=>a&&has(a.card)&&[0,1].includes(a.reporter)&&Number.isFinite(a.until))&&['measured','sensational','watchdog'].includes(run.tone)&&['standard','large'].includes(run.size)&&Number.isFinite(run.credits)&&run.credits>=0&&run.credits<=7&&Number.isFinite(run.elapsed)&&run.elapsed>=0&&validEdits(run,CHAPTERS[run.chapter]);
 }
 export function saveProgress(progress,storage,{reset=false}={}){
   try{

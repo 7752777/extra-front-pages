@@ -1,0 +1,113 @@
+[
+  {
+    "year": "1896",
+    "summary": "《每日邮报》于1896年5月4日创刊，售价半便士，强调面向忙碌读者的简明紧凑。耶鲁图书馆目录将档案起点记为当天第1号；联合创办人琼斯的回忆录及1921年报社出版物转引了创刊时的自我说明。英国大众报业不是在这一天突然诞生。",
+    "limits": "关于首号卖点和生产能力的叙述，部分来自当事方多年后的自述，不能把宣传数字当作独立测量。两份当事方资料对首日销量记载也不一致，本关不采用单一精确数字。短稿、读者扩大、技术和经营变化之间并非单一因果；阅读格及得分为教学设计，不是历史字数限制。",
+    "adoptedSources": [
+      {
+        "name": "Kennedy Jones, Fleet Street & Downing Street (London: Hutchinson, 1920)",
+        "url": "https://archive.org/details/fleetstreetdowni00joneuoft",
+        "type": "primary",
+        "limitations": "联合创办人事后24年的回忆录，有自我美化倾向；首号原文为转引。读的是archive.org的OCR全文（_djvu.txt）第135–144页一带，页码依OCR所见书页标记，未对照扫描图。"
+      },
+      {
+        "name": "F. A. McKenzie, The Mystery of the Daily Mail, 1896–1921 (London: Associated Newspapers, 1921)",
+        "url": "https://archive.org/details/mysteryofdailyma00mackrich",
+        "type": "primary",
+        "limitations": "报社母公司为25周年自办出版，属机构自述，不可视为无争议事实；首日数字与S1不一致；关于女性读者“首创”的说法属自我宣传。"
+      },
+      {
+        "name": "UK Parliament, Living Heritage: The 1870 Education Act",
+        "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/school/overview/1870educationact/",
+        "type": "institutional",
+        "limitations": "只提供大众读者形成的教育背景，未提及《每日邮报》；不能据此推出报业成功的因果。curl被403，经浏览器正常打开阅读全文。"
+      }
+    ],
+    "humanReview": "Not completed",
+    "mechanic": "A teaching simulation; clocks, reading units, pressure and score consequences are invented."
+  },
+  {
+    "year": "1914",
+    "summary": "1914年8月8日《国土防卫法》获御准，授权以条例处理战时安全；8月28日的修正扩大了授权用语。8月的议会记录已谈及新闻局、报界合作、新闻电报审查及公众知情压力。",
+    "limits": "战时限制不能概括成“所有稿件依法必须预先送审”。法律授权、具体条例、报界自愿送阅及行政实践并非一回事。政府与议员对边界有争论，官方发布也不是自动真实。全部行动地点、时刻、来电与报馆均为虚构教学情境；删节和压力分值不构成法律判断。",
+    "adoptedSources": [
+      {
+        "name": "Defence of the Realm Act 1914 (4 & 5 Geo. 5 c. 29), King's Printer version PDF",
+        "url": "https://www.legislation.gov.uk/ukpga/1914/29/pdfs/ukpga_19140029_en.pdf",
+        "type": "primary",
+        "limitations": "PDF为扫描图像，无文字层；条例本身（Regulations）未读。legislation.gov.uk页脚称内容按OGL v3.0提供（除另有说明），可作公共部门文件影像，但不是报纸版面。"
+      },
+      {
+        "name": "Defence of the Realm (No. 2) Act 1914 (4 & 5 Geo. 5 c. 63) PDF",
+        "url": "https://www.legislation.gov.uk/ukpga/Geo5/4-5/63/pdfs/ukpga_19140063_en.pdf",
+        "type": "primary",
+        "limitations": "仅授权条款；具体条例文本及适用案例未读。"
+      },
+      {
+        "name": "HC Deb 07 August 1914 vol 65 cc2153-6, 'Mr. Churchill and the Press'",
+        "url": "https://api.parliament.uk/historic-hansard/commons/1914/aug/07/mr-churchill-and-the-press",
+        "type": "primary",
+        "limitations": "政府大臣自述，对报界合作的评价有立场；Historic Hansard为数字化版本，可能有OCR错字。"
+      },
+      {
+        "name": "HC Deb 31 August 1914 vol 66 cc454-511, 'The \"Times\" and the Press Censor'",
+        "url": "https://api.parliament.uk/historic-hansard/commons/1914/aug/31/the-times-and-the-press-censor",
+        "type": "primary",
+        "limitations": "全文约12.9万字符，AI按关键词阅读多段而非逐字通读；各方陈述互有冲突；未读《泰晤士报》原文，报道日期8月30日由‘昨天’推断；报道作者姓名未核实，不写入游戏。"
+      },
+      {
+        "name": "The National Archives Discovery, HO 139 'Home Office: Official Press Bureau' (1914-1919)",
+        "url": "https://discovery.nationalarchives.gov.uk/details/r/C9003",
+        "type": "institutional",
+        "limitations": "实际读的是API JSON（https://discovery.nationalarchives.gov.uk/API/records/v1/details/C9003），网页HTML版本未加载；档案原件未查阅；机构行政史为概述，与议会记录在设立时间上需真人核对。"
+      }
+    ],
+    "humanReview": "Not completed",
+    "mechanic": "A teaching simulation; clocks, reading units, pressure and score consequences are invented."
+  },
+  {
+    "year": "1922",
+    "summary": "British Broadcasting Company于1922年10月18日由无线电制造商组建，11月14日开始每日播出。首档节目是傍晚6点由通讯社供稿的新闻；BBC机构史记载，12月23日起按与报界及通讯社的安排，晚7点前不播新闻。",
+    "limits": "1922年是British Broadcasting Company，不是1927年起的British Broadcasting Corporation。不能把“晚7点限制”不加区分地套到11月14日的6点首播。广播新闻供应与时段受到制度和商业关系约束，并非从一开始就全天自行采访。45秒竞争时钟与来稿均为教学创作，不复刻真实节目表。",
+    "adoptedSources": [
+      {
+        "name": "HC Deb 04 May 1922 vol 153 cc1600-2, 'Wireless Messages (Broadcasting)'（邮政总长Kellaway议会发言）",
+        "url": "https://api.parliament.uk/historic-hansard/commons/1922/may/04/wireless-messages-broadcasting",
+        "type": "primary",
+        "limitations": "Hansard数字化版（Historic Hansard，Open Parliament Licence），非官方印刷本页面影像；这是政府方案的宣布，不是最终执照条款。"
+      },
+      {
+        "name": "HC Deb 05 December 1922 vol 159 cc1552-3W, 'British Broadcasting Company'（书面答复，邮政总长Chamberlain）",
+        "url": "https://api.parliament.uk/historic-hansard/written-answers/1922/dec/05/british-broadcasting-company",
+        "type": "primary",
+        "limitations": "书面答复，只涉及股东与资本，不涉及新闻限制。"
+      },
+      {
+        "name": "C. A. Lewis, Broadcasting From Within (London: George Newnes, 1924)，作者时任BBC节目组织者",
+        "url": "https://www.worldradiohistory.com/BOOKSHELF-ARH/History/Broadcasting-From-Within-BBC-Lewis-1924.pdf",
+        "type": "primary",
+        "limitations": "同时代内部人著作，立场亲公司；执照条文为其转引，非执照原件；PDF为worldradiohistory扫描，OCR有错（如'Ios.'=10s.、'i8th'=18th、'72 per cent'疑为7½），页码只按书中印刷页码可见部分，不在此引页码；版权状态未核实，只链接不复制影像。"
+      },
+      {
+        "name": "BBC News, 'About BBC News – History – 1920s'（BBC新闻部历史页）",
+        "url": "http://news.bbc.co.uk/aboutbbcnews/spl/hi/history/noflash/html/1920s.stm",
+        "type": "institutional",
+        "limitations": "BBC机构自述，旧版页面；引用的Daily News、The Times原话为二手转引，本研究未读原报。"
+      },
+      {
+        "name": "History of the BBC, 'BBC begins daily transmissions from 2LO Station, 14 November 1922'",
+        "url": "https://www.bbc.co.uk/historyofthebbc/anniversaries/november/2lo",
+        "type": "institutional",
+        "limitations": "BBC机构自述；'6 pm'与媒体中心'仅7点后'说法在时间上需区分（7点限制始于12月23日）。"
+      },
+      {
+        "name": "London Museum, 'The history of the BBC'（London Stories）",
+        "url": "https://www.londonmuseum.org.uk/collections/london-stories/history-of-the-bbc/",
+        "type": "institutional",
+        "limitations": "面向公众的普及文本；'邮政总署成功试验两个台'的表述过于简化（实际为Marconi的实验台），不作为该细节依据。"
+      }
+    ],
+    "humanReview": "Not completed",
+    "mechanic": "A teaching simulation; clocks, reading units, pressure and score consequences are invented."
+  }
+]
