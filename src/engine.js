@@ -50,8 +50,9 @@ export function editionResult(run) {
   return { sales, trust, pressure, notes, passed, stars: passed ? (trust >= 85 && sales >= 60 ? 3 : 2) : 1, stories: stories.length,
     label: passed ? (trust >= 85 ? '有分量的头版' : '站得住的头版') : '这期需要重编' };
 }
-export function readSave(storage = globalThis.localStorage) {
+export function readSave(storage) {
   try {
+    storage ??= globalThis.localStorage;
     const save = JSON.parse(storage.getItem(SAVE_KEY));
     if (!save || save.version !== 1) return { version: 1, completed: {}, unlocked: 0, run: null };
     const completed = Object.fromEntries(Object.entries(save.completed || {}).filter(([key, v]) => CHAPTERS.some(c => c.id === key) && Number.isInteger(v) && v >= 1 && v <= 3));
@@ -63,4 +64,4 @@ export function validRun(run) {
   const ids = CHAPTERS[run.chapter].cards.map(c => c.id);
   return Number.isFinite(run.seconds) && run.seconds > 0 && run.seconds <= DURATION && Array.isArray(run.slots) && run.slots.length === 3 && run.slots.every(id => id === null || ids.includes(id)) && new Set(run.slots.filter(Boolean)).size === run.slots.filter(Boolean).length && Array.isArray(run.cards) && run.cards.length === ids.length && run.cards.every(id => ids.includes(id)) && run.evidence && typeof run.evidence === 'object' && Array.isArray(run.assignments) && Number.isFinite(run.credits) && Number.isFinite(run.elapsed);
 }
-export function saveProgress(progress, storage = globalThis.localStorage) { try { storage.setItem(SAVE_KEY, JSON.stringify(progress)); return true; } catch { return false; } }
+export function saveProgress(progress, storage) { try { storage ??= globalThis.localStorage; storage.setItem(SAVE_KEY, JSON.stringify(progress)); return true; } catch { return false; } }

@@ -29,6 +29,12 @@ test('invalid or unavailable storage degrades without crashing',()=>{
   assert.equal(readSave({getItem:()=>{throw Error('blocked')}}).unlocked,0);
   assert.equal(saveProgress({}, {setItem:()=>{throw Error('quota')}}),false);
 });
+test('denied localStorage getter does not crash startup or saving',()=>{
+  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw Error('SecurityError');}});
+  try { assert.equal(readSave().run,null); assert.equal(saveProgress({}),false); }
+  finally { if(descriptor) Object.defineProperty(globalThis,'localStorage',descriptor); else delete globalThis.localStorage; }
+});
 test('validates restored edition slots and chapter bounds',()=>{
   const run=freshRun(0);assert.equal(validRun(run),true);
   assert.equal(validRun({...run,chapter:99}),false);
