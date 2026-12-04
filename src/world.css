@@ -160,7 +160,7 @@
 @media print{.newsroom-world,.hero-feature,.hero-bottomline{display:none}.screen-editor .workspace{box-shadow:none;background:white;border:0;padding:0}.screen-editor{background:white}}
 .topbar nav .icon-btn,.screen-editor .deadline .icon-btn,.screen-editor .rule-strip .icon-btn{width:44px;min-width:44px;min-height:44px;height:44px}
 .volume-label input[type=range]{height:44px;min-height:44px}
-.paper-slot button{min-width:44px;min-height:44px;width:44px;height:44px}
+.paper-slot .icon-btn{min-width:44px;min-height:44px;width:44px;height:44px}
 .sources a{display:flex;align-items:center;min-height:44px}
 
 /* The workbench stays usable independently of the 3D rendering budget. */
