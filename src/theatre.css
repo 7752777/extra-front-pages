@@ -305,7 +305,7 @@
   .theatrical .editor-stage .letter-scroll-hint {display:block;position:absolute;bottom:-42px;left:0;right:0;margin:0;color:var(--ivory);text-align:center;font-size:11px;line-height:20px;pointer-events:none;}
   .theatrical .editor-stage:is(.scene-letter,.scene-proof) .desk-art-note {display:none;}
 }
-@media(max-width:800px) and (min-height:501px){
+@media(max-width:800px) and (min-height:501px),(max-width:800px) and (orientation:portrait){
   .theatrical .editor-stage:is(.scene-proof,.scene-letter) .desk-ledger {top:65px;}
   .theatrical .editor-stage:is(.scene-proof,.scene-letter) .desk-ledger>span,.theatrical .editor-stage:is(.scene-proof,.scene-letter) .desk-ledger>p,.theatrical .editor-stage:is(.scene-proof,.scene-letter) .rival-ticket,.theatrical .editor-stage:is(.scene-proof,.scene-letter) .desk-chapter-caption,.theatrical .editor-stage:is(.scene-proof,.scene-letter) .back-to-newsroom {display:none;}
   .theatrical .editor-stage:is(.scene-proof,.scene-letter) .desk-ledger strong {font-size:23px;}
