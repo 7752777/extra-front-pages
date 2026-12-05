@@ -80,7 +80,7 @@ export default function EditorBoard({chapter,run,setRun,paused,dialogOpen,printi
   function debunk(id){if(locked)return;setRun(r=>changeAngle(r,id,'debunk'));setStamp({id:Date.now(),text:'反证成稿'});fx('paper');notify('刊登的是核查结论，不是原来的传言。');}
   function advance(){if(locked)return;setRun(r=>advanceClock(r,nextBeatSeconds(r)));fx('paper');}
   function scoop(){if(locked||run.bulletin||!run.slots[0]||run.credits<1)return;setRun(r=>issueBulletin(r));setStamp({id:Date.now(),text:'快报送出'});fx('print');notify('已发内容不能撤回；改头版也抹不去失实快报。');}
-  function print(){if(!ready){setPaperOpen(true);setSelected(null);notify(count<2?'先排入两篇稿件。':!run.decision?'先在纸样上选定本期编辑原则。':'还有校样未处理；请检查每篇标题下的选项。');requestAnimationFrame(()=>deskRef.current?.querySelector('.desk-paper .desk-notice')?.scrollIntoView({block:'start'}));return;}onPublish();}
+  function print(){if(!ready){setPaperOpen(true);setSelected(null);notify(count<2?'先排入两篇稿件。':!run.decision?'先在纸样上选定本期编辑原则。':'还有校样未处理；请检查每篇标题下的选项。');requestAnimationFrame(()=>deskRef.current?.querySelector('.desk-paper')?.scrollTo({top:0}));return;}onPublish();}
   const printLabel=count<2?'先排两篇稿':!run.decision?'先选本期原则':!era.ready?'校样待签':'签字 · 付印';
   return <main ref={deskRef} className={'editor game-desk editor-stage scene-'+view+' '+(unfolding?'paper-unfold ':'')+(flight?'paper-flight ':'')+(dragging?'drag-in-progress ':'')+(paperOpen?'paper-open ':'')+(focused?'letter-open ':'')+(rivalFocus?'rival-focus ':'')+(run.seconds<45?'last-call':'')}>
     <div className="room-behind-desk" aria-hidden="true"><Newsroom year={chapter.year} compact printing={printing} assignments={run.assignments} elapsed={run.elapsed} paused={locked}/></div>
