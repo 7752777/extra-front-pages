@@ -1,4 +1,5 @@
 import {CHAPTERS} from './data.js';
+import {policyCost} from './eraMechanics.js';
 
 const RIVALS=[['北街报馆',74,78],['橡树报馆',90,81],['铜钟报馆',105,84]];
 export const ENCOUNTER_AT=45;
@@ -7,14 +8,16 @@ export function createDuel(cards,rng){
   return {name,at,score,card:cards[Math.floor(rng()*cards.length)],encounter:['courier','advert','distribution'][Math.floor(rng()*3)]};
 }
 export const encounterPending=run=>!!run?.duel&&run.elapsed>=ENCOUNTER_AT&&!run.encounterChoice;
+export const advertGain=run=>Math.max(0,Math.min(2,7-policyCost(run.chapter,run.decision)-run.credits));
 export function chooseEncounter(run,choice){
   if(!run||run.paused||run.seconds<=0||!encounterPending(run)||!['take','pass'].includes(choice))return run;
   if(choice==='pass')return {...run,encounterChoice:choice};
   const kind=run.duel.encounter;
   if(kind!=='advert'&&run.credits<1)return run;
   if(kind==='advert'){
-    const credits=Math.min(7,run.credits+2);
-    return {...run,encounterChoice:choice,advert:true,credits,budget:Math.max(run.budget||6,credits),slots:[run.slots[0],run.slots[1],null]};
+    const gain=advertGain(run);if(!gain)return run;
+    const credits=run.credits+gain;
+    return {...run,encounterChoice:choice,advert:true,credits,budget:Math.max(run.budget||6,credits+policyCost(run.chapter,run.decision)),slots:[run.slots[0],run.slots[1],null]};
   }
   return {...run,encounterChoice:choice,credits:run.credits-1,...(kind==='courier'?{express:1}:{distribution:true})};
 }

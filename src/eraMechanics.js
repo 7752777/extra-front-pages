@@ -1,4 +1,6 @@
 import {printedCard} from './editorial.js';
+import {CHAPTERS} from './data.js';
+export const policyCost=(chapter,decision)=>CHAPTERS[chapter].mechanism==='tax'&&decision==='expand'?2:0;
 // Era-specific operations are teaching models, not historical measurements.
 export const ERA_MODES = {
   concise: [['full','全稿'],['brief','压成短稿']],

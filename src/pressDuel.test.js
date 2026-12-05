@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {freshRun,advanceClock,nextBeatSeconds,dispatchReporter,placeStory,editionResult,editionForecast,validRun,getHeadline} from './engine.js';
+import {freshRun,advanceClock,nextBeatSeconds,dispatchReporter,placeStory,editionResult,editionForecast,validRun,getHeadline,choosePolicy,readSave} from './engine.js';
 import {CHAPTERS} from './data.js';
 import {printedCard} from './editorial.js';
-import {ENCOUNTER_AT,encounterPending,chooseEncounter,changeAngle,issueBulletin} from './pressDuel.js';
+import {ENCOUNTER_AT,encounterPending,chooseEncounter,changeAngle,issueBulletin,advertGain} from './pressDuel.js';
 import {articlePresentation} from './eraMechanics.js';
 
 test('fast-forward returns actual independent evidence and stops at a decision',()=>{
@@ -49,6 +49,20 @@ test('a paid express delivery affects exactly one subsequent assignment',()=>{
   let run={...freshRun(0,42),elapsed:ENCOUNTER_AT,seconds:165};run.duel={...run.duel,encounter:'courier'};
   run=chooseEncounter(run,'take');run=dispatchReporter(run,run.cards[0],0);assert.equal(run.assignments[0].until-run.elapsed,3);assert.equal(run.express,0);
   run=dispatchReporter(run,run.cards[1],1);assert.ok(run.assignments[1].until-run.elapsed>=8);
+});
+
+test('advert revenue counts expansion escrow so refund and reload preserve the draft',()=>{
+  for(const previous of [{},{sales:85}])for(const spent of [0,1,2]){
+    let run=choosePolicy(freshRun(2,42,previous),'expand');
+    run={...run,credits:run.credits-spent,elapsed:45,seconds:165,duel:{...run.duel,encounter:'advert'}};
+    const before=run,gain=advertGain(run);run=chooseEncounter(run,'take');
+    assert.equal(run.credits+2,before.credits+2+gain);assert.ok(run.credits+2<=7);
+    if(!gain){assert.equal(run,before);assert.equal(run.advert,undefined);}
+    run=choosePolicy(run,'report');assert.ok(run.credits<=7);assert.equal(validRun(run),true);
+    const storage={getItem:()=>JSON.stringify({version:1,completed:{},records:{},unlocked:2,run})};
+    assert.deepEqual(readSave(storage).run,run);
+    assert.equal(choosePolicy(choosePolicy(run,'expand'),'report').credits,run.credits);
+  }
 });
 
 test('malformed competition saves are refused; existing v2 drafts remain valid',()=>{

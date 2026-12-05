@@ -1,7 +1,7 @@
 import React,{useEffect,useRef} from 'react';
 import {Flag,Newspaper,Check,ArrowRight,Coins,Zap} from 'lucide-react';
 import {CHAPTERS} from './data.js';
-import {chooseEncounter,encounterPending} from './pressDuel.js';
+import {chooseEncounter,encounterPending,advertGain} from './pressDuel.js';
 
 export function RivalDuel({run}){
   if(!run.duel)return null;
@@ -28,6 +28,7 @@ export function GameEncounter({run,setRun}){
     return()=>previous?.isConnected&&previous.focus();
   },[]);
   if(!event||!encounterPending(run))return null;
+  const advert=run.duel.encounter==='advert',gain=advert?advertGain(run):0,unaffordable=advert?gain===0:run.credits<1;
   const choose=choice=>setRun(r=>chooseEncounter(r,choice));
   const keydown=e=>{
     if(e.key==='Escape'){e.preventDefault();choose('pass');}
@@ -38,8 +39,8 @@ export function GameEncounter({run,setRun}){
   };
   return <div className="encounter-shade"><section ref={panel} className="encounter-card" role="dialog" aria-modal="true" aria-labelledby="encounter-title" aria-describedby="encounter-body" onKeyDown={keydown}>
     <div className={`encounter-art art-${event.art}`} aria-hidden="true"/><div className="encounter-content"><p className="eyebrow">有人来找总编辑 · 抉择期间暂停截稿</p><h2 id="encounter-title">{event.title}</h2><p id="encounter-body">{event.body}</p>
-    <button className="encounter-take" disabled={run.duel.encounter!=='advert'&&run.credits<1} onClick={()=>choose('take')}><span>{event.take}<small>{event.cost}</small></span><ArrowRight size={20}/></button>
-    {run.duel.encounter!=='advert'&&run.credits<1&&<small>经费不足；可以不接受这次机会。</small>}
+    <button className="encounter-take" disabled={unaffordable} onClick={()=>choose('take')}><span>{event.take}<small>{advert?`经费+${gain}（扩印预留也在7份内）· 少一个新闻版位`:event.cost}</small></span><ArrowRight size={20}/></button>
+    {unaffordable&&<small>{advert?'经费已满；可以不接受这次机会。':'经费不足；可以不接受这次机会。'}</small>}
     <button className="encounter-pass" onClick={()=>choose('pass')}>{event.pass}</button></div>
   </section></div>;
 }

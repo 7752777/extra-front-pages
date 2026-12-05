@@ -1,5 +1,5 @@
 import { CHAPTERS, RELEASE_CHAPTERS } from './data.js';
-import {eraEffect,validEdits} from './eraMechanics.js';
+import {eraEffect,validEdits,policyCost} from './eraMechanics.js';
 import {printedCard} from './editorial.js';
 import {createDuel,encounterPending,ENCOUNTER_AT,pressEffects,duelResult,validPressState} from './pressDuel.js';
 
@@ -43,7 +43,7 @@ export function availableReporter(run,card){
   return [0,1].filter(i=>!run.assignments.some(a=>a.reporter===i||a.card===card.id)&&!(run.paths[card.id]||[]).includes(i)).sort((a,b)=>reporterDuration(card,a)-reporterDuration(card,b))[0]??-1;
 }
 function reporterDuration(card,reporter){return reporter===0?(card.beat==='城市'||card.beat==='商业'?8:12):(card.beat==='公共'||card.beat==='科技'?8:12);}
-export const policyCost=(chapter,decision)=>CHAPTERS[chapter].mechanism==='tax'&&decision==='expand'?2:0;
+export {policyCost};
 export function dispatchReporter(run,id,reporter){
   if(!run||run.paused||run.seconds<=0||run.credits<1||![0,1].includes(reporter)||!run.cards.includes(id)||run.elapsed<arrivalAt(run.cards.indexOf(id))||evidenceCount(run,id)>=2||(run.paths?.[id]||[]).includes(reporter)||run.assignments.some(a=>a.reporter===reporter||a.card===id))return run;
   const card=CHAPTERS[run.chapter].cards.find(c=>c.id===id);
