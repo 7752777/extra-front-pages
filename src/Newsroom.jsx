@@ -33,6 +33,5 @@ export default function Newsroom({year='1695',printing=false,compact=false,assig
         <button onClick={()=>onStation('print')}><i>03</i>印刷间<span>{printing?'印刷机运转中':'让头版见报'}</span></button>
       </nav>}
     </div>}
-    <button className="scene-style-toggle" disabled={paused} onClick={()=>setModel(v=>!v)} aria-pressed={model}>{model?'插画场景':'立体工作台'}</button>
   </div>;
 }

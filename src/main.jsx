@@ -163,7 +163,7 @@ function App() {
         <h3>AI参与与边界</h3><p>Devin（Cognition，底层模型具体版本未披露）参与策划、程序、立体工作台、关卡和情境文案。来稿、读者来信与竞争性话语预先创作后在本地随机组合，不是实时生成历史事实。</p><p>各关原画与完整人物由Infinite Canvas 1.0.0及用户指定渠道的gpt-image-2.5-sunburst生成；整人抠底、裁切后随游戏提供，不拼接躯干与腿部。1695初稿误画的竣工穹顶已移除。情境美术不是史料影像，也不宣称器物考古复原。游戏内不保存或调用生成服务密钥。</p>
         <p>真实事件以列明的馆藏、机构史作为固定锚点。报道标题、信件、对话与经营数值均为教学模拟，不能作为原始史料引用。史料卡单独展示The Gazette同年原报影像，仅用于版式对读，不证明情境来稿。</p>
         <h3>人工核查状态</h3><p>目前完成的是AI辅助的出处交叉比对，不是人类学者终审。提交比赛前，仍须由人类编辑核验日期、人物、译名与争议表述并记录修改。五种角色试玩也是AI代理，不是五位真人。未采用Higgsfield素材；作品内不展示参赛者姓名与学校。</p></section>
-      <section><h3>声音与美术授权</h3><p>生成原画的模型、提示词、处理和哈希记录随源码提供；使用资格须按所用服务条款核对，不以代码MIT替代平台授权。可切换立体工作台为本项目Three.js程序化建模，纸纹为CSS。史料影像来自The Gazette，依OGL v3.0使用公共部门信息。</p><p>六段32小节原创游戏配乐，以VSCO 2 Community Edition的CC0钢琴、弦乐、竖琴、长笛、单簧管和低音提琴采样编排。来源：Versilian Studios；采样为CC0 1.0，许可证随站提供。纸张、木质印章和印刷机音效由Web Audio原创合成。配乐只作时代气质设计，不是历史曲目或历史录音。Lucide图标：ISC；React、Vite、Three.js：MIT；随站Noto Serif CJK SC字体：SIL OFL 1.1。</p>
+      <section><h3>声音与美术授权</h3><p>生成原画的模型、提示词、处理和哈希记录随源码提供；使用资格须按所用服务条款核对，不以代码MIT替代平台授权。原画加载失败时的备用立体背景为本项目Three.js程序化建模，纸纹为CSS。史料影像来自The Gazette，依OGL v3.0使用公共部门信息。</p><p>六段32小节原创游戏配乐，以VSCO 2 Community Edition的CC0钢琴、弦乐、竖琴、长笛、单簧管和低音提琴采样编排。来源：Versilian Studios；采样为CC0 1.0，许可证随站提供。纸张、木质印章和印刷机音效由Web Audio原创合成。配乐只作时代气质设计，不是历史曲目或历史录音。Lucide图标：ISC；React、Vite、Three.js：MIT；随站Noto Serif CJK SC字体：SIL OFL 1.1。</p>
         <h3>学术阅读</h3><p>Jeremy Black, <i>The English Press 1621–1861</i>；James Curran &amp; Jean Seaton, <i>Power Without Responsibility</i>。这两部作品为延伸阅读，具体史实以逐章可追溯来源为准。</p>
         <h3>版本说明</h3><p>当前开放{RELEASE_CHAPTERS}个章节。目标是让选择可玩，让史实有据，让AI的参与可以被诚实地看见。</p><SourceLinks ids={[...new Set(available.flatMap(c=>c.sources))]}/></section>
     </div></Modal>}
