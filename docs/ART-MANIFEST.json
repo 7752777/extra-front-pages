@@ -1,0 +1,407 @@
+{
+  "tool": "Infinite Canvas",
+  "repository": "https://github.com/basketikun/infinite-canvas",
+  "version": "1.0.0",
+  "model": "gpt-image-2.5-sunburst",
+  "boundary": "AI fictional settings, not archival images or verified archaeological reconstructions. The 1695 draft dome was removed before adoption. Provider credentials and URL are not included.",
+  "records": [
+    {
+      "asset": "1695",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-92u06QRaAgs-gkhSJ15ct",
+      "prompt": "Edit this panoramic painted London printing workshop with a strictly local historical correction. Keep the exact room, three complete people, their correct coherent bodies, the wooden common press, warm amber candlelight, deep blue dusk, richly tactile painterly style, and the entire composition. ONLY CHANGE THE VIEW THROUGH THE WINDOWS: remove the large finished cathedral dome completely. This scene is 1695, before Wren's St Paul's dome was complete. Replace that dome and all recognizable landmarks with modest, anonymous seventeenth-century pitched London rooftops and chimney silhouettes against a blue evening sky. There must be NO cathedral dome and NO spire or building pretending to be a specific monument. Preserve all window frames and leaded panes. Do not crop people or change clothing. One unified 1920x768 panoramic scene, no text, no watermark, no UI.",
+      "requestedSize": "1920x768",
+      "actualSize": [
+        1920,
+        768
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; 960px responsive derivative"
+    },
+    {
+      "asset": "1785",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-H-oKivino04z7uZHn_T9T",
+      "prompt": "Create a NEW panoramic background in the same sophisticated hand-painted gouache/oil and subtle copperplate game-art style as the reference, but a visibly DIFFERENT British printing shop in LONDON, JANUARY 1785. This is a fictional newsroom during the founding of the Daily Universal Register, not yet called The Times. Use the reference ONLY for brushwork and believable complete human figures, NOT its timber attic architecture or dusk lighting. Build an airy Georgian brick-and-plaster street-front shop with a large square-paned bow window on the LEFT, cold pale winter morning sunlight cutting diagonally across a cream stone floor, sage green joinery, burgundy ledger bindings, brass details and warm paper. LEFT third: incoming mail and a news-letter pigeonhole by a street door. CENTER: a broad drafting and composing table, bills for advertising, ledgers, loose metal type, quills and an open book; an editor in a long russet Georgian coat and waistcoat seated naturally, a woman in a simple late-Georgian work dress with apron sorting advertising bills. RIGHT third: a large accurate WOODEN COMMON PRINTING PRESS with screw, platen, bar and bed physically connected and an adult printer in shirt sleeves, knee breeches and stockings. No cast-iron Stanhope press (not yet invented). Keep all three figures anatomically coherent with correct connected limbs, whole bodies or believable seated legs and visible feet, not cropped by the bottom. Architecture and workstation arrangement must feel like a new place, not the reference recolored. Put important people within the central 75 percent. No typewriter, telephone, linotype, electric light, steam engine or Victorian cylinder press; no modern graphics. An emotionally alive historical game scene, beautiful painterly materials, nuanced depth and shadows, masterful premium illustration. No readable lettering, no title, no logo, no watermark, no UI. One single unified 2.5:1 panorama.",
+      "requestedSize": "1920x768",
+      "actualSize": [
+        1920,
+        768
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; 960px responsive derivative"
+    },
+    {
+      "asset": "1855",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-h3BBR7dnU69d_r4Orh2tA",
+      "prompt": "Create a NEW panoramic historical newsroom strategy-game background, matching only the reference's premium painterly oil/gouache brushwork and coherent complete human figures. LONDON, 1855, a fictional expanding newspaper printing house after compulsory newspaper stamp duty was abolished. This MUST look like a different place and era: a high-ceilinged Victorian brick industrial hall, tall iron-framed arched windows, steel-blue overcast daylight, ochre dust shafts, oxblood structural beams, dark bottle-green painted iron, a few warm GAS lamps. LEFT third: a crowded correspondence and news-gathering desk with a period brass electric telegraph needle instrument, paper slips and a mail satchel by a door. CENTER: a broad compositors' workbench with loose metal type in cases, ink and sheets, a seated editor in a waistcoat and rolled shirt sleeves, one woman compositor in a modest practical mid-Victorian long dress and apron, both whole anatomically connected bodies with visible seated legs or feet. RIGHT third: a believable large early Victorian steam-driven double-cylinder letterpress with connected iron frame, cylinders, paper feed, flywheel and overhead belt drive; one complete worker in trousers and a cloth cap attending it. Show a stack of newly printed folded sheets. All mechanical parts must feel physically connected. No computer, no telephone, NO TYPEWRITER, NO LINOTYPE machine (invented later), no electric lamps, no modern offset press or modern newspaper vending kiosk. Keep central figures inside central 75 percent, with head and foot breathing room. This is not a photoreal reconstruction, it is a beautiful tactile illustrated game environment with rich depth and intentional silhouettes. Do not repeat the timber room or candle-blue palette of the reference. No readable text, no lettering, no title, no logo, no watermark, no UI. Single unified 2.5:1 panorama.",
+      "requestedSize": "1920x768",
+      "actualSize": [
+        1920,
+        768
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; 960px responsive derivative"
+    },
+    {
+      "asset": "staff",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-xkTvgDUw00RSUP8SgW1WT",
+      "prompt": "Create a clean character-sprite production sheet for the historical newspaper strategy game, matching the reference's beautiful tactile hand-painted oil/gouache look, not photoreal and not low-poly. The entire background is PERFECTLY FLAT PURE CHROMA GREEN, RGB 0,255,0, with NO floor, NO cast shadow, NO green-colored clothing, NO texture or gradient in the background. Exactly SIX standalone complete full-body people, equally spaced in ONE HORIZONTAL ROW, all the same scale, each standing naturally in a three-quarter side view facing LEFT as if about to walk, holding a small leather dispatch satchel or papers. Each entire person, including hair, hands, legs and shoes, is fully visible; coherent anatomically continuous bodies; no floating limbs; no overlap. Allocate one equal 384px-wide vertical cell per person in the 2304x768 image, with each figure centered in their own cell and a generous empty green gap between all figures and between their feet and the bottom. Figure 1 from left: a male London messenger in 1695, brown wool long coat, plain linen shirt, knee breeches, stockings, buckled shoes, natural shoulder-length hair, NO tricorn. Figure 2: a woman letter clerk in 1695, plain linen cap, charcoal bodice, cream apron and grey-brown long work skirt. Figure 3: a male London correspondent in 1785, burgundy Georgian long coat, cream waistcoat, knee breeches, buckled shoes, short tied-back hair. Figure 4: a woman print-shop clerk in 1785, muted blue Georgian work dress, cream apron, simple white cap. Figure 5: a male London reporter in 1855, charcoal waistcoat and brown trousers, white rolled sleeves, dark cloth cap. Figure 6: a woman news-gatherer in 1855, plain rust-brown mid-Victorian long dress and dark shawl, holding papers. No objects separate from their hands, no tables or other scenery. No labels, no letters, no text, no UI, no panels, no collage boxes, no watermarks. Background must be solid pure chroma green everywhere around the six individually isolated whole figures, so it can be removed automatically without cutting up their bodies.",
+      "requestedSize": "2304x768",
+      "actualSize": [
+        2304,
+        819
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; staff sheet chroma-keyed and cropped as six whole-body sprites"
+    },
+    {
+      "asset": "1896",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-LGcm_Lh4PzpjKzDLqZMZ3",
+      "prompt": "A premium historical strategy-game environment, same masterful hand-painted gouache/oil brushwork and tactile materials as the reference ONLY. Create an entirely new London newspaper office, not the reference room recolored. A single unified 2.5:1 panoramic composition with convincing spatial depth, coherent machinery and three anatomically complete working people whose heads and feet have breathing room. LEFT third incoming dispatches by a door, CENTER a reporter/editor desk, RIGHT third the printing area. Keep important people within central 75 percent. No readable text, no logos, no watermark, no UI; not a photoreal or archaeological reconstruction. LONDON MAY 1896. A bright, ambitious late-Victorian mass-circulation press room in an elegant high-ceilinged street-level brick building. A huge curved fanlight on the LEFT washes pale spring morning light over warm ivory paper, deep forest-green ironwork and cherry-red delivery baskets. LEFT: leather dispatch bags, a wall clock and bundles of letters beside a street door. CENTER: a compact typewriter, a mock-up front page, short wire-service slips and metal type trays; a seated editor in a dark waistcoat and a whole female correspondent in a practical late-Victorian burgundy skirt suit, blouse and modest hat. RIGHT: an imposing late-Victorian rotary letterpress with connected cylinders, gears and rolls, a full-body printer in a cloth cap and apron. This scene is about accessible compact news for busy readers, not a digital dashboard. No cars, no electric neon, no modern offset printer, no computer, no 20th-century appliances. The painterly room must feel airy, confident and commercially energetic, different from the 1855 brick hall.",
+      "requestedSize": "1920x768",
+      "actualSize": [
+        1920,
+        768
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; 960px responsive derivative"
+    },
+    {
+      "asset": "1914",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-UOoXQXsUW9XvK-L8yWHcN",
+      "prompt": "A premium historical strategy-game environment, same masterful hand-painted gouache/oil brushwork and tactile materials as the reference ONLY. Create an entirely new London newspaper office, not the reference room recolored. A single unified 2.5:1 panoramic composition with convincing spatial depth, coherent machinery and three anatomically complete working people whose heads and feet have breathing room. LEFT third incoming dispatches by a door, CENTER a reporter/editor desk, RIGHT third the printing area. Keep important people within central 75 percent. No readable text, no logos, no watermark, no UI; not a photoreal or archaeological reconstruction. LONDON AUTUMN 1914. A tense fictional wartime civilian newspaper sub-editors' room, deep olive-green walls, warm amber shaded electric desk lamps, a rain-dark window and heavy curtains, slate-black machinery. LEFT: a civilian courier's coat and dispatch satchel beside a correspondence counter. CENTER: a wide desk with a blue editorial pencil, ruler, paper strips and a closed censorship file with NO readable marks; a whole male civilian editor in shirtsleeves, waistcoat and braces, and a whole woman correspondent in a sober 1914 long dark skirt, fitted jacket and high-collar blouse examining proofs. Include a plausible early candlestick telephone and a manual typewriter. RIGHT: a tall dark iron rotary letterpress behind a waist-high railing, tended by a complete adult worker. Quiet moral tension, pools of warm light amid olive shadows; NOT a battlefield and NOT World War Two. No Keep Calm posters, no Blitz bombing, no WWII helmets, no radar, no gas masks, no modern microphones or electronics. The room must have its own plan and not be the 1896 office repainted.",
+      "requestedSize": "1920x768",
+      "actualSize": [
+        1920,
+        768
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; 960px responsive derivative"
+    },
+    {
+      "asset": "1922",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-psKPDdLV9ALA2yMYm2szh",
+      "prompt": "A premium historical strategy-game environment, same masterful hand-painted gouache/oil brushwork and tactile materials as the reference ONLY. Create an entirely new London newspaper office, not the reference room recolored. A single unified 2.5:1 panoramic composition with convincing spatial depth, coherent machinery and three anatomically complete working people whose heads and feet have breathing room. LEFT third incoming dispatches by a door, CENTER a reporter/editor desk, RIGHT third the printing area. Keep important people within central 75 percent. No readable text, no logos, no watermark, no UI; not a photoreal or archaeological reconstruction. LONDON NOVEMBER 1922. A fictional newspaper newsroom responding to the newly founded British Broadcasting Company, NOT a BBC studio. Make a stylish but historically restrained early-1920s timber-and-plaster upper-floor office with a sloped glass skylight, soft rainy afternoon silver light, petrol-teal joinery, dusty coral folders and brass details. LEFT: an early domestic valve radio receiver with exposed tuning coils, wooden cabinet, large knobs and headphones at a dispatch listening table, incoming letters and newspapers. CENTER: a typewriter desk, filing folders, source books and explanatory diagrams with no readable text; a seated editor in a brown three-piece suit and a full-body woman reporter in a modest 1922 calf-length dress and cardigan with a leather satchel. RIGHT: the connected cylinders of the newspaper's letterpress visible through a wide opening, with a whole printer. The visual contrast is rapid wireless news versus carefully researched print background. No Broadcasting House (opened 1932), no television, no tape recorder, no modern radio dials, no computer, no fluorescent light, no modern broadcast console. Distinct architecture, lighting, props and color from the earlier rooms.",
+      "requestedSize": "1920x768",
+      "actualSize": [
+        1920,
+        768
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; 960px responsive derivative"
+    },
+    {
+      "asset": "staff-1896-1922",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-afdC6AW3VBJuaLNgCBjBl",
+      "prompt": "Create a clean hand-painted gouache/oil character-sprite production sheet matching the reference's rich, coherent full-body game-art style. EXACTLY SIX complete people in ONE HORIZONTAL ROW at equal scale, on perfectly FLAT PURE CHROMA GREEN RGB 0,255,0. No ground, no cast shadow, no background texture, no green clothes, no scenery. Allocate six equal 384px-wide cells across a 2304x768 canvas, each whole figure centered in its own cell with generous empty gaps and visible shoes below an anatomically connected body. All are civilian London newspaper staff in a three-quarter view facing LEFT and holding a small leather dispatch satchel or papers. Figure 1: male correspondent, 1896, brown tweed jacket and waistcoat, trousers, bowler hat. Figure 2: female correspondent, 1896, burgundy practical skirt suit, cream blouse, modest small hat. Figure 3: male journalist, 1914, charcoal three-piece suit, dark overcoat open, plain cap, no military uniform. Figure 4: female civilian correspondent, 1914, dark navy long skirt, fitted jacket, high-collar blouse, small brimmed hat. Figure 5: male reporter, 1922, muted brown lounge suit, waistcoat and fedora. Figure 6: female reporter, 1922, rust-red calf-length dress and charcoal cardigan, neat short hair. All six people must have intact heads, hands, torsos, legs and shoes, no disjointed limbs, no overlap and no cropped bodies. No labels, no letters, no UI, no panels, no frame, no watermark.",
+      "requestedSize": "2304x768",
+      "actualSize": [
+        2304,
+        1536
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion; six whole-body sprites chroma-keyed and cropped without aspect distortion"
+    },
+    {
+      "asset": "press-duel-events",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-CRCE3JatOC6ucY7rMCmGK",
+      "prompt": "Create a premium painterly strategy game event illustration atlas, FOUR equally sized rectangular illustrations in a clean 2 by 2 grid, occupying the entire image with NO spacing, NO borders, NO captions and absolutely NO lettering, logos, watermarks or UI. Every quadrant is a complete rich cinematic composition, not an icon or a flat symbol. Match the warm gouache and textured oil-painted wood, copper and ivory-paper materials of the reference, confident visible brushwork, forest-green shadows and fiery vermilion accents. Dynamic diagonal staging and expressive lighting. TOP LEFT: an overhead close view of two rival newspapers colliding across a wooden editor's desk, two hands pushing their folded papers from opposite sides, a red wax seal and scattered letterpress type, real paper folds, attention and competition. TOP RIGHT: a mysterious hand sliding a closed cream envelope with a dark red wax seal underneath a heavy oak door, candlelight spilling through the gap, intrigue and opportunity. BOTTOM LEFT: a macro view of a wooden hand-operated printing press with heavy iron spindle, printer's ink-stained hands fitting a replacement metal gear amid type trays, a warm lantern and urgent dramatic shadows, repair and resource pressure. BOTTOM RIGHT: a thick stack of fresh newspapers being passed from an apron-clad printer's hands into a distributor's hands on a wooden counter, copper coins in a dish, rain on the small window, busy commerce. Object-led scenes with close views of hands, no full human bodies or fashion that date them to one year, no telephones, electricity, cars, computers, modern machines or readable print. All four quadrants same coherent tactile visual world, original atmospheric game art, not archaeological evidence or historical reconstruction. Each quadrant must remain readable when cropped and displayed as a small wide event card.",
+      "requestedSize": "1536x1024",
+      "actualSize": [
+        1536,
+        1024
+      ],
+      "quality": "high",
+      "postProcessing": "2x2 atlas cropped into four 768x512 WebP files without aspect-ratio distortion. Original game situations, not historical evidence.",
+      "exports": {
+        "press-duel.webp": {
+          "sha256": "a471a7aa7738278e6bb7c19613a118887fef11207e5617423963898c95328a91",
+          "bytes": 100136,
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ]
+        },
+        "press-letter.webp": {
+          "sha256": "02fc7c1dc0adddc4302e3ce920ad8a7eb2d9c4b37a21966f84da941cdbfb4cda",
+          "bytes": 78008,
+          "crop": [
+            768,
+            0,
+            1536,
+            512
+          ]
+        },
+        "press-repair.webp": {
+          "sha256": "e763c642da4f6cd51fa73ad79091a158bfd9b2ec924cb9a3a682ec00457847d3",
+          "bytes": 101570,
+          "crop": [
+            0,
+            512,
+            768,
+            1024
+          ]
+        },
+        "press-street.webp": {
+          "sha256": "867b383fed926b8cb3d6ebcc58366bd15ebe8c61d6d61b55b8b7d17e773f6054",
+          "bytes": 87908,
+          "crop": [
+            768,
+            512,
+            1536,
+            1024
+          ]
+        }
+      }
+    },
+    {
+      "asset": "editor-desk",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-SOFT2h_EEr-IlI9hIX8IU",
+      "prompt": "Paint an original premium indie strategy game's tactile wooden editor's desktop background, in the same warm gouache and textured oil-painting style as the reference, confident visible brush strokes, rich dark walnut, antique brass, forest-green shadows, vermilion wax accents. WIDE 16:9 composition, close first-person seated editor view looking obliquely down onto one broad uninterrupted old oak and walnut desk. The desk surface fills the frame; the distant rear lip is near the top edge. The central 85 percent MUST remain an empty generous usable expanse of beautifully worn wood, ready for separate interactive paper game objects to be placed over it. No drawn paper rectangles or UI placeholders in the central area. Props live ONLY at the outermost corners: a small brass inkpot and a few scattered metal letterpress sorts at extreme top left, a dark red sealing-wax stick at far right edge, a small folded blank cream cloth at extreme lower right. Warm golden lamplight rakes diagonally from upper left across the grain; deep teal shadows collect along the right and bottom. Strong asymmetry, directional cinematic lighting, convincing material depth, rubbed corners, old ink stains, tiny engraving scratches. A costly coherent painted game world, expressive and slightly theatrical, not a website texture, not flat vector art and not photorealism. Absolutely NO text, NO lettering, NO panels, NO grid, NO borders, NO logo, NO watermark, NO hands or people, NO modern objects, NO mechanical clock or calendar. This is an original stylized fictional game setting, not a reconstruction or historical source. Keep every part of the center calm enough for highly legible separate ivory-paper cards.",
+      "requestedSize": "1536x1024",
+      "actualSize": [
+        1536,
+        1024
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion without stretching; the viewport crops the desktop background. Original fictional game setting, not historical evidence."
+    },
+    {
+      "asset": "editor-props",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-Jmk0RGDLVhr3JiD5st3s0",
+      "prompt": "Paint a premium hand-painted game UI prop production sheet: FOUR separate complete objects in FOUR equal quadrants of a 2 by 2 atlas, NO overlap and generous clean empty margins around every object. The entire background is PERFECT FLAT CHROMA GREEN RGB 0,255,0, no green clothing or props, no cast shadow onto the green, no gradients in the green. Match the reference's sophisticated warm oil/gouache brushwork, rich worn wood, ivory paper, antique brass and deep red wax. These are physical objects for an original fictional historical newspaper strategy game, not flat icons or UI rectangles. TOP LEFT: a large single blank ivory rag-paper sheet, nearly frontal top-down view, portrait proportions within its cell, irregular deckled and torn edges on all sides, slightly curled corner, rich paper fibres, subtle old amber staining only near edges, center 80 percent completely blank and calm for separate text, no straight hard rectangular frame. TOP RIGHT: a delightful diagonal bundle of three closed cream envelopes tied with thin brown string, one beautifully sculpted dark red wax seal, convincingly folded paper and tactile asymmetric silhouette. BOTTOM LEFT: a chunky worn hand-carved walnut printing stamp, brass collar and a rich vermilion inked stamp base, three-quarter top-down angle, an appealing heavy game object with bold recognizable silhouette, absolutely NO lettering on the stamp. BOTTOM RIGHT: a folded thick newspaper, two cream folded leaves at a jaunty angle with curled edges and a few subtle grey stippled engraved ornaments only at the margins, large blank front center ready for separate text, NO printed letters or invented type. All four objects use coherent dramatic warm upper-left light with cool deep shadows only on their OWN surface, painterly not photoreal, no text, no logos, no watermark, no borders, no panel divisions. Every object must fit wholly inside its quadrant with no clipping. The flat pure green must remain clean for chroma-key extraction.",
+      "requestedSize": "1536x1024",
+      "actualSize": [
+        1536,
+        1024
+      ],
+      "outputs": [
+        "paper-ragged.webp",
+        "prop-letters.webp",
+        "prop-stamp.webp",
+        "prop-newspaper.webp"
+      ],
+      "postProcessing": "Each atlas quadrant was chroma-keyed from pure green, de-spilled and tightly cropped as a whole object; alpha WebP, original proportions preserved. Paper edge and label frames use nine-slice rendering. Original fictional game props, not historical evidence. Only the largest connected alpha component in each quadrant was retained, with a two-pixel soft edge, to discard fragments of adjacent props."
+    },
+    {
+      "asset": "editor-ornaments",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-upnUkmFhr1yyiMuGMBqj6",
+      "prompt": "Create FOUR premium hand-painted historical strategy-game props, FOUR isolated objects in a clean 2 by 2 atlas, one complete object per quadrant, on a PERFECTLY FLAT PURE CHROMA GREEN #00ff00 background for extraction, generous margins, no green objects, no shadows cast on the green, no contact between props. Match the reference's exquisite warm oil/gouache material rendering and fictional British newsroom setting. TOP LEFT: a large round antique brass desk clock seen straight on, ornate but not baroque, tarnished warm bronze case, aged ivory dial, all of the center 70 percent of the dial blank, NO clock hands and NO numbers or letters anywhere; elegant small feet, very strong round silhouette, game countdown text will be added separately. TOP RIGHT: an old dark brown leather-bound archive volume lying almost top-down but slightly angled, CLOSED thick book with beautiful embossed gold leaf ornament and worn corners, blank leather cover, a dark red cloth bookmark peeking out; completely no text. BOTTOM LEFT: a very tactile circular deep vermilion wax seal viewed directly from above, ragged scalloped wax drips, generous blank circular center, no letters or symbol; the seal looks impressed and glossy with thick dimensional irregular edges, not a flat icon. BOTTOM RIGHT: one wide blank torn ivory paper label, landscape ratio 3 to 1, organic hand-torn edges on all sides, lightly aged with a folded dog-ear, center clean and blank, no ornamental rectangular frame. Rich coherent warm upper-left lighting and cool dark shadows only on the objects themselves. All objects entirely inside their quadrant. No text, watermark, logo, panel borders or dividing lines. Pure chroma green is essential.",
+      "requestedSize": "1536x1024",
+      "actualSize": [
+        1536,
+        1024
+      ],
+      "outputs": [
+        "prop-clock.webp",
+        "prop-archive.webp",
+        "prop-wax.webp",
+        "prop-label.webp"
+      ],
+      "postProcessing": "Each atlas quadrant was chroma-keyed from pure green, de-spilled and tightly cropped as a whole object; alpha WebP, original proportions preserved. Paper edge and label frames use nine-slice rendering. Original fictional game props, not historical evidence. Only the largest connected alpha component in each quadrant was retained, with a two-pixel soft edge, to discard fragments of adjacent props."
+    }
+  ],
+  "files": {
+    "newsroom-1695-960.webp": {
+      "sha256": "f5282668d61c85e92881098290f3cef6cbae76433eb76d664c917c51d78d76e1",
+      "bytes": 81882
+    },
+    "newsroom-1695.webp": {
+      "sha256": "8811ce64287a1ac0697db8c8a0efcad2b45efcfc69e9f02ed59465f3f770cf4e",
+      "bytes": 251418
+    },
+    "newsroom-1785-960.webp": {
+      "sha256": "ce15f165b7710d11761ff4cadac306bad58f1c225d4ce5b8d77cbf63814c8006",
+      "bytes": 85932
+    },
+    "newsroom-1785.webp": {
+      "sha256": "cd60e0a2b54135b83677655c5430012b64ca387a4cd350580ac9d67a092e66bd",
+      "bytes": 283674
+    },
+    "newsroom-1855-960.webp": {
+      "sha256": "8608ab032594f20c887f3e9a2b9e63290efa6289e5e2e6d2c0ca19245905d787",
+      "bytes": 94326
+    },
+    "newsroom-1855.webp": {
+      "sha256": "7933ad0b34319122ae10fa7080db78ede2f2bf5c92c4c3b7ad1522ad1f021d13",
+      "bytes": 315466
+    },
+    "newsroom-1896-960.webp": {
+      "sha256": "6c6a2bc47dbd9a09848bc5bb2d8f7d4f6271d577ef8beec06de4af1601f7d3a6",
+      "bytes": 110566
+    },
+    "newsroom-1896.webp": {
+      "sha256": "3f019d0a78214f1eeb0ccb06a8993c09f23c0639d6f9983b7a844669141a6828",
+      "bytes": 388874
+    },
+    "newsroom-1914-960.webp": {
+      "sha256": "93ae204c32a21be0eb3156a3bf9f204eb2f905170e71d93ef89c5c1845c8d478",
+      "bytes": 61890
+    },
+    "newsroom-1914.webp": {
+      "sha256": "8d3997e3c2d1ee9e55b98d8711b3f78eaf167f7cd8dae6409848af21640b329d",
+      "bytes": 212662
+    },
+    "newsroom-1922-960.webp": {
+      "sha256": "264cac87df3ea7fd36af2ae694ed5dc89f685fe7c9be60dd59a1cb3df1a39cca",
+      "bytes": 70822
+    },
+    "newsroom-1922.webp": {
+      "sha256": "6a0c97b1b2254d33a0dcf831fb4bce2f0b26f8700b46a272b305245c93e4b9d5",
+      "bytes": 243332
+    },
+    "newsroom-staff-1695-0.webp": {
+      "sha256": "6db5955f7ce94f01421e3c459867980640c8c1305481bb40b96d35154d473c64",
+      "bytes": 79524
+    },
+    "newsroom-staff-1695-1.webp": {
+      "sha256": "386aa8b4d0cf1506cf1704bf1d8f0a8c3c9eeb711ee27e5c648134be5371b0b9",
+      "bytes": 83890
+    },
+    "newsroom-staff-1785-0.webp": {
+      "sha256": "c65cf3a2a35ca29188ff1078c8801ad3cca4f675cae37c0c744fd346a0207494",
+      "bytes": 81930
+    },
+    "newsroom-staff-1785-1.webp": {
+      "sha256": "f7097e3870949df6a399304fba4cddece88e3aeb04d6185470f3caf297f97f7c",
+      "bytes": 89146
+    },
+    "newsroom-staff-1855-0.webp": {
+      "sha256": "06c8135107a7c744dc433baa4a47bf20ee283eaa8df6009d6dc7638d0c4476c0",
+      "bytes": 75034
+    },
+    "newsroom-staff-1855-1.webp": {
+      "sha256": "70ea6d40822ebfe6a19a5f1d0e2803ed315dcc6dada5d5c97d5b70e51a95e4cc",
+      "bytes": 88720
+    },
+    "newsroom-staff-1896-0.webp": {
+      "sha256": "2a6d8f2ddc5d3eb5a85dfac667af627573cc79522838d0c45c7cdff2f1176477",
+      "bytes": 68612
+    },
+    "newsroom-staff-1896-1.webp": {
+      "sha256": "c7b30ac876948de2b7cdfa8f4fb948a278d96d9b1f09be6734f3f7bff3e7ed80",
+      "bytes": 70612
+    },
+    "newsroom-staff-1914-0.webp": {
+      "sha256": "83dc9a86ad38931598602a66dfaf25ecc7d39d09f244d2f415c1b7fb8dd98994",
+      "bytes": 68464
+    },
+    "newsroom-staff-1914-1.webp": {
+      "sha256": "2e946369cc0812dca479fbe79d09a24e1354c8da66ffe3f30618411d533914bb",
+      "bytes": 61278
+    },
+    "newsroom-staff-1922-0.webp": {
+      "sha256": "70583c5f4ab3a9e564be79d2a755b2233630ad58bf96c93bc31d4d7783ef3bea",
+      "bytes": 67218
+    },
+    "newsroom-staff-1922-1.webp": {
+      "sha256": "8ade50e9020d71b7db284f5f2f1b5d96b2d50e51458228568c333b81f07e0d58",
+      "bytes": 59928
+    },
+    "press-duel.webp": {
+      "sha256": "a471a7aa7738278e6bb7c19613a118887fef11207e5617423963898c95328a91",
+      "bytes": 100136,
+      "crop": [
+        0,
+        0,
+        768,
+        512
+      ]
+    },
+    "press-letter.webp": {
+      "sha256": "02fc7c1dc0adddc4302e3ce920ad8a7eb2d9c4b37a21966f84da941cdbfb4cda",
+      "bytes": 78008,
+      "crop": [
+        768,
+        0,
+        1536,
+        512
+      ]
+    },
+    "press-repair.webp": {
+      "sha256": "e763c642da4f6cd51fa73ad79091a158bfd9b2ec924cb9a3a682ec00457847d3",
+      "bytes": 101570,
+      "crop": [
+        0,
+        512,
+        768,
+        1024
+      ]
+    },
+    "press-street.webp": {
+      "sha256": "867b383fed926b8cb3d6ebcc58366bd15ebe8c61d6d61b55b8b7d17e773f6054",
+      "bytes": 87908,
+      "crop": [
+        768,
+        512,
+        1536,
+        1024
+      ]
+    },
+    "editor-desk.webp": {
+      "sha256": "ab62dac112be79f62f1f96ac6bf1220c6da2c2e7ec506fce5a99ff69280d1fc3",
+      "bytes": 294618
+    },
+    "paper-ragged.webp": {
+      "sha256": "8ebf82707a735c1c4ad16bf1c4d06eb010bbcdd50c49abc0ffda886f3c639c30",
+      "bytes": 71340,
+      "width": 452,
+      "height": 493
+    },
+    "prop-letters.webp": {
+      "sha256": "dde817c1034df5111083264a4c09a6acdc23c15d7a1f74e3f63d2850cf20d12f",
+      "bytes": 75318,
+      "width": 629,
+      "height": 455
+    },
+    "prop-stamp.webp": {
+      "sha256": "9cd3d0d03e3b30e32e07dca7c0e96aecbdfa6f456ce148aaf0e3ab7fa60322c9",
+      "bytes": 52858,
+      "width": 424,
+      "height": 452
+    },
+    "prop-newspaper.webp": {
+      "sha256": "79a1e25bfa8c48da2a0e2b7e859eacad18081603bd304cd0c30099310a8b42a0",
+      "bytes": 80502,
+      "width": 716,
+      "height": 478
+    },
+    "prop-clock.webp": {
+      "sha256": "e41580537caa7f584f53b1cf76a8ae2875663553c5cb5e07ab4cd298b0a10fe7",
+      "bytes": 71186,
+      "width": 490,
+      "height": 493
+    },
+    "prop-archive.webp": {
+      "sha256": "0c99d6dc0282a6650a755acad2bc0037d0fecc836b1d57a996042e0a52e04157",
+      "bytes": 107050,
+      "width": 589,
+      "height": 493
+    },
+    "prop-wax.webp": {
+      "sha256": "596d704904448ddadfd5791aea571b720bfc14813f7d196e8459e3ed0b860af7",
+      "bytes": 61306,
+      "width": 464,
+      "height": 418
+    },
+    "prop-label.webp": {
+      "sha256": "4ea2c7265ba59b38595128b7faa43f23c5320b2c34f0b166dc89a64c595106ba",
+      "bytes": 56800,
+      "width": 732,
+      "height": 274
+    }
+  }
+}
