@@ -28,7 +28,7 @@ export function articlePresentation(run, chapter, card) {
     label = '短稿 · 核心事实前置';
   }
   if (chapter.mechanism === 'censorship' && mode === 'redact') {
-    body = card.sensitiveText ? body.replaceAll(card.sensitiveText, '【情境行动细节已遮盖】') : body;
+    body = card.sensitiveText ? body.split(card.sensitiveText).join('【情境行动细节已遮盖】') : body;
     label = '删节校样 · 不免除失实责任';
   }
   if (chapter.mechanism === 'radio' && mode === 'background') {
