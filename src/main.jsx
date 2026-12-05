@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowRight, ArrowLeft, BookOpen, Volume2, VolumeX, X, Clock3, Check, ShieldCheck, Send, Plus, Trash2, Pause, Play, HelpCircle, ChevronRight, ScrollText, RotateCcw, LockKeyhole, Newspaper, Settings2, Star, ExternalLink } from 'lucide-react';
 import { CHAPTERS, RELEASE_CHAPTERS, SOURCES, TONES, LETTERS } from './data.js';
-import { DURATION, SAVE_KEY, freshRun, readSave, saveProgress, evidenceCount, editionResult, getHeadline, editionForecast, arrivalAt, policyCost, choosePolicy, dispatchReporter, completedProgress } from './engine.js';
+import { DURATION, SAVE_KEY, freshRun, readSave, saveProgress, evidenceCount, editionResult, getHeadline, editionForecast, arrivalAt, policyCost, choosePolicy, dispatchReporter, completedProgress, readyForPrint } from './engine.js';
 import Newsroom from './Newsroom.jsx'; import EraWorkbench from './EraWorkbench.jsx'; import {ERA_MODES,articlePresentation} from './eraMechanics.js';
 import {EditionProof,ArchivePrint} from './EditionProof.jsx';
 import { setupAudio, setVolume, sound, stopAudio, playMusic } from './audio.js';
@@ -127,7 +127,7 @@ function App() {
     if(auto&&run.slots.filter(Boolean).length<2){setRun(null);setScreen('home');notify('截稿已到，未排满两篇稿件。本期未付印，请重新开工。');return;}
     if(run.slots.filter(Boolean).length<2 && !auto) return notify('先排入至少两篇稿件，再签字付印。');
 
-    if(!auto && !run.decision) { setMobileTab('paper'); notify(ERA_MODES[chapter.mechanism]?'先到头版下方的时代工位处理校样，再签字付印。':'先在头版下方完成“时代抉择”，再签字付印。'); requestAnimationFrame(()=>document.querySelector(ERA_MODES[chapter.mechanism]?'.era-workbench':'.era-decision')?.scrollIntoView({behavior:'smooth',block:'center'})); return; }
+    if(!auto && !readyForPrint(run)) { setMobileTab('paper'); notify(ERA_MODES[chapter.mechanism]?'还有校样未处理或时代工位要求未达成；草稿已保留，请处理后再付印。':'先在头版下方完成“时代抉择”，再签字付印。'); requestAnimationFrame(()=>document.querySelector(ERA_MODES[chapter.mechanism]?'.era-workbench':'.era-decision')?.scrollIntoView({behavior:'smooth',block:'center'})); return; }
     finishPrint(run);
   }
   function finishPrint(edition) {

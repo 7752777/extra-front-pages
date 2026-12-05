@@ -8,7 +8,7 @@
     "build": "node scripts/check-fonts.mjs && vite build",
     "fonts:subset": "python scripts/subset-fonts.py",
     "preview": "vite preview --host 0.0.0.0 --port 4173",
-    "test": "node --test src/engine.test.js",
+    "test": "node --test src/*.test.js",
     "check": "npm run test && npm run build"
   },
   "dependencies": {
