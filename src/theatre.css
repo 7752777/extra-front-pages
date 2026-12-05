@@ -119,6 +119,7 @@
 .theatrical .editor-stage.drag-in-progress .desk-paper .empty-slot {min-height:44px;height:100%;padding:6px;gap:3px;}
 .theatrical .editor-stage.drag-in-progress .desk-paper .empty-slot>span {display:none;}
 .theatrical .editor-stage .paper-close {display:flex;min-width:44px;min-height:44px;margin:0 0 0 auto;}
+.proof-scroll-hint {display:none;}
 .theatrical .editor-stage .desk-paper>.panel-title {border:0;margin:0 0 8px;padding-bottom:4px;}.theatrical .editor-stage .desk-paper>.panel-title h2 {font-size:18px;}
 .theatrical .editor-stage .types-drawer {border-top:1px dashed #a38b6088;}.theatrical .editor-stage .policy-choices {gap:14px;}
 .theatrical .editor-stage .policy-choices button,.theatrical .editor-stage .tone-options button,.theatrical .editor-stage .size-options button {background:none;border:0;border-bottom:1px dashed #99774666;box-shadow:none;color:#725b39;padding:9px 7px;min-height:48px;}
@@ -131,6 +132,9 @@
 .theatrical .editor-stage.scene-rival .rival-pin {display:block;left:50%;top:41%;width:min(760px,83%);max-width:none;transform:translateX(-50%) rotate(-3deg);z-index:60;animation:open-the-letter .5s ease-out both;}
 .theatrical .editor-stage .rival-pin .rival-dossier {border:19px solid transparent;border-image:url('/paper-ragged.webp') 55 fill;background:none;box-shadow:none;color:#4b3923;}.theatrical .editor-stage .rival-copy {padding:20px;}.theatrical .editor-stage .rival-copy h2 {font-size:24px;}.theatrical .editor-stage .rival-copy .rival-headline {font-size:19px;line-height:1.8;}.theatrical .editor-stage .rival-copy .rival-cue {font-size:14px;line-height:1.9;}
 .theatrical .editor-stage .rival-kicker {font-size:12px;}.theatrical .editor-stage .rival-pin-close {display:flex;z-index:2;top:8px;right:10px;}
+.theatrical .editor-stage.scene-rival .rival-headline {display:block;-webkit-line-clamp:unset;overflow:visible;}
+.theatrical .modal .secondary {color:var(--ink);}
+.theatrical .editor-stage .reporter-buttons button:hover:not(:disabled),.theatrical .editor-stage .reporter-buttons button:hover:not(:disabled) small {color:var(--ink);}
 .theatrical .editor-stage .rival-copy * {color:inherit;}.theatrical .editor-stage .rival-kicker>b {background:none;color:#9c4027;}
 .theatrical .editor-stage .desk-tools {display:grid;left:auto;right:3%;bottom:14px;width:min(690px,85%);height:103px;gap:12px;background:none;padding:0;border:0;box-shadow:none;grid-template-columns:repeat(3,1fr) 1.2fr;}
 .theatrical .editor-stage .desk-tools>button {min-width:0;border:0;box-shadow:none;background:transparent url('/prop-label.webp') center/100% 77% no-repeat;color:#493720;transform:rotate(-3deg);padding:12px 9px;min-height:88px;gap:8px;filter:drop-shadow(3px 6px 4px #0007);}
@@ -262,12 +266,14 @@
   .theatrical .editor-stage .lead-select {height:64px;padding:0 3px;}.theatrical .editor-stage .card-meta,.theatrical .editor-stage .lead-select>p {display:none;}.theatrical .editor-stage .lead-select h3 {font-size:15px;line-height:1.4;margin:1px 0 3px;}.theatrical .editor-stage .lead-status {font-size:9px;line-height:1.4;}.theatrical .editor-stage .lead-actions {height:44px;}.theatrical .editor-stage .lead-actions>button {font-size:10px;padding:3px 5px;min-height:44px;}
   .theatrical .editor-stage.scene-proof .desk-paper,.theatrical .editor-stage .dispatch-letter {left:10px;right:10px;top:108px;bottom:82px;width:auto;max-width:none;border-width:8px;padding:6px 12px 14px;transform:none;filter:drop-shadow(6px 8px 6px #0008);}
   .theatrical .editor-stage.scene-proof .desk-paper {padding-right:60px;}
+  .theatrical .editor-stage .dispatch-letter {padding-right:64px;}
+  .theatrical .editor-stage .dispatch-letter>.panel-title>button {position:absolute;right:-52px;top:0;}
   .theatrical .editor-stage.scene-proof .desk-paper>.panel-title {height:0;min-height:0;padding:0;margin:0;background:none;overflow:visible;}
   .theatrical .editor-stage.scene-proof .desk-paper>.panel-title>h2,.theatrical .editor-stage.scene-proof .desk-paper>.panel-title>small {display:none;}
   .theatrical .editor-stage.scene-proof .paper-close {position:absolute;top:0;right:-50px;}
   .theatrical .editor-stage .dispatch-letter {display:flex;flex-direction:column;}.theatrical .editor-stage .dispatch-letter>* {flex-shrink:0;}.theatrical .editor-stage .dispatch-letter>.panel-title {position:sticky;order:-1;right:auto;top:0;height:0;min-height:0;flex:0 0 0;align-items:flex-start;justify-content:flex-end;overflow:visible;margin:0;background:none;}.theatrical .editor-stage .dispatch-letter>.panel-title h2 {display:none;}
   .theatrical .editor-stage .dispatch-letter .detail-title {order:1;font-size:17px;line-height:1.45;margin:4px 48px 3px 0;}.theatrical .editor-stage .dispatch-letter .reporter-buttons {order:2;margin:4px 0 10px;gap:9px;}.theatrical .editor-stage .dispatch-letter .reporter-buttons button {min-height:48px;padding:5px 10px;}.theatrical .editor-stage .dispatch-letter .reporter-buttons small {font-size:10px;line-height:1.4;margin-top:2px;}.theatrical .editor-stage .dispatch-letter .fact-layer {order:3;margin:6px 0;font-size:10px;}.theatrical .editor-stage .dispatch-letter .detail-body {order:4;font-size:13px;}.theatrical .editor-stage .dispatch-letter .signal-row {order:5;}.theatrical .editor-stage .dispatch-letter .evidence-box {order:6;}.theatrical .editor-stage .dispatch-letter .finding {order:7;}.theatrical .editor-stage .dispatch-letter .place-heading {order:8;}.theatrical .editor-stage .dispatch-letter .place-buttons {order:9;}.theatrical .editor-stage .dispatch-letter>.small {order:10;}
-  .theatrical .editor-stage.scene-rival .rival-pin {top:106px;bottom:84px;overflow:auto;width:90%;}.theatrical .editor-stage .rival-pin .rival-dossier {display:grid;grid-template-columns:24% 1fr;border-width:9px;}.theatrical .editor-stage .rival-copy {padding:7px 12px;}.theatrical .editor-stage .rival-copy h2 {font-size:17px;}.theatrical .editor-stage .rival-copy .rival-headline {font-size:14px;}.theatrical .editor-stage .rival-copy .rival-cue {font-size:12px;}.theatrical .editor-stage .rival-pin .rival-portrait {height:100%;min-height:150px;}.theatrical .editor-stage .rival-kicker {font-size:10px;}
+  .theatrical .editor-stage.scene-rival .rival-pin {top:106px;bottom:84px;overflow:auto;width:90%;}.theatrical .editor-stage .rival-pin .rival-dossier {display:block;border-width:9px;}.theatrical .editor-stage .rival-copy {padding:7px 60px 7px 12px;}.theatrical .editor-stage .rival-copy h2 {font-size:17px;}.theatrical .editor-stage .rival-copy .rival-headline {font-size:14px;}.theatrical .editor-stage .rival-copy .rival-cue {font-size:12px;}.theatrical .editor-stage .rival-pin .rival-portrait {display:none;}.theatrical .editor-stage .rival-kicker {font-size:10px;}
   .theatrical .editor-stage .desk-tools {left:auto;right:10px;bottom:8px;width:76%;height:75px;gap:6px;}.theatrical .editor-stage .desk-tools>button {min-height:67px;padding:7px 5px;display:flex;flex-direction:row;gap:4px;}.theatrical .editor-stage .desk-tools>button>svg {width:16px;}.theatrical .editor-stage .desk-tools>button>span {font-size:11px;}.theatrical .editor-stage .desk-tools small {font-size:10px;line-height:1.4;}.theatrical .editor-stage .desk-tools .desk-print-tool {padding:0 0 0 36px;}.theatrical .editor-stage .desk-print-tool::before {left:-3px;top:1px;width:48px;height:65px;}.theatrical .editor-stage .desk-print-tool small {display:none;}.theatrical .editor-stage .desk-art-note {bottom:12px;font-size:8px;max-width:105px;}
   .theatrical .result-page {padding-top:60px;}.theatrical .result-heading h1 {font-size:23px;}.theatrical .result-heading>div>p {font-size:12px;}.theatrical .result-stamp {width:85px;min-width:85px;height:85px;font-size:15px;padding:24px 3px 9px;}.result-scenes {margin:8px 0 20px;}.result-scenes>button {min-height:44px;font-size:12px;padding:8px 18px;}
   .theatrical .modal {border-width:9px;}.theatrical .encounter-card {border-width:12px;}.theatrical .result-page[data-view=history] .result-grid {grid-template-columns:1.2fr 1fr;}.theatrical .result-actions {margin-top:20px;}.theatrical .result-actions button {min-height:44px;font-size:11px;padding:9px 18px;}
@@ -289,6 +295,28 @@
   .theatrical .editor-stage.drag-in-progress .desk-paper .empty-slot {padding:3px;}
   .theatrical .editor-stage.drag-in-progress .desk-paper .empty-slot>svg {display:none;}
   .theatrical .editor-stage.drag-in-progress .hand-pocket {left:25%;width:48%;}
+}
+@media(max-width:800px) and (min-height:501px){
+  .theatrical .editor-stage.scene-proof .desk-ledger {top:65px;}
+  .theatrical .editor-stage.scene-proof .desk-ledger>span,.theatrical .editor-stage.scene-proof .desk-ledger>p,.theatrical .editor-stage.scene-proof .rival-ticket,.theatrical .editor-stage.scene-proof .desk-chapter-caption,.theatrical .editor-stage.scene-proof .back-to-newsroom {display:none;}
+  .theatrical .editor-stage.scene-proof .desk-ledger strong {font-size:23px;}
+  .theatrical .editor-stage.scene-proof .press-clock {left:auto;right:14px;top:62px;width:auto;height:auto;padding:0 48px 0 0;background:none;transform:none;color:var(--ivory);}
+  .theatrical .editor-stage.scene-proof .press-clock>span {font-size:10px;letter-spacing:1px;}
+  .theatrical .editor-stage.scene-proof .press-clock>b {font-size:24px;}
+  .theatrical .editor-stage.scene-proof .press-clock .icon-btn {right:0;top:0;bottom:auto;transform:none;color:var(--ivory);}
+  .theatrical .editor-stage.scene-proof .desk-paper {top:116px;bottom:calc(140px + env(safe-area-inset-bottom));transform:none;padding-bottom:28px;}
+  .theatrical .editor-stage.scene-proof .desk-paper>.panel-title {margin-bottom:4px;box-shadow:0 -14px 0 #dfc797;}
+  .theatrical .editor-stage.scene-proof .desk-paper>.desk-notice {margin:4px 0;padding:4px 0;line-height:1.6;}
+  .theatrical .editor-stage .policy-stamps {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:4px 0;}
+  .theatrical .editor-stage .policy-stamps button {display:block;min-width:0;min-height:54px;padding:6px 10px;transform:none;text-align:left;white-space:normal;}
+  .theatrical .editor-stage .policy-stamps b {display:block;font-size:13px;line-height:1.6;overflow-wrap:anywhere;}
+  .theatrical .editor-stage .policy-stamps small {font-size:12px;line-height:1.6;margin-top:2px;overflow-wrap:anywhere;}
+  .theatrical .editor-stage .proof-scroll-hint {display:block;position:absolute;z-index:61;left:12px;right:12px;bottom:calc(112px + env(safe-area-inset-bottom));margin:0;text-align:center;color:var(--ivory);font-size:11px;line-height:20px;pointer-events:none;}
+  .theatrical .editor-stage .desk-tools {bottom:calc(4px + env(safe-area-inset-bottom));}
+}
+@keyframes touch-letter-reveal {from{opacity:0;}to{opacity:1;}}
+@media(hover:none) and (pointer:coarse){
+  .theatrical .editor-stage .dispatch-letter {animation:touch-letter-reveal .2s ease-out both;}
 }
 @media(prefers-reduced-motion:reduce){
   .lobby-stage *,.theatrical .editor-stage *,.theatrical .modal,.theatrical .printing-sheet,.theatrical .result-page,.theatrical .result-page * {animation:none!important;transition:none!important;scroll-behavior:auto!important;}
