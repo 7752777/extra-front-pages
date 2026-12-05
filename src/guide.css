@@ -1,0 +1,73 @@
+.theatrical .modal:has(.first-edition-guide) {width:660px;max-width:calc(100vw - 16px);animation-name:era-open;}
+.theatrical .modal:has(.first-edition-guide) .modal-head {position:static;background:none;padding:0 0 12px;margin-bottom:12px;}
+.theatrical .modal:has(.first-edition-guide) .modal-head h2 {font-size:clamp(20px,3vw,28px);line-height:1.4;margin:0;}
+.theatrical .modal:has(.first-edition-guide) .eyebrow {margin:0 0 4px;}
+.guide-progress {display:flex;align-items:center;gap:20px;color:#665537;font-size:13px;margin-bottom:12px;}
+.guide-progress>span {display:flex;gap:6px;align-items:center;opacity:.55;}
+.guide-progress>span[aria-current],.guide-progress>span.done {opacity:1;color:#314a34;}
+.guide-progress>small {margin-left:auto;font-size:11px;white-space:nowrap;}
+.guide-stage {min-height:150px;display:grid;place-items:center;}
+.guide-letters,.guide-envelope img {display:block;width:190px;height:145px;object-fit:contain;filter:drop-shadow(4px 8px 5px #48331b55);}
+.guide-envelope {position:relative;border:0;background:none;padding:0;transform:rotate(-3deg);transition:transform .2s;}
+.guide-envelope:hover {transform:rotate(1deg) translateY(-4px);}
+.guide-envelope>span {position:absolute;bottom:4px;left:50%;transform:translateX(-50%);padding:9px 17px;background:#75402b;color:#fff0ce;white-space:nowrap;clip-path:polygon(1% 8%,98% 0,100% 94%,2% 100%);}
+.guide-letter,.guide-proof {width:100%;border:12px solid transparent;border-image:url('/paper-ragged.webp') 55 fill;padding:8px 14px;filter:drop-shadow(3px 4px 3px #0002);text-align:center;}
+.guide-letter small,.guide-proof small {font-size:11px;}
+.guide-letter h3,.guide-proof h3 {font-size:22px;margin:10px 0;}
+.guide-letter p {font-size:13px;line-height:1.7;margin:8px 0;}
+.guide-letter>b {display:inline-block;color:#8c4d30;font-size:13px;border-bottom:1px dashed currentColor;}
+.guide-evidence {width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 15px;}
+.guide-evidence button {width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px dashed #786345;background:none;color:#3e4e34;font-size:14px;padding:9px 5px;}
+.guide-evidence button:disabled {opacity:1;border-style:solid;background:#52644314;}
+.guide-evidence p {font-size:12px;line-height:1.7;margin:7px 0;}
+.guide-evidence>strong {grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;color:#3e5236;font-size:14px;}
+.guide-evidence>small {grid-column:1/-1;font-size:11px;line-height:1.6;}
+.guide-proof h3 {letter-spacing:.12em;border-bottom:3px double #776343;padding-bottom:9px;}
+.guide-proof button {min-height:48px;display:flex;align-items:center;gap:8px;margin:7px auto;background:none;border:1px dashed #81704e;font-size:14px;padding:9px;}
+.guide-proof h4 {font-size:20px;margin:8px 0;}
+.guide-proof span {display:inline-flex;gap:5px;align-items:center;color:#844130;font-size:12px;transform:rotate(-3deg);}
+.guide-proof.is-placed {animation:guide-place .35s ease-out both;}
+.guide-copy {margin:16px 0;}
+.guide-copy h3 {font-size:22px;line-height:1.5;margin:0 0 7px;}
+.guide-copy p {font-size:14px;line-height:1.9;margin:0;}
+.guide-actions {display:flex;align-items:center;gap:10px;}
+.guide-actions .primary {flex:1;min-width:0;min-height:48px;justify-content:center;padding:10px 12px;font-size:14px;}
+.guide-actions .text-button {flex-shrink:0;min-height:44px;padding:6px 8px;font-size:12px;}
+.first-edition-guide .guide-footnote {font-size:11px;line-height:1.7;margin:12px 0 0;opacity:.7;}
+@keyframes guide-place {from {opacity:.4;translate:0 -18px;}to {opacity:1;translate:0 0;}}
+@media(max-width:600px) {
+  .guide-progress {gap:12px;font-size:12px;}
+  .guide-copy h3 {font-size:19px;}
+  .guide-copy p {font-size:13px;line-height:1.8;}
+  .guide-letter,.guide-proof {padding:5px;border-width:9px;}
+}
+@media(max-height:700px) and (orientation:portrait) {
+  .guide-stage {min-height:110px;}
+  .guide-letters,.guide-envelope img {height:105px;}
+  .guide-copy {margin:10px 0;}
+  .guide-letter h3,.guide-proof h3 {font-size:18px;margin:6px 0;}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .theatrical .modal:has(.first-edition-guide) {padding:10px 16px;max-height:calc(100dvh - 12px);}
+  .theatrical .modal:has(.first-edition-guide) .modal-head {padding:0;margin:0 0 6px;align-items:center;}
+  .theatrical .modal:has(.first-edition-guide) .eyebrow {display:none;}
+  .theatrical .modal:has(.first-edition-guide) .modal-head h2 {font-size:20px;}
+  .first-edition-guide {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 18px;}
+  .guide-progress {grid-column:1/-1;margin:0;}
+  .guide-stage {grid-column:1;grid-row:2/4;min-height:140px;}
+  .guide-copy {grid-column:2;margin:0;align-self:end;}
+  .guide-copy h3 {font-size:18px;margin-bottom:5px;}
+  .guide-copy p {font-size:12px;line-height:1.7;}
+  .guide-actions {grid-column:2;align-self:start;gap:4px;}
+  .guide-actions .primary {font-size:12px;min-height:44px;padding:8px;}
+  .guide-actions .text-button {padding:4px;font-size:11px;}
+  .first-edition-guide .guide-footnote {grid-column:1/-1;margin:0;font-size:10px;}
+  .guide-evidence {gap:5px 8px;}
+  .guide-evidence button {font-size:12px;}
+  .guide-evidence p {font-size:11px;margin:4px 0;}
+  .guide-letter h3,.guide-proof h3 {font-size:18px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .guide-proof.is-placed {animation:none;}
+  .guide-envelope {transition:none;}
+}

@@ -3,12 +3,12 @@
   font-style: normal;
   font-weight: 400 500;
   font-display: swap;
-  src: url('/editorial-regular.woff2?v=britain-6-theatre') format('woff2');
+  src: url('/editorial-regular.woff2?v=britain-6-onboarding') format('woff2');
 }
 @font-face {
   font-family: 'Noto Serif SC';
   font-style: normal;
   font-weight: 600 900;
   font-display: swap;
-  src: url('/editorial-bold.woff2?v=britain-6-theatre') format('woff2');
+  src: url('/editorial-bold.woff2?v=britain-6-onboarding') format('woff2');
 }
