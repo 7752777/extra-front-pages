@@ -24,8 +24,9 @@ export function articlePresentation(run, chapter, card) {
   const mode = run.edits?.[card.id], checked = run.evidence[card.id] || 0;
   let body = card.body, label = '';
   if (chapter.mechanism === 'concise' && mode === 'brief') {
-    body = card.briefBody || card.body.match(/^[^。！？]+[。！？]?/)?.[0] || card.body;
-    label = '短稿 · 核心事实前置';
+    const brief = card.briefBody || card.body.match(/^[^。！？]+[。！？]?/)?.[0] || card.body;
+    body = checked === 2 ? brief : `来稿摘述：${brief} 消息来处尚未交叉核实。`;
+    label = checked === 2 ? '短稿 · 消息来处已交叉核对' : '短稿 · 来处待核，不能视为已证实';
   }
   if (chapter.mechanism === 'censorship' && mode === 'redact') {
     const target = card.sensitiveText || card.editorialText;
@@ -51,7 +52,7 @@ export function eraEffect(chapter, run, stories) {
     for (const c of stories.filter(c => edits[c.id] === 'brief')) {
       const checked = run.evidence[c.id] || 0, change = checked === 2 ? 5 : -2;
       result.sales += 5; result.trust += change;
-      result.notes.push(`《${c.title}》压成短稿：销量+5，${checked === 2 ? '双核后保留来处，公信力+5' : '证据未齐，压缩细节使公信力−2'}。`);
+      result.notes.push(`《${c.title}》压成短稿：销量+5，${checked === 2 ? '双核后核对消息来处，公信力+5' : '来处未交叉核实，短稿的证据密度不足，公信力−2'}。`);
     }
     if (result.used > READING_SPACE) {
       result.ready = false;

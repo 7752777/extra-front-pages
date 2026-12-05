@@ -4,6 +4,13 @@ import {freshRun,readyForPrint} from './engine.js';
 import {CHAPTERS} from './data.js';
 import {editArticle,articlePresentation,eraEffect,RADIO_FIRST} from './eraMechanics.js';
 
+test('brief copy visibly distinguishes a claimed source from a corroborated source',()=>{
+  const chapter=CHAPTERS[3],card=chapter.cards[0],run={...freshRun(3),edits:{[card.id]:'brief'}};
+  const partial=articlePresentation({...run,evidence:{[card.id]:1}},chapter,card);
+  const complete=articlePresentation({...run,evidence:{[card.id]:2}},chapter,card);
+  assert.notEqual(partial.body,complete.body);assert.match(partial.body,/尚未交叉核实/);assert.ok(!complete.body.includes('尚未交叉核实'));
+});
+
 test('redacting the political excerpt removes only the fictional editorial',()=>{
   const chapter=CHAPTERS[4],card=chapter.cards.find(c=>c.id==='1914_t3'),run={...freshRun(4),edits:{[card.id]:'redact'}};
   const copy=articlePresentation(run,chapter,card).body;
