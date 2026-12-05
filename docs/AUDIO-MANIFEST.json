@@ -1,0 +1,165 @@
+{
+  "description": "Original AI-coded, era-inspired game compositions; not historical recordings.",
+  "arrangementLicense": "Same as project source",
+  "sampleLicense": "CC0 1.0 Universal",
+  "samplePublisher": "VSCO 2 Community Edition / Versilian Studios",
+  "sourceRepository": "https://github.com/sgossner/VSCO-2-CE",
+  "sourceRevision": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "sourceLicense": "https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE",
+  "sampleRate": 22050,
+  "sources": {
+    "piano-low": {
+      "path": "Keys/Upright Piano/Player_dyn1_rr1_014.wav",
+      "midiRoot": 49,
+      "sha256": "f3d00b63bb178680fdd4d9ed7ea43d1df1cf29e00b567ccb022c2bd411a20607"
+    },
+    "piano-mid": {
+      "path": "Keys/Upright Piano/Player_dyn1_rr1_020.wav",
+      "midiRoot": 61,
+      "sha256": "08242e8d1c865c8cdc794cc7921d3d9663bedb5a12bfefe0de13aaa86fd23133"
+    },
+    "piano-high": {
+      "path": "Keys/Upright Piano/Player_dyn1_rr1_026.wav",
+      "midiRoot": 73,
+      "sha256": "254be5d34270e5eb78bbda3f7425c3e82b9596845db2c065b13179f23c23196b"
+    },
+    "violin": {
+      "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav",
+      "midiRoot": 60,
+      "sha256": "592ebf4404ccafc7164c13cc543911ba9a2fe5f5e70dbb200807e2ae37b25035"
+    },
+    "violin-high": {
+      "path": "Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C5_p.wav",
+      "midiRoot": 72,
+      "sha256": "77a2133b5f97e1ec0edb759c0c552fc3efa7caf4ce1e0a4aa22625cf4c9da130"
+    },
+    "harp-low": {
+      "path": "Strings/Harp/KSHarp_C3_mf.wav",
+      "midiRoot": 48,
+      "sha256": "e5d232771704e140959819de8cf2a3e0ba49d021ca77354c42664ce4fce6d9f3"
+    },
+    "harp-high": {
+      "path": "Strings/Harp/KSHarp_C5_mf.wav",
+      "midiRoot": 72,
+      "sha256": "7c8b862f6fd3f1442ed87537af976d84bda8c05a5b4900e8907d570b5202a517"
+    },
+    "bass": {
+      "path": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr1.wav",
+      "midiRoot": 34,
+      "sha256": "c172382a1c8db63d1893e909da3c0f7f96a60371dce0cfe712e64fd622066fbe"
+    },
+    "cello": {
+      "path": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+      "midiRoot": 57,
+      "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
+    },
+    "flute": {
+      "path": "Woodwinds/Flute/expvib/LDFlute_expvib_C4_v1_1.wav",
+      "midiRoot": 72,
+      "sha256": "af29be391cd3de946c8ff263a05f349a3c85e7298deed183339004a2ab1cad26"
+    },
+    "clarinet": {
+      "path": "Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v1_rr1_sum.wav",
+      "midiRoot": 62,
+      "sha256": "74ba0ec6cb0698f314b07cee2f63cd309d5fd30db262d10d1f69e6aec9cd5896"
+    },
+    "clarinet-high": {
+      "path": "Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v1_rr1_sum.wav",
+      "midiRoot": 74,
+      "sha256": "61ff877d4b500c2e1b6b51f693cd1ea8df05c7473c2ea458a207b1450495e430"
+    }
+  },
+  "tracks": {
+    "1695": {
+      "title": "烛火与未干的墨",
+      "bpm": 88,
+      "meter": 3,
+      "bars": 32,
+      "seconds": 65.45455782312925,
+      "file": "music/newsroom-1695.mp3",
+      "bytes": 655457,
+      "sha256": "353ebab5c3b8eee342bf2ed17317a0c3105f41ed67043404980d0906a18ed370",
+      "instruments": [
+        "violin",
+        "harp",
+        "cello"
+      ]
+    },
+    "1785": {
+      "title": "清晨第一张校样",
+      "bpm": 96,
+      "meter": 4,
+      "bars": 32,
+      "seconds": 80.0,
+      "file": "music/newsroom-1785.mp3",
+      "bytes": 800959,
+      "sha256": "fae52ac92ce35f6cc739fc430962cb11868d4336676e306492498478df077fc1",
+      "instruments": [
+        "flute",
+        "harp",
+        "cello"
+      ]
+    },
+    "1855": {
+      "title": "舰队街圆舞曲",
+      "bpm": 105,
+      "meter": 3,
+      "bars": 32,
+      "seconds": 54.857142857142854,
+      "file": "music/newsroom-1855.mp3",
+      "bytes": 549400,
+      "sha256": "65000a1b311d8625a41404da02154b53aefffe15de0cd6354ba7e66851e1af95",
+      "instruments": [
+        "piano",
+        "piano",
+        "cello"
+      ]
+    },
+    "1896": {
+      "title": "赶路人的早报",
+      "bpm": 114,
+      "meter": 4,
+      "bars": 32,
+      "seconds": 67.36843537414966,
+      "file": "music/newsroom-1896.mp3",
+      "bytes": 674527,
+      "sha256": "cfb4996ef2cb950662ef86721c597b70706cab98ca3f3ed2d0c8f2b632d45894",
+      "instruments": [
+        "piano",
+        "piano",
+        "bass"
+      ]
+    },
+    "1914": {
+      "title": "窗外的灯熄了",
+      "bpm": 76,
+      "meter": 4,
+      "bars": 32,
+      "seconds": 101.05265306122449,
+      "file": "music/newsroom-1914.mp3",
+      "bytes": 1011506,
+      "sha256": "31adfc0d311d66b394d8784809d6d2943b6248fdd07c492cd2d334da8e4bb769",
+      "instruments": [
+        "piano",
+        "piano",
+        "cello"
+      ]
+    },
+    "1922": {
+      "title": "九点钟，电波先到",
+      "bpm": 108,
+      "meter": 4,
+      "bars": 32,
+      "seconds": 71.11111111111111,
+      "file": "music/newsroom-1922.mp3",
+      "bytes": 712143,
+      "sha256": "06cc2e218072d480fd4432bb151d9c293ac5ab76e4e990cdd15ff92fb8ce6807",
+      "instruments": [
+        "clarinet",
+        "piano",
+        "bass"
+      ]
+    }
+  },
+  "production": "32-bar original melodies, chord progressions, era-specific accompaniment, performance dynamics and short room reflections. Samples are resampled to MIDI pitches and offline mixed to stereo MP3. No sampled compositions, generative music service or historical performance is claimed."
+}

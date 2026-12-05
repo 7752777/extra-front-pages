@@ -5,7 +5,7 @@ import { CHAPTERS, RELEASE_CHAPTERS, SOURCES, TONES, LETTERS } from './data.js';
 import { DURATION, SAVE_KEY, freshRun, readSave, saveProgress, evidenceCount, editionResult, getHeadline, editionForecast, arrivalAt, policyCost, choosePolicy, dispatchReporter, completedProgress, readyForPrint } from './engine.js';
 import Newsroom from './Newsroom.jsx'; import EraWorkbench from './EraWorkbench.jsx'; import {ERA_MODES,articlePresentation} from './eraMechanics.js';
 import {EditionProof,ArchivePrint} from './EditionProof.jsx';
-import { setupAudio, setVolume, sound, stopAudio, playMusic } from './audio.js';
+import { setupAudio, setVolume, setMix, setAudioMood, sound, stopAudio, playMusic } from './audio.js';
 import './style.css';
 import './world.css';
 
@@ -55,6 +55,8 @@ function App() {
   const [pendingChapter,setPendingChapter] = useState(null);
   const [soundOn,setSoundOn] = useState(()=>!!audioPreferences().enabled);
   const [volume,setVolumeState] = useState(()=>Math.max(0,Math.min(1,Number(audioPreferences().volume??.25))));
+  const [musicVolume,setMusicVolume] = useState(()=>Math.max(0,Math.min(1,Number(audioPreferences().music??.7))));
+  const [effectsVolume,setEffectsVolume] = useState(()=>Math.max(0,Math.min(1,Number(audioPreferences().effects??.8))));
   const [saveError,setSaveError] = useState(false);
   const printTimer = useRef(null);
   const printLocked = useRef(false);
@@ -81,7 +83,7 @@ function App() {
   },[paused,screen,run?.chapter]);
   useEffect(() => { if(run?.seconds===0 && screen==='editor' && !printing) publish(true); },[run?.seconds,screen,printing,modal]);
   useEffect(() => {
-    const onVisibility = () => { if(document.hidden && screen==='editor') setRun(r=>r?{...r,paused:true}:r); };
+    const onVisibility = () => { setAudioMood({hidden:document.hidden});if(document.hidden && screen==='editor') setRun(r=>r?{...r,paused:true}:r); };
     document.addEventListener('visibilitychange',onVisibility); return ()=>document.removeEventListener('visibilitychange',onVisibility);
   },[screen]);
   useEffect(()=> {
@@ -89,10 +91,15 @@ function App() {
     if(!saveProgress(next)) setSaveError(true);
   },[progress,run,screen]);
   useEffect(()=>()=>{ clearTimeout(printTimer.current); clearTimeout(toastTimer.current); stopAudio(); },[]);
-  useEffect(()=>{ if(soundOn) playMusic(chapter.year); },[soundOn,chapter.year]);
+  useEffect(()=>{if(soundOn)playMusic(chapter.year).catch(()=>notify('配乐暂未载入，机械音效仍可用；可重开声音重试。'));},[soundOn,chapter.year]);
+  useEffect(()=>{setMix(musicVolume,effectsVolume);},[musicVolume,effectsVolume]);
+  useEffect(()=>{setAudioMood({scene:screen,paused:screen==='editor'&&!!run?.paused,ducked:(!!modal&&modal!=='settings')||printing,urgency:screen==='editor'?Math.max(0,1-(run?.seconds??60)/60):0});},[screen,run?.paused,run?.seconds,modal,printing]);
+  const evidenceTotal=Object.values(run?.paths||{}).reduce((sum,paths)=>sum+paths.length,0),lastEvidence=useRef(evidenceTotal);
+  useEffect(()=>{if(evidenceTotal>lastEvidence.current)fx('verify');lastEvidence.current=evidenceTotal;},[evidenceTotal]);
+  useEffect(()=>{if(screen==='result')fx(result?.passed?'success':'fail');},[screen]);
 
-  useEffect(()=>{try{localStorage.setItem('extra-audio',JSON.stringify({enabled:soundOn,volume}));}catch{}},[soundOn,volume]);
-  useEffect(()=>{const resume=()=>{if(soundOn)try{setupAudio(volume);playMusic(chapter.year);}catch{}};document.addEventListener('pointerdown',resume,{once:true});return()=>document.removeEventListener('pointerdown',resume);},[soundOn]);
+  useEffect(()=>{try{localStorage.setItem('extra-audio',JSON.stringify({enabled:soundOn,volume,music:musicVolume,effects:effectsVolume}));}catch{}},[soundOn,volume,musicVolume,effectsVolume]);
+  useEffect(()=>{const resume=()=>{if(soundOn)try{setupAudio(volume);playMusic(chapter.year).catch(()=>notify('配乐暂未载入，机械音效仍可用。'));}catch{}};document.addEventListener('pointerdown',resume);document.addEventListener('keydown',resume);return()=>{document.removeEventListener('pointerdown',resume);document.removeEventListener('keydown',resume);};},[soundOn,chapter.year,volume]);
   useEffect(()=>{if(!history.state?.extra)history.replaceState({extra:'home'},'','#home');},[]);
   useEffect(()=>{if(history.state?.extra!==screen)history.pushState({extra:screen},'','#'+screen);},[screen]);
   useEffect(()=>{const back=e=>{setModal(null);const next=e.state?.extra;setScreen(next==='editor'&&run?'editor':next==='result'&&result?'result':next==='summary'?'summary':'home');};window.addEventListener('popstate',back);return()=>window.removeEventListener('popstate',back);},[run,result]);
@@ -142,7 +149,7 @@ function App() {
   }
   function toggleSound() {
     if(soundOn) { stopAudio(); setSoundOn(false); }
-    else { try { setupAudio(volume); setSoundOn(true); sound('paper'); } catch { notify('当前浏览器无法播放声音，仍可完整游玩。'); } }
+    else { try { setupAudio(volume);setMix(musicVolume,effectsVolume); setSoundOn(true); sound('paper'); } catch { notify('当前浏览器无法播放声音，仍可完整游玩。'); } }
   }
   function resetProgress() {
     const empty={version:1,completed:{},records:{},unlocked:0,run:null};
@@ -195,7 +202,7 @@ function App() {
     {screen==='summary'&&<main className="campaign-summary"><p className="eyebrow">英国卷 · {RELEASE_CHAPTERS}期伦敦头版</p><h1>自由、独立，与读者。</h1><p>从1695走到{lastYear}，制度、成本、读者与媒介不断改变一张头版。</p><div className="summary-grid">{available.map((c,i)=><article key={c.id}><span>{c.year}</span><h2>{c.title}</h2><b>{'★'.repeat(progress.completed[c.id]||0)}</b><p>{c.fact}</p>{progress.records?.[c.id]&&<p>销量{progress.records[c.id].sales} · 公信力{progress.records[c.id].trust} · 压力{progress.records[c.id].pressure}</p>}<button className="secondary" onClick={()=>requestBegin(i)}>重编本期</button><SourceLinks ids={c.sources}/></article>)}</div><button className="primary" onClick={()=>setScreen('home')}>回到编辑部 <ArrowRight size={18}/></button></main>}
     {modal==='briefing' && <Modal title={chapter.title} eyebrow={`${chapter.year} · ${chapter.city} / EDITORIAL BRIEFING`}><p className="briefing-intro">{chapter.intro}</p><div className="briefing-mission"><span>本期任务</span><h3>{chapter.objective}</h3><p>{chapter.rule}</p></div><ol className="quick-guide"><li><b>收稿与核实</b><span>选择来稿，派记者核实。每次8—12秒，花费1经费。</span></li><li><b>决定头版</b><span>点击“设为首条”等按钮或拖稿入版，调整措辞与字号。</span></li><li><b>签字付印</b><span>销量、公信力、政治压力一同结算。假新闻可能大卖，但会损害信任。</span></li></ol><p className="small fiction-note">史实锚点有出处；信件、人物、服饰、场景比例与经营数值为风格化教学情境。界面操作词为现代教学术语，不冒充当时职业制度。假稿是AI时代事实核查的历史化隐喻，非当时使用AI。</p><button className="primary full" onClick={closeModal}>开工，距离截稿 {formatTime(run?.seconds||DURATION)}<ArrowRight size={18}/></button></Modal>}
     {modal==='help' && <Modal title="把判断，排进头版。" eyebrow="HOW TO PLAY" onClose={closeModal}><ol className="quick-guide"><li><b>读线索，不先信线索</b><span>点击来稿查看内容。关注度不是可信度；多个转述不等于独立信源。</span></li><li><b>记者不是无限的</b><span>两位记者可同时工作，核实一次花费1经费。本期6—7份经费，计时210秒；扩印选择会占用2份经费。核实返回后阅读证据，再决定是否刊登。</span></li><li><b>让重要的事成为头条</b><span>把稿件拖进首条、次条或短讯；手机可用“设为首条”等按钮。1896需逐篇压稿，1914需审阅校样，1922需选角度并制作双核背景稿。不想刊登的稿件留在来稿匣即可。</span></li><li><b>别让大字盖过证据</b><span>煽情通常带来销量，也损害信任。揭黑需要扎实的核实。排满两篇后到时自动付印，也可提前签字；空版不会出版。</span></li><li><b>历史不会被得分改写</b><span>1695年的许可法失效不等于绝对新闻自由。付印合格即保存星级、收藏史料卡并解锁下一章；伦理问题可以稍后思考。</span></li></ol><button className="primary full" onClick={closeModal}>我来当总编辑<ArrowRight size={18}/></button></Modal>}
-    {modal==='settings' && <Modal title="编辑部设置" onClose={closeModal}><div className="settings-row"><div><h3>声音与原创配乐</h3><p>默认静音。程序合成，无外部采样。</p></div><button className="secondary" onClick={toggleSound}>{soundOn?<Volume2 size={18}/>:<VolumeX size={18}/>} {soundOn?'已开启':'开启声音'}</button></div><label className="volume-label">音量 <b>{Math.round(volume*100)}%</b><input type="range" min="0" max="1" step=".05" value={volume} onChange={e=>{const v=Number(e.target.value);setVolumeState(v);setVolume(v);}}/></label><p className="small">切换到其他标签页时自动暂停。返回后点击“继续编辑”。游戏进度仅保存在当前浏览器，清理网站数据会移除存档。</p><button className="text-button danger" onClick={()=>setModal('reset')}>清除本机存档</button></Modal>}
+    {modal==='settings' && <Modal title="编辑部设置" onClose={closeModal}><div className="settings-row"><div><h3>声音与原创配乐</h3><p>六段原创时代配乐，采用CC0真实乐器采样；纸张与印刷音效原创合成。</p></div><button className="secondary" onClick={toggleSound}>{soundOn?<Volume2 size={18}/>:<VolumeX size={18}/>} {soundOn?'已开启':'开启声音'}</button></div><label className="volume-label">总音量 <b>{Math.round(volume*100)}%</b><input type="range" min="0" max="1" step=".05" value={volume} onChange={e=>{const v=Number(e.target.value);setVolumeState(v);setVolume(v);}}/></label><label className="volume-label">时代配乐 <b>{Math.round(musicVolume*100)}%</b><input aria-label="时代配乐音量" type="range" min="0" max="1" step=".05" value={musicVolume} onChange={e=>setMusicVolume(Number(e.target.value))}/></label><label className="volume-label">报馆音效 <b>{Math.round(effectsVolume*100)}%</b><input aria-label="报馆音效音量" type="range" min="0" max="1" step=".05" value={effectsVolume} onChange={e=>setEffectsVolume(Number(e.target.value))}/></label><p className="small">截稿前60秒叠入印刷脉冲；暂停、弹窗与失焦时淡出或压低配乐。切换到其他标签页时自动暂停。返回后点击“继续编辑”。游戏进度仅保存在当前浏览器，清理网站数据会移除存档。</p><button className="text-button danger" onClick={()=>setModal('reset')}>清除本机存档</button></Modal>}
     {modal==='reset' && <Modal title="清除所有铅字痕迹？" onClose={()=>setModal('settings')}><p>这会删除本浏览器中的关卡进度、星级与未完成头版，无法撤销。</p><div className="modal-actions"><button className="secondary" onClick={()=>setModal('settings')}>保留存档</button><button className="primary" onClick={resetProgress}>确认清除</button></div></Modal>}
     {modal==='replace' && <Modal title="桌上还有一期未完成的报纸" onClose={closeModal}><p>继续编辑会保留当前头版；另开一期会覆盖这份未完成的草稿。已收藏的史料卡不会丢失。</p><div className="modal-actions"><button className="secondary" onClick={()=>{setModal(null);setScreen('editor');setRun(r=>({...r,paused:false}));}}>继续当前一期</button><button className="primary" onClick={()=>begin(pendingChapter)}>另开这一期</button></div></Modal>}
     {modal==='archive' && renderArchive()}
@@ -204,7 +211,7 @@ function App() {
         <h3>AI参与与边界</h3><p>Devin（Cognition，底层模型具体版本未披露）参与策划、程序、立体工作台、关卡和情境文案。来稿、读者来信与竞争性话语预先创作后在本地随机组合，不是实时生成历史事实。</p><p>各关原画与完整人物由Infinite Canvas 1.0.0及用户指定渠道的gpt-image-2.5-sunburst生成；整人抠底、裁切后随游戏提供，不拼接躯干与腿部。1695初稿误画的竣工穹顶已移除。情境美术不是史料影像，也不宣称器物考古复原。游戏内不保存或调用生成服务密钥。</p>
         <p>真实事件以列明的馆藏、机构史作为固定锚点。报道标题、信件、对话与经营数值均为教学模拟，不能作为原始史料引用。史料卡单独展示The Gazette同年原报影像，仅用于版式对读，不证明情境来稿。</p>
         <h3>人工核查状态</h3><p>目前完成的是AI辅助的出处交叉比对，不是人类学者终审。提交比赛前，仍须由人类编辑核验日期、人物、译名与争议表述并记录修改。五种角色试玩也是AI代理，不是五位真人。未采用Higgsfield素材；作品内不展示参赛者姓名与学校。</p></section>
-      <section><h3>声音与美术授权</h3><p>生成原画的模型、提示词、处理和哈希记录随源码提供；使用资格须按所用服务条款核对，不以代码MIT替代平台授权。可切换立体工作台为本项目Three.js程序化建模，纸纹为CSS。史料影像来自The Gazette，依OGL v3.0使用公共部门信息。</p><p>音乐与机械音效为原创Web Audio合成，无外部录音。现代合成音色只作时代氛围，不是历史录音或真实乐器采样。Lucide图标：ISC；React、Vite、Three.js：MIT；随站Noto Serif CJK SC字体：SIL OFL 1.1。</p>
+      <section><h3>声音与美术授权</h3><p>生成原画的模型、提示词、处理和哈希记录随源码提供；使用资格须按所用服务条款核对，不以代码MIT替代平台授权。可切换立体工作台为本项目Three.js程序化建模，纸纹为CSS。史料影像来自The Gazette，依OGL v3.0使用公共部门信息。</p><p>六段32小节原创游戏配乐，以VSCO 2 Community Edition的CC0钢琴、弦乐、竖琴、长笛、单簧管和低音提琴采样编排。来源：Versilian Studios；采样为CC0 1.0，许可证随站提供。纸张、木质印章和印刷机音效由Web Audio原创合成。配乐只作时代气质设计，不是历史曲目或历史录音。Lucide图标：ISC；React、Vite、Three.js：MIT；随站Noto Serif CJK SC字体：SIL OFL 1.1。</p>
         <h3>学术阅读</h3><p>Jeremy Black, <i>The English Press 1621–1861</i>；James Curran &amp; Jean Seaton, <i>Power Without Responsibility</i>。这两部作品为延伸阅读，具体史实以逐章可追溯来源为准。</p>
         <h3>版本说明</h3><p>当前开放{RELEASE_CHAPTERS}个章节。目标是让选择可玩，让史实有据，让AI的参与可以被诚实地看见。</p><SourceLinks ids={[...new Set(available.flatMap(c=>c.sources))]}/></section>
     </div></Modal>}

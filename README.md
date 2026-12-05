@@ -17,6 +17,8 @@
 
 压力达到75会阻止过关。双重核实增加信任、降低风险并收窄预估；煽情、揭黑和大字号各有代价。通过即保存星级和解锁，不必先答伦理题；本卷完成后有总结。前期记录可带来经费、信任或遗留压力。
 
+undefined
+
 ## 本地运行
 
 需要Node.js 22+（在Node 24验证）。
@@ -34,6 +36,8 @@ npm run preview # 4173端口
 ```
 
 React 19、Vite 6、可选Three.js；无后端、账户、实时模型请求、客户端密钥或玩家数据上传。localStorage存档，声音默认关闭、设置持久化，失焦自动暂停。默认使用自托管的六时代情境原画和完整人物精灵，无需WebGL；切换“立体工作台”或原画加载失败时，才按需加载Three.js。轻量原画提供960px响应式版本，低性能3D模式按操作更新。
+
+音乐文件随站提供，正常构建不需要音频工具。如需重新编排，离线脚本`scripts/render-music.py`需Python、NumPy、SciPy和FFmpeg，运行`python scripts/render-music.py --cache /absolute/path/to/vsco-cache`；会按固定版本下载CC0采样，重渲染六首配乐并更新[音频记录](docs/AUDIO-MANIFEST.json)。\n\n构建会检查所有界面汉字是否包含在两个字体字重里，防止新增文案产生方框。改文案后如缺字，安装Python的`fonttools`和`brotli`后运行`npm run fonts:subset`，一并提交两个字体及其manifest；正常运行与构建不需要Python。
 
 构建会检查所有界面汉字是否包含在两个字体字重里，防止新增文案产生方框。改文案后如缺字，安装Python的`fonttools`和`brotli`后运行`npm run fonts:subset`，一并提交两个字体及其manifest；正常运行与构建不需要Python。
 
@@ -59,4 +63,4 @@ npx wrangler pages deploy dist --project-name extra-front-pages --branch main
 
 ## 授权
 
-代码、程序化场景、CSS纸纹、Web Audio合成音频：MIT；Lucide：ISC；React、Vite、Three.js：MIT；本地Noto Serif CJK SC字体子集：SIL OFL 1.1，见`public/FONT-LICENSE.txt`。生成图的使用资格须按所用服务条款核对，代码MIT不替代平台授权。The Gazette影像含按[OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)使用的公共部门信息，来源与裁切记录见[制作说明](docs/AI-DISCLOSURE.md)。未使用参考游戏素材或外部录音。
+代码、程序化场景、CSS纸纹、原创音效与配乐编排：MIT；VSCO 2 CE真实乐器采样：CC0 1.0，见`public/AUDIO-LICENSE.txt`和[音频记录](docs/AUDIO-MANIFEST.json)；Lucide：ISC；React、Vite、Three.js：MIT；本地Noto Serif CJK SC字体子集：SIL OFL 1.1，见`public/FONT-LICENSE.txt`。生成图的使用资格须按所用服务条款核对，代码MIT不替代平台授权。The Gazette影像含按[OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)使用的公共部门信息，来源与裁切记录见[制作说明](docs/AI-DISCLOSURE.md)。未使用参考游戏素材；外部乐器录音仅采用所列CC0采样，不把它们冒充原创录音或历史演奏。
