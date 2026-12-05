@@ -26,7 +26,7 @@ function Modal({ children, title, eyebrow, onClose, wide = false }) {
     const key = e => {
       if (e.key === 'Escape' && onClose) onClose();
       if (e.key === 'Tab') {
-        const focusable = panel.current?.querySelectorAll('button:not(:disabled), a[href], input, select, [tabindex="0"]');
+        const focusable = Array.from(panel.current?.querySelectorAll('button:not(:disabled), a[href], input, select, summary, [tabindex="0"]')||[]).filter(node=>node.getClientRects().length);
         if (!focusable?.length) { e.preventDefault(); return; }
         const first = focusable[0], last = focusable[focusable.length-1];
         if (e.shiftKey && (document.activeElement === first || document.activeElement === panel.current)) { e.preventDefault(); last.focus(); }
