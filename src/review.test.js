@@ -4,6 +4,12 @@ import {freshRun,readyForPrint} from './engine.js';
 import {CHAPTERS} from './data.js';
 import {editArticle,articlePresentation,eraEffect,RADIO_FIRST} from './eraMechanics.js';
 
+test('redacting the political excerpt removes only the fictional editorial',()=>{
+  const chapter=CHAPTERS[4],card=chapter.cards.find(c=>c.id==='1914_t3'),run={...freshRun(4),edits:{[card.id]:'redact'}};
+  const copy=articlePresentation(run,chapter,card).body;
+  assert.ok(!copy.includes(card.editorialText));assert.ok(copy.includes('惊恐'));assert.match(copy,/社论附言已遮盖/);
+});
+
 test('an unfinished background label cannot evade broadcast competition',()=>{
   const chapter=CHAPTERS[5],card=chapter.cards[0],base={...freshRun(5),elapsed:RADIO_FIRST+1,evidence:{[card.id]:1}},stories=[{...card,slot:0}];
   const wire=eraEffect(chapter,{...base,edits:{[card.id]:'wire'}},stories);
