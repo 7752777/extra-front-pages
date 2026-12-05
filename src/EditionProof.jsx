@@ -13,9 +13,9 @@ export function EditionProof({edition}) {
       const story=chapter.cards.find(c=>c.id===id);if(!story)return null;
       return <section key={id} className={`proof-story proof-story-${index} ${index===0&&edition.size==='large'?'large-type':''}`}>
         <small>{['首条','次条','短讯'][index]} · {story.beat}</small>
-        <h3>{getHeadline(story,edition.tone)}</h3><p>{articlePresentation(edition,chapter,story).body}</p>{articlePresentation(edition,chapter,story).label&&<small className="article-treatment">{articlePresentation(edition,chapter,story).label}</small>}
+        <h3>{getHeadline(story,edition.tone,edition)}</h3><p>{articlePresentation(edition,chapter,story).body}</p>{articlePresentation(edition,chapter,story).label&&<small className="article-treatment">{articlePresentation(edition,chapter,story).label}</small>}
       </section>;
-    })}</div><footer>伦敦来讯 · 编者排印 · 角色与来稿均为教学创作</footer>
+    })}</div>{edition.advert&&<div className="paid-ad"><b>广告夹页 · 已付费</b><p>本处为商业启事，不属新闻报道，不作事实背书。</p></div>}<footer>伦敦来讯 · 编者排印 · 角色与来稿均为教学创作</footer>
   </article>;
 }
 

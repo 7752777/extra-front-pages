@@ -108,6 +108,110 @@
       ],
       "quality": "high",
       "postProcessing": "WebP conversion; six whole-body sprites chroma-keyed and cropped without aspect distortion"
+    },
+    {
+      "asset": "press-duel-events",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-CRCE3JatOC6ucY7rMCmGK",
+      "prompt": "Create a premium painterly strategy game event illustration atlas, FOUR equally sized rectangular illustrations in a clean 2 by 2 grid, occupying the entire image with NO spacing, NO borders, NO captions and absolutely NO lettering, logos, watermarks or UI. Every quadrant is a complete rich cinematic composition, not an icon or a flat symbol. Match the warm gouache and textured oil-painted wood, copper and ivory-paper materials of the reference, confident visible brushwork, forest-green shadows and fiery vermilion accents. Dynamic diagonal staging and expressive lighting. TOP LEFT: an overhead close view of two rival newspapers colliding across a wooden editor's desk, two hands pushing their folded papers from opposite sides, a red wax seal and scattered letterpress type, real paper folds, attention and competition. TOP RIGHT: a mysterious hand sliding a closed cream envelope with a dark red wax seal underneath a heavy oak door, candlelight spilling through the gap, intrigue and opportunity. BOTTOM LEFT: a macro view of a wooden hand-operated printing press with heavy iron spindle, printer's ink-stained hands fitting a replacement metal gear amid type trays, a warm lantern and urgent dramatic shadows, repair and resource pressure. BOTTOM RIGHT: a thick stack of fresh newspapers being passed from an apron-clad printer's hands into a distributor's hands on a wooden counter, copper coins in a dish, rain on the small window, busy commerce. Object-led scenes with close views of hands, no full human bodies or fashion that date them to one year, no telephones, electricity, cars, computers, modern machines or readable print. All four quadrants same coherent tactile visual world, original atmospheric game art, not archaeological evidence or historical reconstruction. Each quadrant must remain readable when cropped and displayed as a small wide event card.",
+      "requestedSize": "1536x1024",
+      "actualSize": [
+        1536,
+        1024
+      ],
+      "quality": "high",
+      "postProcessing": "2x2 atlas cropped into four 768x512 WebP files without aspect-ratio distortion. Original game situations, not historical evidence.",
+      "exports": {
+        "press-duel.webp": {
+          "sha256": "a471a7aa7738278e6bb7c19613a118887fef11207e5617423963898c95328a91",
+          "bytes": 100136,
+          "crop": [
+            0,
+            0,
+            768,
+            512
+          ]
+        },
+        "press-letter.webp": {
+          "sha256": "02fc7c1dc0adddc4302e3ce920ad8a7eb2d9c4b37a21966f84da941cdbfb4cda",
+          "bytes": 78008,
+          "crop": [
+            768,
+            0,
+            1536,
+            512
+          ]
+        },
+        "press-repair.webp": {
+          "sha256": "e763c642da4f6cd51fa73ad79091a158bfd9b2ec924cb9a3a682ec00457847d3",
+          "bytes": 101570,
+          "crop": [
+            0,
+            512,
+            768,
+            1024
+          ]
+        },
+        "press-street.webp": {
+          "sha256": "867b383fed926b8cb3d6ebcc58366bd15ebe8c61d6d61b55b8b7d17e773f6054",
+          "bytes": 87908,
+          "crop": [
+            768,
+            512,
+            1536,
+            1024
+          ]
+        }
+      }
+    },
+    {
+      "asset": "editor-desk",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-SOFT2h_EEr-IlI9hIX8IU",
+      "prompt": "Paint an original premium indie strategy game's tactile wooden editor's desktop background, in the same warm gouache and textured oil-painting style as the reference, confident visible brush strokes, rich dark walnut, antique brass, forest-green shadows, vermilion wax accents. WIDE 16:9 composition, close first-person seated editor view looking obliquely down onto one broad uninterrupted old oak and walnut desk. The desk surface fills the frame; the distant rear lip is near the top edge. The central 85 percent MUST remain an empty generous usable expanse of beautifully worn wood, ready for separate interactive paper game objects to be placed over it. No drawn paper rectangles or UI placeholders in the central area. Props live ONLY at the outermost corners: a small brass inkpot and a few scattered metal letterpress sorts at extreme top left, a dark red sealing-wax stick at far right edge, a small folded blank cream cloth at extreme lower right. Warm golden lamplight rakes diagonally from upper left across the grain; deep teal shadows collect along the right and bottom. Strong asymmetry, directional cinematic lighting, convincing material depth, rubbed corners, old ink stains, tiny engraving scratches. A costly coherent painted game world, expressive and slightly theatrical, not a website texture, not flat vector art and not photorealism. Absolutely NO text, NO lettering, NO panels, NO grid, NO borders, NO logo, NO watermark, NO hands or people, NO modern objects, NO mechanical clock or calendar. This is an original stylized fictional game setting, not a reconstruction or historical source. Keep every part of the center calm enough for highly legible separate ivory-paper cards.",
+      "requestedSize": "1536x1024",
+      "actualSize": [
+        1536,
+        1024
+      ],
+      "quality": "high",
+      "postProcessing": "WebP conversion without stretching; the viewport crops the desktop background. Original fictional game setting, not historical evidence."
+    },
+    {
+      "asset": "editor-props",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-Jmk0RGDLVhr3JiD5st3s0",
+      "prompt": "Paint a premium hand-painted game UI prop production sheet: FOUR separate complete objects in FOUR equal quadrants of a 2 by 2 atlas, NO overlap and generous clean empty margins around every object. The entire background is PERFECT FLAT CHROMA GREEN RGB 0,255,0, no green clothing or props, no cast shadow onto the green, no gradients in the green. Match the reference's sophisticated warm oil/gouache brushwork, rich worn wood, ivory paper, antique brass and deep red wax. These are physical objects for an original fictional historical newspaper strategy game, not flat icons or UI rectangles. TOP LEFT: a large single blank ivory rag-paper sheet, nearly frontal top-down view, portrait proportions within its cell, irregular deckled and torn edges on all sides, slightly curled corner, rich paper fibres, subtle old amber staining only near edges, center 80 percent completely blank and calm for separate text, no straight hard rectangular frame. TOP RIGHT: a delightful diagonal bundle of three closed cream envelopes tied with thin brown string, one beautifully sculpted dark red wax seal, convincingly folded paper and tactile asymmetric silhouette. BOTTOM LEFT: a chunky worn hand-carved walnut printing stamp, brass collar and a rich vermilion inked stamp base, three-quarter top-down angle, an appealing heavy game object with bold recognizable silhouette, absolutely NO lettering on the stamp. BOTTOM RIGHT: a folded thick newspaper, two cream folded leaves at a jaunty angle with curled edges and a few subtle grey stippled engraved ornaments only at the margins, large blank front center ready for separate text, NO printed letters or invented type. All four objects use coherent dramatic warm upper-left light with cool deep shadows only on their OWN surface, painterly not photoreal, no text, no logos, no watermark, no borders, no panel divisions. Every object must fit wholly inside its quadrant with no clipping. The flat pure green must remain clean for chroma-key extraction.",
+      "requestedSize": "1536x1024",
+      "actualSize": [
+        1536,
+        1024
+      ],
+      "outputs": [
+        "paper-ragged.webp",
+        "prop-letters.webp",
+        "prop-stamp.webp",
+        "prop-newspaper.webp"
+      ],
+      "postProcessing": "Each atlas quadrant was chroma-keyed from pure green, de-spilled and tightly cropped as a whole object; alpha WebP, original proportions preserved. Paper edge and label frames use nine-slice rendering. Original fictional game props, not historical evidence. Only the largest connected alpha component in each quadrant was retained, with a two-pixel soft edge, to discard fragments of adjacent props."
+    },
+    {
+      "asset": "editor-ornaments",
+      "model": "gpt-image-2.5-sunburst",
+      "nodeId": "image-upnUkmFhr1yyiMuGMBqj6",
+      "prompt": "Create FOUR premium hand-painted historical strategy-game props, FOUR isolated objects in a clean 2 by 2 atlas, one complete object per quadrant, on a PERFECTLY FLAT PURE CHROMA GREEN #00ff00 background for extraction, generous margins, no green objects, no shadows cast on the green, no contact between props. Match the reference's exquisite warm oil/gouache material rendering and fictional British newsroom setting. TOP LEFT: a large round antique brass desk clock seen straight on, ornate but not baroque, tarnished warm bronze case, aged ivory dial, all of the center 70 percent of the dial blank, NO clock hands and NO numbers or letters anywhere; elegant small feet, very strong round silhouette, game countdown text will be added separately. TOP RIGHT: an old dark brown leather-bound archive volume lying almost top-down but slightly angled, CLOSED thick book with beautiful embossed gold leaf ornament and worn corners, blank leather cover, a dark red cloth bookmark peeking out; completely no text. BOTTOM LEFT: a very tactile circular deep vermilion wax seal viewed directly from above, ragged scalloped wax drips, generous blank circular center, no letters or symbol; the seal looks impressed and glossy with thick dimensional irregular edges, not a flat icon. BOTTOM RIGHT: one wide blank torn ivory paper label, landscape ratio 3 to 1, organic hand-torn edges on all sides, lightly aged with a folded dog-ear, center clean and blank, no ornamental rectangular frame. Rich coherent warm upper-left lighting and cool dark shadows only on the objects themselves. All objects entirely inside their quadrant. No text, watermark, logo, panel borders or dividing lines. Pure chroma green is essential.",
+      "requestedSize": "1536x1024",
+      "actualSize": [
+        1536,
+        1024
+      ],
+      "outputs": [
+        "prop-clock.webp",
+        "prop-archive.webp",
+        "prop-wax.webp",
+        "prop-label.webp"
+      ],
+      "postProcessing": "Each atlas quadrant was chroma-keyed from pure green, de-spilled and tightly cropped as a whole object; alpha WebP, original proportions preserved. Paper edge and label frames use nine-slice rendering. Original fictional game props, not historical evidence. Only the largest connected alpha component in each quadrant was retained, with a two-pixel soft edge, to discard fragments of adjacent props."
     }
   ],
   "files": {
@@ -206,6 +310,98 @@
     "newsroom-staff-1922-1.webp": {
       "sha256": "8ade50e9020d71b7db284f5f2f1b5d96b2d50e51458228568c333b81f07e0d58",
       "bytes": 59928
+    },
+    "press-duel.webp": {
+      "sha256": "a471a7aa7738278e6bb7c19613a118887fef11207e5617423963898c95328a91",
+      "bytes": 100136,
+      "crop": [
+        0,
+        0,
+        768,
+        512
+      ]
+    },
+    "press-letter.webp": {
+      "sha256": "02fc7c1dc0adddc4302e3ce920ad8a7eb2d9c4b37a21966f84da941cdbfb4cda",
+      "bytes": 78008,
+      "crop": [
+        768,
+        0,
+        1536,
+        512
+      ]
+    },
+    "press-repair.webp": {
+      "sha256": "e763c642da4f6cd51fa73ad79091a158bfd9b2ec924cb9a3a682ec00457847d3",
+      "bytes": 101570,
+      "crop": [
+        0,
+        512,
+        768,
+        1024
+      ]
+    },
+    "press-street.webp": {
+      "sha256": "867b383fed926b8cb3d6ebcc58366bd15ebe8c61d6d61b55b8b7d17e773f6054",
+      "bytes": 87908,
+      "crop": [
+        768,
+        512,
+        1536,
+        1024
+      ]
+    },
+    "editor-desk.webp": {
+      "sha256": "ab62dac112be79f62f1f96ac6bf1220c6da2c2e7ec506fce5a99ff69280d1fc3",
+      "bytes": 294618
+    },
+    "paper-ragged.webp": {
+      "sha256": "8ebf82707a735c1c4ad16bf1c4d06eb010bbcdd50c49abc0ffda886f3c639c30",
+      "bytes": 71340,
+      "width": 452,
+      "height": 493
+    },
+    "prop-letters.webp": {
+      "sha256": "dde817c1034df5111083264a4c09a6acdc23c15d7a1f74e3f63d2850cf20d12f",
+      "bytes": 75318,
+      "width": 629,
+      "height": 455
+    },
+    "prop-stamp.webp": {
+      "sha256": "9cd3d0d03e3b30e32e07dca7c0e96aecbdfa6f456ce148aaf0e3ab7fa60322c9",
+      "bytes": 52858,
+      "width": 424,
+      "height": 452
+    },
+    "prop-newspaper.webp": {
+      "sha256": "79a1e25bfa8c48da2a0e2b7e859eacad18081603bd304cd0c30099310a8b42a0",
+      "bytes": 80502,
+      "width": 716,
+      "height": 478
+    },
+    "prop-clock.webp": {
+      "sha256": "e41580537caa7f584f53b1cf76a8ae2875663553c5cb5e07ab4cd298b0a10fe7",
+      "bytes": 71186,
+      "width": 490,
+      "height": 493
+    },
+    "prop-archive.webp": {
+      "sha256": "0c99d6dc0282a6650a755acad2bc0037d0fecc836b1d57a996042e0a52e04157",
+      "bytes": 107050,
+      "width": 589,
+      "height": 493
+    },
+    "prop-wax.webp": {
+      "sha256": "596d704904448ddadfd5791aea571b720bfc14813f7d196e8459e3ed0b860af7",
+      "bytes": 61306,
+      "width": 464,
+      "height": 418
+    },
+    "prop-label.webp": {
+      "sha256": "4ea2c7265ba59b38595128b7faa43f23c5320b2c34f0b166dc89a64c595106ba",
+      "bytes": 56800,
+      "width": 732,
+      "height": 274
     }
   }
 }

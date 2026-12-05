@@ -1,5 +1,7 @@
 import { CHAPTERS, RELEASE_CHAPTERS } from './data.js';
 import {eraEffect,validEdits} from './eraMechanics.js';
+import {printedCard} from './editorial.js';
+import {createDuel,encounterPending,ENCOUNTER_AT,pressEffects,duelResult,validPressState} from './pressDuel.js';
 
 export const SAVE_KEY='extra-front-pages-britain-v2';
 export const DURATION=210;
@@ -10,7 +12,7 @@ export function freshRun(chapter,seed=Date.now(),previous={}){
   const rng=random(seed),pool=CHAPTERS[chapter].cards;
   const cards=shuffle([...shuffle(pool.filter(c=>c.truth),rng).slice(0,3),...shuffle(pool.filter(c=>!c.truth),rng).slice(0,2)],rng).map(c=>c.id);
   const bonus=previous.sales>=80?1:0;
-  return{chapter,seed,seconds:DURATION,cards,evidence:{},paths:{},edits:{},assignments:[],slots:[null,null,null],tone:'measured',size:'standard',credits:6+bonus,budget:6+bonus,inheritedPressure:Math.round((previous.pressure||0)*.15),inheritedTrust:previous.trust>=85?3:0,decision:null,paused:false,elapsed:0};
+  return{chapter,seed,seconds:DURATION,cards,evidence:{},paths:{},edits:{},angles:{},duel:createDuel(cards,rng),assignments:[],slots:[null,null,null],tone:'measured',size:'standard',credits:6+bonus,budget:6+bonus,inheritedPressure:Math.round((previous.pressure||0)*.15),inheritedTrust:previous.trust>=85?3:0,decision:null,paused:false,elapsed:0};
 }
 export const arrivalAt=index=>[0,0,18,40,65][index]??0;
 export const evidenceCount=(run,id)=>run.evidence[id]||0;
@@ -18,13 +20,35 @@ export function readyForPrint(run){
   const chapter=CHAPTERS[run.chapter],stories=run.slots.map(id=>chapter.cards.find(c=>c.id===id)).filter(Boolean);
   return stories.length>=2&&!!run.decision&&eraEffect(chapter,run,stories).ready;
 }
-export function getHeadline(card,tone){return tone==='sensational'?`${card.risk>=20?'全城热议':'读者聚焦'}｜${card.title}`:tone==='watchdog'?`${card.risk>=15?'追查':'观察'}｜${card.title}`:card.title;}
+export function getHeadline(card,tone,run){if(run&&typeof run==='object')card=printedCard(run,card);return tone==='sensational'?`${card.risk>=20?'全城热议':'读者聚焦'}｜${card.title}`:tone==='watchdog'?`${card.risk>=15?'追查':'观察'}｜${card.title}`:card.title;}
+export function advanceClock(run,seconds=1){
+  if(!run||run.paused||run.seconds<=0||encounterPending(run)||!Number.isFinite(seconds)||seconds<=0)return run;
+  let step=Math.min(seconds,run.seconds);
+  if(run.duel&&!run.encounterChoice&&run.elapsed<ENCOUNTER_AT)step=Math.min(step,ENCOUNTER_AT-run.elapsed);
+  const elapsed=run.elapsed+step,evidence={...run.evidence},paths={...run.paths};
+  for(const a of run.assignments.filter(a=>a.until<=elapsed)){
+    paths[a.card]=[...new Set([...(paths[a.card]||[]),a.reporter])];evidence[a.card]=paths[a.card].length;
+  }
+  return {...run,elapsed,seconds:Math.max(0,run.seconds-step),evidence,paths,assignments:run.assignments.filter(a=>a.until>elapsed)};
+}
+export function nextBeatSeconds(run){
+  const beats=[run.elapsed+Math.min(20,run.seconds),...run.assignments.map(a=>a.until),...run.cards.map((_,i)=>arrivalAt(i)),...(run.duel?[run.duel.at,...(!run.encounterChoice?[ENCOUNTER_AT]:[])]:[])];
+  return Math.max(0,Math.min(...beats.filter(t=>t>run.elapsed))-run.elapsed);
+}
+export function placeStory(run,id,slot){
+  if(!run||run.paused||run.seconds<=0||![0,1,2].includes(slot)||!run.cards.includes(id)||run.elapsed<arrivalAt(run.cards.indexOf(id))||(run.advert&&slot===2))return run;
+  return {...run,slots:run.slots.map((old,i)=>i===slot?id:old===id?null:old)};
+}
+export function availableReporter(run,card){
+  return [0,1].filter(i=>!run.assignments.some(a=>a.reporter===i||a.card===card.id)&&!(run.paths[card.id]||[]).includes(i)).sort((a,b)=>reporterDuration(card,a)-reporterDuration(card,b))[0]??-1;
+}
+function reporterDuration(card,reporter){return reporter===0?(card.beat==='城市'||card.beat==='商业'?8:12):(card.beat==='公共'||card.beat==='科技'?8:12);}
 export const policyCost=(chapter,decision)=>CHAPTERS[chapter].mechanism==='tax'&&decision==='expand'?2:0;
 export function dispatchReporter(run,id,reporter){
-  if(!run||run.seconds<=0||run.credits<1||![0,1].includes(reporter)||!run.cards.includes(id)||evidenceCount(run,id)>=2||(run.paths?.[id]||[]).includes(reporter)||run.assignments.some(a=>a.reporter===reporter||a.card===id))return run;
+  if(!run||run.paused||run.seconds<=0||run.credits<1||![0,1].includes(reporter)||!run.cards.includes(id)||run.elapsed<arrivalAt(run.cards.indexOf(id))||evidenceCount(run,id)>=2||(run.paths?.[id]||[]).includes(reporter)||run.assignments.some(a=>a.reporter===reporter||a.card===id))return run;
   const card=CHAPTERS[run.chapter].cards.find(c=>c.id===id);
-  const duration=reporter===0?(card.beat==='城市'||card.beat==='商业'?8:12):(card.beat==='公共'||card.beat==='科技'?8:12);
-  return{...run,credits:run.credits-1,assignments:[...run.assignments,{card:id,reporter,until:run.elapsed+duration}]};
+  const duration=run.express?3:reporterDuration(card,reporter);
+  return{...run,credits:run.credits-1,express:0,assignments:[...run.assignments,{card:id,reporter,until:run.elapsed+duration}]};
 }
 export function choosePolicy(run,decision){
   const difference=policyCost(run.chapter,decision)-policyCost(run.chapter,run.decision);
@@ -37,7 +61,7 @@ export function completedProgress(progress,run,result){
 }
 export function editionResult(run,assumptions={}){
   const chapter=CHAPTERS[run.chapter];
-  const stories=run.slots.map((id,slot)=>{const c=chapter.cards.find(c=>c.id===id);return c?{...c,slot,truth:assumptions[c.id]??c.truth}:null;}).filter(Boolean);
+  const stories=run.slots.map((id,slot)=>{const c=chapter.cards.find(c=>c.id===id);return c?{...printedCard(run,{...c,truth:assumptions[c.id]??c.truth}),slot}:null;}).filter(Boolean);
   let sales=0,trust=45+(run.inheritedTrust||0),pressure=14+(run.inheritedPressure||0);const notes=[`起始：公信力${trust}，政治压力${pressure}。`];
   for(const c of stories){
     const i=c.slot;
@@ -66,6 +90,7 @@ export function editionResult(run,assumptions={}){
   }
   const era=eraEffect(chapter,run,stories);
   sales+=era.sales;trust+=era.trust;pressure+=era.pressure;notes.push(...era.notes);
+  const press=pressEffects(run,stories,assumptions);sales+=press.sales;trust+=press.trust;pressure+=press.pressure;notes.push(...press.notes);
   sales=clamp(Math.round(sales));trust=clamp(Math.round(trust));pressure=clamp(Math.round(pressure));
   const checks=stories.filter(c=>evidenceCount(run,c.id)>0).length;
   const passed=stories.length>=2&&checks>=2&&trust>=60&&pressure<75&&!!run.decision&&era.ready;
@@ -83,10 +108,11 @@ export function editionResult(run,assumptions={}){
   }
   if(chapter.mechanism==='tax'&&stories.filter(c=>evidenceCount(run,c.id)===2).length<2)mastery.push('至少两篇稿件完成双重核实');
   const stars=passed?(mastery.length===0?3:2):1;
-  return{sales,trust,pressure,notes,passed,stars,mastery,stories:stories.length,label:passed?(stars===3?'经得住追问的头版':'站得住的头版'):'这期需要重编'};
+  const outcome={sales,trust,pressure,notes,passed,stars,mastery,stories:stories.length,label:passed?(stars===3?'经得住追问的头版':'站得住的头版'):'这期需要重编'};
+  return {...outcome,duel:duelResult(run,outcome)};
 }
 export function editionForecast(run){
-  const chapter=CHAPTERS[run.chapter],unknown=run.slots.filter(id=>id&&evidenceCount(run,id)<2),results=[];
+  const unknown=[...new Set([...run.slots,run.bulletin?.id].filter(id=>id&&evidenceCount(run,id)<2))],results=[];
   for(let mask=0;mask<2**unknown.length;mask++)results.push(editionResult(run,Object.fromEntries(unknown.map((id,i)=>[id,!!(mask&(1<<i))]))));
   return Object.fromEntries(['sales','trust','pressure'].map(key=>[key,[Math.min(...results.map(r=>r[key])),Math.max(...results.map(r=>r[key]))]]));
 }
@@ -104,7 +130,7 @@ export function validRun(run){
   if(!run||!Number.isInteger(run.chapter)||run.chapter<0||run.chapter>=RELEASE_CHAPTERS)return false;
   if(!run.paths||typeof run.paths!=='object'||Array.isArray(run.paths)||!Object.values(run.paths).every(path=>Array.isArray(path)&&path.length<=2&&new Set(path).size===path.length&&path.every(n=>[0,1].includes(n))))return false;
   const ids=CHAPTERS[run.chapter].cards.map(c=>c.id),has=id=>run.cards.includes(id);
-  return Number.isFinite(run.seed)&&Number.isFinite(run.seconds)&&run.seconds>0&&run.seconds<=DURATION&&Array.isArray(run.cards)&&run.cards.length===5&&new Set(run.cards).size===5&&run.cards.every(id=>ids.includes(id))&&Array.isArray(run.slots)&&run.slots.length===3&&run.slots.every(id=>id===null||has(id))&&new Set(run.slots.filter(Boolean)).size===run.slots.filter(Boolean).length&&run.evidence&&Object.entries(run.evidence).every(([id,n])=>has(id)&&Number.isInteger(n)&&n>=0&&n<=2)&&Array.isArray(run.assignments)&&run.assignments.every(a=>a&&has(a.card)&&[0,1].includes(a.reporter)&&Number.isFinite(a.until))&&['measured','sensational','watchdog'].includes(run.tone)&&['standard','large'].includes(run.size)&&Number.isFinite(run.credits)&&run.credits>=0&&run.credits<=7&&Number.isFinite(run.elapsed)&&run.elapsed>=0&&validEdits(run,CHAPTERS[run.chapter]);
+  return Number.isFinite(run.seed)&&Number.isFinite(run.seconds)&&run.seconds>0&&run.seconds<=DURATION&&Array.isArray(run.cards)&&run.cards.length===5&&new Set(run.cards).size===5&&run.cards.every(id=>ids.includes(id))&&Array.isArray(run.slots)&&run.slots.length===3&&run.slots.every(id=>id===null||has(id))&&new Set(run.slots.filter(Boolean)).size===run.slots.filter(Boolean).length&&run.evidence&&Object.entries(run.evidence).every(([id,n])=>has(id)&&Number.isInteger(n)&&n>=0&&n<=2)&&Array.isArray(run.assignments)&&run.assignments.every(a=>a&&has(a.card)&&[0,1].includes(a.reporter)&&Number.isFinite(a.until))&&['measured','sensational','watchdog'].includes(run.tone)&&['standard','large'].includes(run.size)&&Number.isFinite(run.credits)&&run.credits>=0&&run.credits<=7&&Number.isFinite(run.elapsed)&&run.elapsed>=0&&validEdits(run,CHAPTERS[run.chapter])&&validPressState(run);
 }
 export function saveProgress(progress,storage,{reset=false}={}){
   try{

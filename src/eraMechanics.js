@@ -1,3 +1,4 @@
+import {printedCard} from './editorial.js';
 // Era-specific operations are teaching models, not historical measurements.
 export const ERA_MODES = {
   concise: [['full','全稿'],['brief','压成短稿']],
@@ -21,6 +22,7 @@ export function validEdits(run, chapter) {
 }
 
 export function articlePresentation(run, chapter, card) {
+  card = printedCard(run,card);
   const mode = run.edits?.[card.id], checked = run.evidence[card.id] || 0;
   let body = card.body, label = '';
   if (chapter.mechanism === 'concise' && mode === 'brief') {
@@ -37,6 +39,7 @@ export function articlePresentation(run, chapter, card) {
     if (checked === 2) body += ` 背景与边界：${card.anchor}`;
     label = checked === 2 ? '背景稿 · 双路径核实' : '仍按快讯付印 · 背景证据未齐';
   }
+  if(card.originalTruth===false)label=`辟谣稿 · 原情境传言已被反驳${label?' · '+label:''}`;
   return {body, label, mode};
 }
 
