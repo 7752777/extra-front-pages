@@ -3,7 +3,7 @@ import {Flag,Newspaper,Check,ArrowRight,Coins,Zap} from 'lucide-react';
 import {CHAPTERS} from './data.js';
 import {chooseEncounter,encounterPending,advertGain} from './pressDuel.js';
 
-export function RivalDuel({run}){
+export function RivalDuel({run,notice}){
   if(!run.duel)return null;
   const d=run.duel,card=CHAPTERS[run.chapter].cards.find(c=>c.id===d.card),known=run.evidence[d.card]===2;
   const out=run.elapsed>=d.at;
@@ -12,7 +12,7 @@ export function RivalDuel({run}){
   return <aside className={`rival-dossier ${out?'rival-out':''}`} aria-label="竞争报馆情报">
     <div className="rival-portrait" aria-hidden="true"/>
     <div className="rival-copy"><div className="rival-kicker"><Flag size={14}/><span>虚构竞报 · {d.name}</span><b>{out?'已抢印':`${d.at-run.elapsed}秒后出报`}</b></div>
-    <h2>{out?'街上正在传这条':'对手盯上了这条'}</h2><p className="rival-headline">“{card.title}”</p><p className="rival-cue">{cue}</p></div>
+    {notice&&<p className="desk-notice" role="status">{notice}</p>}<h2>{out?'街上正在传这条':'对手盯上了这条'}</h2><p className="rival-headline">“{card.title}”</p><p className="rival-cue">{cue}</p></div>
   </aside>;
 }
 
