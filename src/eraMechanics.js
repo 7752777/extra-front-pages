@@ -33,7 +33,7 @@ export function articlePresentation(run, chapter, card) {
   }
   if (chapter.mechanism === 'radio' && mode === 'background') {
     if (checked === 2) body += ` 背景与边界：${card.anchor}`;
-    label = checked === 2 ? '背景稿 · 双路径核实' : '背景稿 · 交叉核实未齐';
+    label = checked === 2 ? '背景稿 · 双路径核实' : '仍按快讯付印 · 背景证据未齐';
   }
   return {body, label, mode};
 }
@@ -83,7 +83,8 @@ export function eraEffect(chapter, run, stories) {
       } else if (edits[c.id] === 'background') {
         result.trust -= 4;
         result.notes.push(`《${c.title}》背景稿的交叉证据未齐：公信力−4。`);
-      } else if (run.elapsed >= RADIO_FIRST) {
+      }
+      if (!(edits[c.id] === 'background' && checked === 2) && run.elapsed >= RADIO_FIRST) {
         const loss = Math.round(c.value * (c.slot === 0 ? 1.25 : .75) * .55);
         result.sales -= loss;
         result.notes.push(`《${c.title}》仍为快讯：同类话题已被广播覆盖（教学时钟），销量−${loss}。`);

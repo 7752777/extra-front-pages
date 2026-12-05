@@ -4,6 +4,14 @@ import {freshRun,readyForPrint} from './engine.js';
 import {CHAPTERS} from './data.js';
 import {editArticle,articlePresentation,eraEffect,RADIO_FIRST} from './eraMechanics.js';
 
+test('an unfinished background label cannot evade broadcast competition',()=>{
+  const chapter=CHAPTERS[5],card=chapter.cards[0],base={...freshRun(5),elapsed:RADIO_FIRST+1,evidence:{[card.id]:1}},stories=[{...card,slot:0}];
+  const wire=eraEffect(chapter,{...base,edits:{[card.id]:'wire'}},stories);
+  const shallow=eraEffect(chapter,{...base,edits:{[card.id]:'background'}},stories);
+  assert.equal(shallow.sales,wire.sales);assert.ok(shallow.sales<0);
+  assert.match(articlePresentation({...base,edits:{[card.id]:'background'}},chapter,card).label,/仍按快讯/);
+});
+
 test('redaction works in ES2020 without String.replaceAll',()=>{
   const chapter=CHAPTERS[4],card=chapter.cards.find(c=>c.sensitiveText),run={...freshRun(4),edits:{[card.id]:'redact'}};
   const replaceAll=String.prototype.replaceAll;
